@@ -1,0 +1,2375 @@
+.walk-screen {
+  --castle-paper: #e8dfce;
+  --castle-stone-front: #b9ac94;
+  --castle-stone-side: #5c5246;
+  --castle-stone-top: #d3c7b0;
+  --castle-roof-front: #53616a;
+  --castle-roof-side: #303940;
+  --castle-roof-top: #75818a;
+  --castle-ground: #b7a688;
+  --castle-ground-shadow: #454139;
+  --castle-window: #263d51;
+  --castle-metal: #c6a567;
+  --castle-ink: #2c2a26;
+  --castle-light: #f2d594;
+  width: 100%;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.walk-title {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+.walk-description {
+  margin: -0.5rem 0 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-left: 5px solid var(--color-accent);
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: var(--color-surface);
+  box-shadow: 0 5px 16px rgb(23 35 31 / 10%);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.map-progress {
+  margin: 0.5rem 0;
+  color: var(--color-accent-dark);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.castle-map {
+  display: block;
+  width: min(100%, 760px);
+  height: auto;
+  margin: 1.1rem auto 0.5rem;
+  overflow: visible;
+}
+
+.map-castle {
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.castle-ground-shadow {
+  fill: var(--castle-ground-shadow);
+  opacity: 0.55;
+  stroke: none;
+}
+
+.castle-courtyard {
+  fill: url("#castle-ground");
+  stroke: var(--castle-stone-side);
+  stroke-width: 2;
+}
+
+.castle-wall-front,
+.castle-tower-front {
+  fill: url("#castle-stone-front");
+  stroke: var(--castle-ink);
+  stroke-width: 2.5;
+}
+
+.castle-wall-side,
+.castle-tower-side {
+  fill: url("#castle-stone-side");
+  stroke: var(--castle-ink);
+  stroke-width: 2;
+}
+
+.castle-roof-front {
+  fill: url("#castle-roof-front");
+  stroke: var(--castle-ink);
+  stroke-width: 2.5;
+}
+
+.castle-roof-side {
+  fill: url("#castle-roof-side");
+  stroke: var(--castle-ink);
+  stroke-width: 2;
+}
+
+.castle-wall-top {
+  fill: url("#castle-stone-top");
+  stroke: var(--castle-ink);
+  stroke-width: 2.5;
+}
+
+.castle-roof-top {
+  fill: url("#castle-roof-top");
+  stroke: var(--castle-ink);
+  stroke-width: 2.5;
+}
+
+.castle-tower {
+  filter: drop-shadow(3px 4px 2px rgb(20 27 25 / 24%));
+}
+
+.castle-final-door-frame {
+  fill: #c6a567;
+  stroke: var(--castle-ink);
+  stroke-width: 1.5;
+}
+
+.castle-final-door {
+  fill: #30261c;
+  stroke: #6e5534;
+  stroke-width: 1.2;
+}
+
+.castle-final-door-handle {
+  fill: #f2d594;
+  stroke: #573f20;
+  stroke-width: 0.8;
+}
+
+.castle-flag {
+  fill: #8d4039;
+  stroke: #4a2d2b;
+  stroke-width: 1.5;
+}
+
+.castle-battlement {
+  fill: var(--castle-stone-side);
+  stroke: var(--castle-ink);
+  stroke-width: 1.5;
+}
+
+.castle-stonework {
+  fill: none;
+  stroke: var(--castle-ink);
+  stroke-width: 2;
+  opacity: 0.45;
+}
+
+.candle-core {
+  fill: url("#candle-core");
+  animation: candle-flicker 900ms ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+@keyframes candle-flicker {
+  to {
+    opacity: 0.55;
+    transform: scale(0.82, 1.08);
+  }
+}
+
+.castle-window {
+  fill: url("#castle-window");
+  stroke: #e3d3b3;
+  stroke-width: 3;
+}
+
+.fantasy-owl .owl-body {
+  fill: #665849;
+  stroke: var(--castle-ink);
+  stroke-width: 2;
+}
+
+.fantasy-owl .owl-tufts,
+.fantasy-owl .owl-wings {
+  fill: #9c8058;
+  stroke: var(--castle-ink);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.fantasy-owl .owl-face {
+  fill: var(--castle-paper);
+  stroke: #665849;
+  stroke-width: 2;
+}
+
+.fantasy-owl .owl-eye {
+  fill: var(--castle-ink);
+}
+
+.fantasy-owl .owl-beak {
+  fill: #d7a64e;
+  stroke: #704e3b;
+  stroke-width: 1;
+}
+
+.fantasy-owl .owl-feet,
+.fantasy-owl .owl-feather-lines {
+  fill: none;
+  stroke: var(--castle-ink);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.map-route {
+  fill: none;
+  stroke: #89683f;
+  stroke-dasharray: 2 10;
+  stroke-linecap: round;
+  stroke-width: 5.5;
+}
+
+.map-landmark-label {
+  fill: var(--castle-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--castle-paper);
+  stroke-linejoin: round;
+  stroke-width: 4px;
+}
+
+.walk-primary {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: var(--color-on-accent, #ffffff);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease;
+}
+
+.walk-primary:hover {
+  transform: translateY(-2px);
+  background: var(--color-accent-dark);
+}
+
+.journey-story-trigger {
+  cursor: pointer;
+}
+
+.wall-picture.journey-story-trigger:hover .wall-picture-frame,
+.wall-picture.journey-story-trigger:focus-visible .wall-picture-frame,
+.classroom-door.journey-story-trigger:hover .classroom-door-frame,
+.classroom-door.journey-story-trigger:focus-visible .classroom-door-frame,
+.corridor-cupboard.journey-story-trigger:hover .cupboard-body,
+.corridor-cupboard.journey-story-trigger:focus-visible .cupboard-body {
+  stroke: #ffe69a;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 3px #fff2c2);
+}
+
+.corridor-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(250px, 42vw, 360px);
+  margin: 1.25rem 0 1rem;
+  overflow: hidden;
+  border: 1px solid #292724;
+  border-radius: 12px;
+  background: #242321;
+  isolation: isolate;
+}
+
+.corridor-art {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  width: 2000px;
+  height: 100%;
+  max-width: none;
+}
+
+.corridor-background {
+  fill: url("#corridor-wall");
+}
+
+.corridor-arch {
+  fill: none;
+  stroke: url("#corridor-stone");
+  stroke-width: 16;
+  filter: drop-shadow(3px 4px 2px rgb(34 28 21 / 30%));
+}
+
+.corridor-arch-inner {
+  fill: none;
+  stroke: url("#corridor-stone-light");
+  stroke-width: 5.5;
+}
+
+.arch-cap {
+  fill: none;
+  stroke: #a38a5e;
+  stroke-width: 7;
+}
+
+.corridor-ceiling-line {
+  fill: none;
+  stroke: #222426;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 13;
+  filter: drop-shadow(0 3px 2px rgb(11 14 16 / 42%));
+}
+
+.corridor-ceiling-glyph {
+  fill: #55575a;
+  stroke: #1b1d20;
+  stroke-linejoin: miter;
+  stroke-width: 1.5;
+}
+
+.corridor-ceiling-glyph-cut {
+  fill: none;
+  stroke: #1c1e21;
+  stroke-linecap: square;
+  stroke-width: 1.8;
+}
+
+.walker-neck-collar {
+  fill: #e2d6c1;
+  stroke: #4a4034;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.corridor-brickwork {
+  pointer-events: none;
+}
+
+.corridor-brickwork path {
+  fill: none;
+  stroke: #171614;
+  stroke-width: 1.8;
+  opacity: 0.62;
+}
+
+.corridor-wall-patina {
+  pointer-events: none;
+}
+
+.wall-stain {
+  fill: #211e19;
+  filter: blur(4px);
+  opacity: 0.48;
+}
+
+.wall-stain-pale {
+  fill: #766b58;
+  opacity: 0.14;
+}
+
+.wall-crack {
+  fill: none;
+  stroke: #342d23;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0.78;
+}
+
+.wall-plaster-loss {
+  fill: #393126;
+  stroke: #211e19;
+  stroke-width: 1.2;
+  opacity: 0.65;
+}
+
+.wall-base-grime {
+  fill: #302a21;
+  opacity: 0.24;
+}
+
+.corridor-window .window-frame {
+  fill: url("#corridor-window-frame");
+  stroke: #2c251d;
+  stroke-width: 4;
+}
+
+.corridor-window .window-glass {
+  fill: url("#corridor-window-glass");
+  stroke: #c1a875;
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 14px rgb(156 205 229 / 52%));
+}
+
+.corridor-window .window-moon {
+  fill: #e8d29b;
+  stroke: #8f7752;
+  stroke-width: 2;
+}
+
+.corridor-window .window-mullion {
+  fill: none;
+  stroke: #554734;
+  stroke-linecap: round;
+  stroke-width: 3.5;
+}
+
+.corridor-window .window-highlight {
+  fill: none;
+  stroke: #d7c69f;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+  opacity: 0.72;
+}
+
+.corridor-window .window-star {
+  fill: #f0dfb6;
+  stroke: #f0dfb6;
+  stroke-width: 0.8;
+}
+
+.wall-picture {
+  filter: drop-shadow(3px 4px 3px rgb(26 21 16 / 38%));
+}
+
+.wall-picture-frame {
+  fill: url("#wall-picture-frame");
+  stroke: #2e261d;
+  stroke-width: 3;
+}
+
+.wall-picture-mat {
+  fill: #d3c09a;
+  stroke: #59472f;
+  stroke-width: 1.5;
+}
+
+.wall-picture-canvas {
+  stroke: #342b21;
+  stroke-width: 1.5;
+}
+
+.wall-picture-inner-frame {
+  fill: none;
+  stroke: #dfc27e;
+  stroke-width: 0.9;
+}
+
+.wall-picture-corner {
+  fill: url("#wall-picture-frame");
+  stroke: #49351f;
+  stroke-width: 0.7;
+}
+
+.portrait-canvas {
+  fill: url("#wall-picture-portrait");
+}
+
+.landscape-canvas {
+  fill: url("#wall-picture-sky");
+}
+
+.portrait-hair,
+.portrait-fringe {
+  fill: url("#wall-picture-hair");
+  stroke: #241d18;
+  stroke-width: 1;
+}
+
+.wall-picture.portrait-scholar .portrait-hair,
+.wall-picture.portrait-scholar .portrait-fringe {
+  fill: #aaa28b;
+  stroke: #615947;
+}
+
+.wall-picture.portrait-curator .portrait-hair,
+.wall-picture.portrait-curator .portrait-fringe {
+  fill: #5e342a;
+  stroke: #34201c;
+}
+
+.portrait-face,
+.portrait-neck {
+  fill: url("#wall-picture-skin");
+  stroke: #704e3b;
+  stroke-width: 0.8;
+}
+
+.portrait-halo {
+  fill: #d3bd8e;
+  stroke: #e4d1a2;
+  stroke-width: 0.7;
+  opacity: 0.42;
+}
+
+.portrait-robe {
+  fill: url("#wall-picture-robe");
+  stroke: #272d31;
+  stroke-width: 1.5;
+}
+
+.wall-picture.portrait-scholar .portrait-robe {
+  fill: #3c5262;
+}
+
+.wall-picture.portrait-curator .portrait-robe {
+  fill: #664454;
+}
+
+.portrait-beard {
+  fill: #77715f;
+  stroke: #504a3f;
+  stroke-width: 0.8;
+}
+
+.portrait-beard-detail {
+  fill: none;
+  stroke: #c4b897;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.portrait-glasses {
+  fill: none;
+  stroke: #d7bc79;
+  stroke-linejoin: round;
+  stroke-width: 1.1;
+}
+
+.portrait-robe-detail,
+.portrait-highlight {
+  fill: none;
+  stroke: #ddc18a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  opacity: 0.82;
+}
+
+.portrait-collar {
+  fill: #d9c69e;
+  stroke: #6b5435;
+  stroke-width: 1;
+}
+
+.portrait-features {
+  fill: none;
+  stroke: #392820;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.portrait-button {
+  fill: #dfc17e;
+  stroke: #413323;
+  stroke-width: 0.7;
+}
+
+.portrait-book {
+  fill: #713e31;
+  stroke: #d2b277;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.portrait-book-detail,
+.portrait-embroidery {
+  fill: none;
+  stroke: #e2c987;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 0.9;
+}
+
+.portrait-earring {
+  fill: #e3c37e;
+  stroke: #493422;
+  stroke-width: 0.6;
+}
+
+.picture-moon {
+  fill: #eed59a;
+  stroke: #8f7752;
+  stroke-width: 1;
+}
+
+.picture-stars {
+  fill: #f2e3bc;
+  stroke: none;
+}
+
+.picture-clouds {
+  fill: none;
+  stroke: #d3c4a4;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+  opacity: 0.75;
+}
+
+.picture-mountains {
+  fill: #66717a;
+  stroke: #34444c;
+  stroke-width: 0.8;
+}
+
+.picture-hills {
+  fill: #4a5b4b;
+  stroke: #293a33;
+  stroke-width: 1;
+}
+
+.picture-castle {
+  fill: #303b40;
+  stroke: #263035;
+  stroke-width: 0.9;
+}
+
+.picture-castle-roof {
+  fill: none;
+  stroke: #ba9865;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.picture-castle-stone {
+  fill: none;
+  stroke: #8d8a78;
+  stroke-width: 0.65;
+  opacity: 0.72;
+}
+
+.picture-castle-window {
+  fill: #e6c77e;
+  stroke: #685137;
+  stroke-width: 0.7;
+}
+
+.wall-picture-stud {
+  fill: #ead292;
+  stroke: #725a34;
+  stroke-width: 0.5;
+}
+
+.classroom-door {
+  filter: drop-shadow(4px 5px 3px rgb(22 17 12 / 34%));
+}
+
+.classroom-door-frame {
+  fill: url("#classroom-door-frame");
+  stroke: #30271f;
+  stroke-width: 3;
+}
+
+.classroom-door-recess {
+  fill: #302319;
+  stroke: #241a13;
+  stroke-width: 2;
+}
+
+.classroom-door-leaf {
+  fill: url("#classroom-door-wood");
+  stroke: #2e2016;
+  stroke-width: 2.5;
+}
+
+.classroom-door-panel {
+  fill: url("#classroom-door-panel");
+  stroke: #382719;
+  stroke-width: 1.6;
+}
+
+.classroom-door-grain {
+  fill: none;
+  stroke: #c09661;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  opacity: 0.58;
+}
+
+.classroom-door-trim {
+  fill: none;
+  stroke: #806744;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+  opacity: 0.62;
+}
+
+.classroom-door-plaque,
+.classroom-door-strap,
+.classroom-door-hinges,
+.classroom-door-handle-plate {
+  fill: url("#classroom-door-metal");
+  stroke: #302d28;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.classroom-door-hinges,
+.classroom-door-latch {
+  fill: none;
+  stroke: url("#classroom-door-metal");
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.classroom-door-knob {
+  fill: #d7c69a;
+  stroke: #37312a;
+  stroke-width: 1.5;
+}
+
+.classroom-door-rivet {
+  fill: #e4d1a2;
+  stroke: #302d28;
+  stroke-width: 0.7;
+}
+
+.corridor-floor {
+  fill: url("#corridor-floor");
+  stroke: #222629;
+  stroke-width: 3;
+}
+
+.floor-joint {
+  fill: none;
+  stroke: #25292b;
+  stroke-width: 2.2;
+  opacity: 0.74;
+}
+
+.corridor-cupboard {
+  filter: drop-shadow(4px 5px 3px rgb(22 17 12 / 34%));
+  perspective: 520px;
+  perspective-origin: center center;
+}
+
+.cupboard-interior {
+  fill: #110e0b;
+  stroke: #241c14;
+  stroke-width: 2;
+}
+
+.cupboard-interior-shelf {
+  fill: none;
+  stroke: #443626;
+  stroke-width: 3;
+  opacity: 0.62;
+}
+
+.cupboard-book {
+  stroke: #241a12;
+  stroke-width: 0.8;
+}
+
+.cupboard-book-umber {
+  fill: #3c291d;
+}
+
+.cupboard-book-russet {
+  fill: #563326;
+}
+
+.cupboard-book-olive {
+  fill: #45402a;
+}
+
+.cupboard-book-brown {
+  fill: #493324;
+}
+
+.cupboard-book-ochre {
+  fill: #695032;
+}
+
+.cupboard-book-detail {
+  fill: none;
+  stroke: #a18355;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.cupboard-ladder-rail {
+  fill: none;
+  stroke: #725638;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.cupboard-ladder-rung {
+  fill: none;
+  stroke: #9a774b;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.cupboard-shadow {
+  fill: #30271f;
+  opacity: 0.8;
+}
+
+.cupboard-body,
+.cupboard-base {
+  fill: url("#corridor-cupboard-wood");
+  stroke: #2d2117;
+  stroke-width: 2.5;
+}
+
+.cupboard-cornice {
+  fill: url("#corridor-cupboard-metal");
+  stroke: #352a1e;
+  stroke-width: 2;
+}
+
+.cupboard-door {
+  fill: url("#corridor-cupboard-wood");
+  stroke: #302217;
+  stroke-width: 2;
+}
+
+.cupboard-door-leaf {
+  transform-box: fill-box;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition:
+    transform 800ms cubic-bezier(0.25, 1.28, 0.45, 1),
+    filter 800ms ease-in-out;
+}
+
+.cupboard-door-left {
+  transform-origin: left center;
+}
+
+.cupboard-door-right {
+  transform-origin: right center;
+}
+
+.corridor-cupboard:hover .cupboard-door-left {
+  transform: rotateY(-55deg);
+  filter: brightness(0.52) drop-shadow(5px 4px 5px rgb(0 0 0 / 55%));
+}
+
+.corridor-cupboard:hover .cupboard-door-right {
+  transform: rotateY(55deg);
+  filter: brightness(0.52) drop-shadow(-5px 4px 5px rgb(0 0 0 / 55%));
+}
+
+.cupboard-door-side {
+  fill: #503a26;
+  stroke: #302217;
+  stroke-width: 1;
+}
+
+.cupboard-panel {
+  fill: url("#corridor-cupboard-panel");
+  stroke: #38281a;
+  stroke-width: 1.8;
+}
+
+.cupboard-grain {
+  fill: none;
+  stroke: #74583a;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+  opacity: 0.32;
+}
+
+.cupboard-trim {
+  fill: none;
+  stroke: #9c7a4d;
+  stroke-width: 1.3;
+  opacity: 0.68;
+}
+
+.cupboard-lock,
+.cupboard-hinge {
+  fill: url("#corridor-cupboard-metal");
+  stroke: #302d28;
+  stroke-width: 1.2;
+}
+
+.cupboard-knob {
+  fill: #d1bd8e;
+  stroke: #392f21;
+  stroke-width: 1.2;
+}
+
+.corridor-candle .candle-glow {
+  fill: url("#candle-glow");
+  opacity: 1;
+}
+
+.candle-bracket {
+  fill: none;
+  stroke: #423526;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+}
+
+.candle-holder {
+  fill: url("#candle-metal");
+  stroke: #4a3822;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.candle-wax {
+  fill: url("#candle-wax");
+  stroke: #6f5c3c;
+  stroke-width: 1.5;
+}
+
+.candle-drip {
+  fill: none;
+  stroke: #fff1d2;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  opacity: 0.75;
+}
+
+.candle-wick {
+  stroke: #35281d;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.candle-flame {
+  fill: url("#candle-flame");
+  filter: drop-shadow(0 0 7px rgb(255 174 61 / 78%));
+  animation: candle-flicker 780ms ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.corridor-stairs path:first-child {
+  fill: #625847;
+  stroke: #332e27;
+  stroke-width: 5;
+}
+
+.corridor-stairs path:nth-child(2) {
+  fill: none;
+  stroke: #494235;
+  stroke-width: 3;
+}
+
+.door-light {
+  fill: url("#end-door-light");
+  opacity: 0;
+  transition: opacity 1200ms ease-in-out;
+}
+
+.door-interior {
+  fill: #100b08;
+}
+
+.door-warm-glow {
+  fill: url("#end-door-glow");
+  opacity: 0;
+  transition: opacity 1200ms ease-in-out;
+}
+
+.door-wall-shadow,
+.door-floor-shadow {
+  fill: #090705;
+  filter: blur(7px);
+  opacity: 0;
+  transition:
+    opacity 1200ms ease-in-out,
+    transform 1200ms ease-in-out;
+}
+
+.door-wall-shadow {
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+.door-floor-shadow {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+}
+
+.door-frame-shadow,
+.door-frame,
+.door-recess {
+  fill-rule: evenodd;
+  stroke-linejoin: round;
+}
+
+.door-frame-shadow {
+  fill: #281e15;
+  stroke: #21180f;
+  stroke-width: 3;
+}
+
+.door-frame {
+  fill: url("#end-door-frame");
+  stroke: #2b2117;
+  stroke-width: 4;
+}
+
+.door-recess {
+  fill: url("#end-door-recess");
+  stroke: #302217;
+  stroke-width: 4;
+}
+
+.door-wood {
+  fill: url("#end-door-wood");
+  stroke: #21170f;
+  stroke-width: 3.5;
+  transition: filter 1200ms ease-in-out;
+}
+
+.door-panel {
+  fill: url("#end-door-panel");
+  stroke: #342419;
+  stroke-width: 2.4;
+  transition: filter 1200ms ease-in-out;
+}
+
+.door-carving {
+  fill: none;
+  stroke: #705637;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+  opacity: 0.52;
+}
+
+.door-plank-lines {
+  fill: none;
+  stroke: #1d140d;
+  stroke-width: 1.7;
+  opacity: 0.72;
+}
+
+.door-scratches {
+  fill: none;
+  stroke: #725638;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+  opacity: 0.42;
+}
+
+.door-side-edge {
+  fill: #1c130d;
+  stroke: #60472d;
+  stroke-width: 2;
+}
+
+.door-grain {
+  fill: none;
+  stroke: #a37c4e;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+  opacity: 0.3;
+}
+
+.door-edge-wear {
+  fill: none;
+  stroke: #a38458;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+  opacity: 0.34;
+}
+
+.door-iron-straps,
+.door-hinges,
+.door-handle-plate {
+  fill: url("#end-door-metal");
+  stroke: #26221d;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.door-ring {
+  fill: none;
+  stroke: url("#end-door-metal");
+  stroke-width: 3.5;
+}
+
+.door-knob {
+  fill: #8e7b54;
+  stroke: #31261b;
+  stroke-width: 1.2;
+}
+
+.door-rivets {
+  fill: none;
+  stroke: #82765d;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+
+.corridor-door {
+  perspective: 900px;
+  perspective-origin: center center;
+  transform-style: preserve-3d;
+}
+
+.door-leaf {
+  transform-box: fill-box;
+  transform-origin: right center;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  filter: drop-shadow(5px 4px 6px rgb(12 8 5 / 48%));
+  transition:
+    transform 1200ms cubic-bezier(0.55, 0.02, 0.28, 1.06),
+    filter 1200ms ease-in-out;
+}
+
+.door-open .door-leaf {
+  transform: rotateY(-95deg);
+  filter: drop-shadow(12px 8px 10px rgb(0 0 0 / 58%));
+}
+
+.door-open .door-light {
+  opacity: 0.22;
+}
+
+.door-open .door-warm-glow {
+  opacity: 0.78;
+}
+
+.door-open .door-wall-shadow {
+  opacity: 0.55;
+  transform: translateX(9px) scaleX(0.78);
+}
+
+.door-open .door-floor-shadow {
+  opacity: 0.64;
+  transform: translate(8px, 3px) scaleX(0.9);
+}
+
+.door-open .door-wood,
+.door-open .door-panel {
+  filter: brightness(0.62);
+}
+
+.door-dust-speck {
+  fill: #e4c28d;
+  filter: drop-shadow(0 0 2px rgb(244 190 111 / 48%));
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.door-open .door-dust-speck {
+  animation: door-dust-drift 1050ms ease-out both;
+}
+
+.door-dust-speck:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.door-dust-speck:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.door-dust-speck:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.door-dust-speck:nth-child(5) {
+  animation-delay: 130ms;
+}
+
+@keyframes door-dust-drift {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.55);
+  }
+
+  18% {
+    opacity: 0.72;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(-28px, -18px) scale(1.2);
+  }
+}
+
+.walking-character {
+  position: absolute;
+  z-index: 1;
+  bottom: 4px;
+  width: 104px;
+  height: 182px;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 2px rgb(22 18 15 / 28%));
+}
+
+.walker-robe {
+  fill: url("#walker-cloth");
+  stroke: #342b25;
+  stroke-width: 1.4;
+}
+
+.walker-cloth-shadow {
+  stop-color: #171a1e;
+}
+
+.walker-cloth-mid {
+  stop-color: #394047;
+}
+
+.walker-robe-fold,
+.walker-robe-edge {
+  fill: none;
+  stroke: #a99f8d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.3;
+  opacity: 0.62;
+}
+
+.walker-robe-fold {
+  stroke: #14171a;
+  stroke-width: 1.4;
+  opacity: 0.52;
+}
+
+.walker-collar {
+  fill: none;
+  stroke: #d7c5a1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.walker-shirt {
+  fill: #d7cdb9;
+  stroke: #4a4034;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-tie,
+.walker-tie-knot {
+  fill: var(--color-accent);
+  stroke: #33291f;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.walker-shadow {
+  fill: #241d17;
+  opacity: 0.3;
+}
+
+.walker-sleeve {
+  fill: url("#walker-cloth");
+  stroke: #342b25;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walker-cuff {
+  fill: #e2d6c1;
+  stroke: #4a4034;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.walker-cuff-stripe {
+  fill: none;
+  stroke: #fff5e3;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.walker-trouser {
+  fill: url("#walker-trousers");
+  stroke: #261f1b;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walker-trouser-highlight {
+  fill: none;
+  stroke: #87786a;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  opacity: 0.7;
+}
+
+.walker-ear {
+  fill: url("#walker-skin");
+  stroke: #704e3b;
+  stroke-width: 1;
+}
+
+.walker-ear-detail {
+  fill: none;
+  stroke: #9c684d;
+  stroke-linecap: round;
+  stroke-width: 1;
+}
+
+.walk-arm,
+.walk-leg {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.walk-leg {
+  stroke: #40352f;
+  stroke-width: 10;
+}
+
+.walker-limb {
+  fill: none;
+  stroke: #40352f;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.walker-forearm {
+  fill: none;
+  stroke: url("#walker-skin");
+  stroke-linecap: round;
+  stroke-width: 7;
+}
+
+.walker-hand {
+  fill: url("#walker-skin");
+  stroke: #704e3b;
+  stroke-width: 1;
+}
+
+.walker-hand-detail {
+  fill: none;
+  stroke: #815b46;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.walker-boot {
+  fill: #40352f;
+  stroke: #2f2926;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.walker-boot-sole {
+  fill: none;
+  stroke: #211d1a;
+  stroke-linecap: round;
+  stroke-width: 2.5;
+}
+
+.walker-neck {
+  fill: url("#walker-skin");
+  stroke: #bd8665;
+  stroke-width: 0.6;
+}
+
+.walker-face {
+  fill: url("#walker-skin");
+  stroke: #704e3b;
+  stroke-width: 1.5;
+}
+
+.walker-hair {
+  fill: url("#walker-hair");
+  stroke: #211c1a;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.walker-hair-detail {
+  fill: none;
+  stroke: #957761;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.walker-face-detail {
+  fill: #342b29;
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.walker-face-detail path {
+  fill: none;
+}
+
+.walker-eye-white {
+  fill: #f3e8d8;
+  stroke: #684a38;
+  stroke-width: 0.8;
+}
+
+.walker-pupil {
+  fill: #342b29;
+  stroke: none;
+}
+
+.walker-brow {
+  stroke: #4a3329;
+  stroke-width: 1.7;
+}
+
+.walker-face-line {
+  stroke: #815b46;
+  stroke-width: 1.2;
+}
+
+.walker-cheek {
+  stroke: #c17d6a;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.walker-tie-knot {
+  fill: var(--color-accent-dark);
+}
+
+.walking-character.is-walking .walker-upper-body {
+  animation: walk-body-bob 420ms ease-in-out infinite;
+  transform-box: view-box;
+  transform-origin: 60px 142px;
+}
+
+.walking-character.is-walking .walk-arm-front,
+.walking-character.is-walking .walk-leg-back {
+  animation: walk-arm-swing 420ms ease-in-out infinite;
+  transform-box: view-box;
+}
+
+.walking-character.is-walking .walk-arm-back,
+.walking-character.is-walking .walk-leg-front {
+  animation: walk-arm-swing 420ms ease-in-out infinite;
+  animation-delay: -210ms;
+  transform-box: view-box;
+}
+
+.walking-character.is-walking .walk-leg-front,
+.walking-character.is-walking .walk-leg-back {
+  animation-name: walk-leg-swing;
+}
+
+.walking-character.is-walking .walk-arm-back {
+  transform-origin: 38px 82px;
+}
+
+.walking-character.is-walking .walk-arm-front {
+  transform-origin: 82px 82px;
+}
+
+.walking-character.is-walking .walk-leg-back {
+  transform-origin: 49px 142px;
+}
+
+.walking-character.is-walking .walk-leg-front {
+  transform-origin: 69px 142px;
+}
+
+@keyframes walk-body-bob {
+  0%,
+  50%,
+  100% {
+    transform: translateY(0);
+  }
+
+  25%,
+  75% {
+    transform: translateY(-1px);
+  }
+}
+
+@keyframes walk-arm-swing {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(7deg);
+  }
+
+  75% {
+    transform: rotate(-7deg);
+  }
+}
+
+@keyframes walk-leg-swing {
+  0%,
+  50%,
+  100% {
+    transform: rotate(0);
+  }
+
+  25% {
+    transform: rotate(8deg);
+  }
+
+  75% {
+    transform: rotate(-8deg);
+  }
+}
+
+.distance-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.distance-progress {
+  display: block;
+  width: 100%;
+  height: 10px;
+  margin-bottom: 0.4rem;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.distance-progress::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--color-line);
+}
+
+.distance-progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--color-accent);
+  transition: width 180ms ease-out;
+}
+
+.distance-progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.walk-live {
+  min-height: 1.4em;
+  margin: 0.2rem 0 0.35rem;
+  color: var(--color-accent-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.door-lock-message {
+  margin: 0.5rem auto;
+  color: var(--color-accent-dark);
+  font-weight: 700;
+  text-align: center;
+}
+
+.journey-card {
+  position: relative;
+  max-width: 720px;
+  margin: 0.75rem auto 1.1rem;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  overflow: hidden;
+  border: 1px solid var(--color-accent);
+  border-radius: 15px;
+  background: linear-gradient(145deg, var(--color-surface), var(--color-paper));
+  box-shadow: 0 14px 36px rgb(23 35 31 / 14%);
+  text-align: center;
+  animation: memory-arrive 260ms ease-out both;
+}
+
+.journey-card::before {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  content: "";
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.journey-card[hidden] {
+  display: none;
+}
+
+.journey-count {
+  margin: 0 0 0.6rem;
+  color: var(--color-accent-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.journey-count::after {
+  display: block;
+  width: 3.2rem;
+  height: 1px;
+  margin: 0.55rem auto 0;
+  background: var(--color-accent);
+  content: "";
+}
+
+.journey-title {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.65rem, 5vw, 2.25rem);
+  line-height: 1.15;
+}
+
+.journey-details {
+  max-width: 620px;
+  margin-inline: auto;
+  color: var(--color-muted);
+  font-size: clamp(0.96rem, 2vw, 1.06rem);
+  line-height: 1.65;
+  text-align: left;
+}
+
+.journey-details.has-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.6rem;
+}
+
+.journey-details.has-timeline > .journey-intro {
+  grid-column: 1 / -1;
+}
+
+.journey-year {
+  padding: 0.7rem;
+  border-left: 2px solid var(--color-accent);
+  border-radius: 0 7px 7px 0;
+  background: var(--color-surface);
+}
+
+.journey-details p {
+  margin: 0.25rem 0;
+}
+
+.journey-year h3 {
+  margin: 0;
+  color: var(--color-accent-dark);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.journey-year ul {
+  margin: 0.3rem 0 0.7rem;
+  padding-left: 1.3rem;
+}
+
+.journey-year li + li {
+  margin-top: 0.22rem;
+}
+
+.journey-close {
+  display: flex;
+  min-width: 150px;
+  margin: 1.2rem auto 0;
+}
+
+.walk-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@keyframes memory-arrive {
+  from {
+    opacity: 0.6;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.walk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.walk-control {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.walk-control:hover,
+.walk-control[aria-pressed="true"] {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+.walk-control svg {
+  flex: 0 0 auto;
+}
+
+.walking-scene.scene-transitioning {
+  animation: stone-scene-fade 520ms ease-in forwards;
+}
+
+.walking-scene.scene-transitioning::after {
+  position: fixed;
+  z-index: 10001;
+  inset: 0;
+  background: radial-gradient(circle at 74% 48%, #fff8df 0, #f8e6ba 42%, #eee0c4 100%);
+  content: "";
+  pointer-events: none;
+  animation: warm-light-flood 520ms ease-in-out both;
+}
+
+.journey-finale {
+  --final-cream: #f5efdf;
+  --final-paper: #fffaf0;
+  --final-navy: #14283f;
+  --final-gold: #b28a44;
+  --final-muted: #596575;
+  width: min(100%, 1160px);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1rem, 5vw, 3.25rem) 3rem;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(255 255 255 / 76%), transparent 58%),
+    var(--final-cream);
+  color: var(--final-navy);
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  animation: finale-arrive 700ms ease-out both;
+}
+
+.journey-finale.is-closing {
+  animation: finale-dismiss 340ms ease-in both;
+}
+
+.journey-finale-header {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.letter-overline {
+  margin: 0;
+  color: var(--final-gold);
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+
+.journey-finale-title,
+.final-section-title,
+.letter-heading {
+  color: var(--final-navy);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+.journey-finale .journey-finale-title {
+  max-width: 22ch;
+  margin: 0.8rem auto 1rem;
+  font-size: clamp(2.15rem, 6vw, 4.5rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+
+.journey-ink-line {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  clip-path: inset(0 100% 0 0);
+  animation: ink-write 1.15s cubic-bezier(0.25, 0.75, 0.25, 1) forwards;
+}
+
+.journey-ink-line-first {
+  animation-delay: 350ms;
+}
+
+.journey-ink-line-second {
+  animation-delay: 1.5s;
+}
+
+.journey-finale-intro,
+.journey-finale-description {
+  color: var(--final-muted);
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+  max-width: 58ch;
+  margin: 0.75rem auto 0;
+}
+
+.education-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.1rem auto 0;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(178 138 68 / 55%);
+  border-radius: 999px;
+  background: rgb(178 138 68 / 12%);
+  color: var(--final-navy);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.education-status::before {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--final-gold);
+  box-shadow: 0 0 0 3px rgb(178 138 68 / 18%);
+  content: "";
+}
+
+.final-letter-section {
+  max-width: 940px;
+  margin: clamp(3rem, 7vw, 5rem) auto 0;
+}
+
+.journey-finale-actions {
+  display: flex;
+  justify-content: center;
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+}
+
+.journey-retake,
+.journey-return {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--final-gold);
+  border-radius: 999px;
+  background: var(--final-navy);
+  color: var(--final-paper);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.journey-retake:hover,
+.journey-return:hover {
+  background: #203d5d;
+  transform: translateY(-1px);
+}
+
+.journey-retake:focus-visible,
+.journey-return:focus-visible {
+  outline: 3px solid var(--final-gold);
+  outline-offset: 4px;
+}
+
+.journey-retake svg,
+.journey-return svg {
+  flex: 0 0 auto;
+}
+
+.journey-recap {
+  --final-paper: #fffaf0;
+  --final-navy: #14283f;
+  --final-gold: #b28a44;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 5vw, 3.5rem) clamp(1rem, 4vw, 2rem);
+  color: var(--color-ink);
+}
+
+.journey-recap-title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.journey-recap-description {
+  max-width: 62ch;
+  margin: 0.75rem auto 0;
+  color: var(--color-muted);
+  line-height: 1.65;
+  text-align: center;
+}
+
+.journey-recap-list {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.8rem;
+}
+
+.journey-recap-item {
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-paper);
+}
+
+.journey-recap-item[open] {
+  border-color: var(--color-accent);
+}
+
+.journey-recap-item > summary {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  color: var(--color-ink);
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.journey-recap-item > summary::-webkit-details-marker {
+  display: none;
+}
+
+.journey-recap-item > summary:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+.journey-recap-status {
+  flex: 0 0 auto;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-accent-dark);
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.journey-recap-content {
+  padding: 1rem clamp(1rem, 4vw, 1.4rem) 1.2rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.journey-recap-content .journey-details {
+  max-width: none;
+  margin: 0;
+}
+
+.journey-recap-subtitle {
+  margin: 0;
+  color: var(--color-accent-dark);
+  font-weight: 700;
+}
+
+.journey-recap-content .journey-recap-description {
+  margin: 0.45rem 0 0;
+  text-align: left;
+}
+
+.journey-recap-degree-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.7rem 1rem;
+  margin: 1rem 0 0;
+}
+
+.journey-recap-degree-details > div {
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.journey-recap-degree-details dt {
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.journey-recap-degree-details dd {
+  margin: 0.2rem 0 0;
+  color: var(--color-ink);
+}
+
+.final-section-title {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.final-letter-section > .final-section-title {
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+}
+
+.sealed-letter {
+  position: relative;
+  width: min(100%, 760px);
+  min-height: 355px;
+  margin: 1.25rem auto 0;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.sealed-letter-paper {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 5%;
+  width: 90%;
+  min-height: 240px;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border: 1px solid #d8c9a9;
+  border-radius: 12px;
+  background: var(--final-paper);
+  box-shadow: 0 12px 30px rgb(34 38 43 / 12%);
+  opacity: 0.2;
+  transform: translateY(85px);
+  transition: opacity 1000ms ease-in-out, transform 1000ms ease-in-out;
+}
+
+.sealed-letter.is-open .sealed-letter-paper {
+  opacity: 1;
+  transform: translateY(-8px);
+}
+
+.letter-overline {
+  font-size: 0.7rem;
+}
+
+.letter-heading {
+  margin: 0.35rem 0 1rem;
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+.degree-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.5rem;
+  margin: 0;
+}
+
+.degree-detail {
+  padding-top: 0.55rem;
+  border-top: 1px solid #e6dcc8;
+}
+
+.degree-detail dt {
+  color: var(--final-muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.degree-detail dd {
+  margin: 0.18rem 0 0;
+  font-size: 0.98rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.letter-envelope-back,
+.letter-envelope-front,
+.letter-envelope-flap {
+  position: absolute;
+  right: 0;
+  left: 0;
+}
+
+.letter-envelope-back {
+  z-index: 2;
+  bottom: 0;
+  height: 230px;
+  border: 1px solid #c9b58e;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #e5d4ae, #c8b184);
+  box-shadow: 0 20px 34px rgb(29 36 42 / 14%);
+}
+
+.letter-envelope-front {
+  z-index: 3;
+  bottom: 0;
+  height: 205px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(155deg, #e8d8b7, #cdb991);
+  clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+}
+
+.letter-envelope-flap {
+  z-index: 4;
+  top: 0;
+  height: 58%;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #dcc79e, #c5ad7f);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: rotateX(0);
+  transform-origin: top center;
+  backface-visibility: hidden;
+  transition: transform 1000ms ease-in-out;
+}
+
+.sealed-letter.is-open .letter-envelope-flap {
+  transform: rotateX(-180deg);
+}
+
+.sealed-letter.is-open .letter-envelope-back,
+.sealed-letter.is-open .letter-envelope-front {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.letter-envelope-back,
+.letter-envelope-front {
+  transition: opacity 1000ms ease-in-out, transform 1000ms ease-in-out;
+}
+
+.letter-seal {
+  position: absolute;
+  z-index: 5;
+  top: 58%;
+  left: 50%;
+  display: grid;
+  width: 62px;
+  height: 62px;
+  min-width: 62px;
+  place-items: center;
+  padding: 0;
+  border: 2px solid #7d332c;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b94f43, #762c28 76%);
+  box-shadow: 0 5px 12px rgb(43 22 17 / 25%);
+  color: #f4d893;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transition: left 450ms ease, top 450ms ease, transform 450ms ease, opacity 350ms ease;
+}
+
+.letter-seal svg {
+  width: 30px;
+  height: 30px;
+}
+
+.wax-seal-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+
+.wax-seal-mark {
+  fill: currentColor;
+}
+
+.sealed-letter.is-open .letter-seal {
+  top: auto;
+  right: 1rem;
+  bottom: 0.9rem;
+  left: auto;
+  transform: scale(0.86);
+}
+
+.letter-seal:focus-visible {
+  outline: 3px solid #d19b35;
+  outline-offset: 4px;
+}
+
+@keyframes stone-scene-fade {
+  to {
+    filter: brightness(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes warm-light-flood {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  48% {
+    opacity: 0.98;
+    transform: scale(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes finale-arrive {
+  from {
+    opacity: 0.3;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes finale-dismiss {
+  to {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes ink-write {
+  to {
+    clip-path: inset(0 -2% 0 0);
+  }
+}
+
+@media (max-width: 760px) {
+  .journey-finale {
+    padding-top: 2.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .journey-finale .journey-finale-title {
+    max-width: 100%;
+    font-size: clamp(1.25rem, 7vw, 2.4rem);
+  }
+
+  .journey-ink-line {
+    width: auto;
+  }
+
+  .education-status {
+    white-space: nowrap;
+  }
+
+  .journey-recap {
+    padding-inline: 0.8rem;
+  }
+
+  .journey-recap-item > summary {
+    flex-wrap: wrap;
+    padding-inline: 0.85rem;
+  }
+
+  .journey-recap-degree-details {
+    grid-template-columns: 1fr;
+  }
+
+  .map-landmark-label {
+    font-size: 16px;
+  }
+
+  .corridor-viewport {
+    height: 270px;
+  }
+
+  .walking-character {
+    width: 92px;
+    height: 160px;
+  }
+
+  .walk-control {
+    flex: 1 1 28%;
+    padding-inline: 0.55rem;
+    font-size: 0.88rem;
+  }
+
+  .journey-details {
+    font-size: 0.94rem;
+  }
+
+  .journey-details.has-timeline {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-card {
+    padding: 1.2rem 1rem;
+  }
+
+  .sealed-letter {
+    min-height: 405px;
+  }
+
+  .sealed-letter-paper {
+    left: 2%;
+    width: 96%;
+    min-height: 280px;
+    padding: 1.1rem;
+  }
+
+  .degree-details {
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  .letter-envelope-back {
+    height: 225px;
+  }
+
+  .letter-envelope-front {
+    height: 205px;
+  }
+
+  .letter-envelope-flap {
+    height: 56%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walking-scene.scene-transitioning,
+  .journey-finale,
+  .journey-ink-line {
+    animation: none;
+  }
+
+  .walking-scene.scene-transitioning::after {
+    display: none;
+  }
+
+  .journey-ink-line {
+    clip-path: none;
+  }
+
+  .sealed-letter-paper,
+  .letter-envelope-back,
+  .letter-envelope-front,
+  .letter-envelope-flap,
+  .letter-seal,
+  .journey-retake,
+  .journey-return {
+    transition: none;
+  }
+
+  .walking-character.is-walking .walker-upper-body,
+  .walking-character.is-walking .walk-arm,
+  .walking-character.is-walking .walk-leg {
+    animation: none;
+  }
+
+  .door-leaf,
+  .door-light,
+  .door-warm-glow,
+  .door-wall-shadow,
+  .door-floor-shadow,
+  .door-wood,
+  .door-panel,
+  .cupboard-door-leaf,
+  .distance-progress::-webkit-progress-value,
+  .candle-flame,
+  .candle-core,
+  .door-dust-speck {
+    transition: none;
+    animation: none;
+  }
+}

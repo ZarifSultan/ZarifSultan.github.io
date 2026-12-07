@@ -1,0 +1,90 @@
+.about-page h1 {
+  margin-bottom: 1rem;
+}
+
+.about-summary {
+  max-width: 760px;
+  margin-bottom: 2.5rem;
+}
+
+.about-summary h2 {
+  margin-bottom: 0.65rem;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+}
+
+.about-summary p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.about-cv-button {
+  margin-top: 1rem;
+}
+
+.about-map[hidden],
+.about-fallback[hidden] {
+  display: none;
+}
+
+.about-map {
+  margin-top: 1.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.about-fallback {
+  max-width: 800px;
+}
+
+.about-fallback h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.6rem;
+}
+
+.journey-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.journey-list > li {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-surface);
+}
+
+.journey-list h3 {
+  margin: 0 0 0.5rem;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.journey-list h4 {
+  margin: 0.75rem 0 0.3rem;
+  color: var(--color-ink);
+}
+
+.journey-list p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.journey-list > li > p,
+.journey-list > li > .fallback-timeline {
+  margin-top: 0.5rem;
+}
+
+.fallback-timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fallback-timeline ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--color-muted);
+}

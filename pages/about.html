@@ -8,7 +8,10 @@
     <script src="../js/theme.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/themes.css">
+    <link rel="stylesheet" href="../css/about.css">
+    <link rel="stylesheet" href="../css/walk.css">
     <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/about.js"></script>
   </head>
   <body>
     <header class="site-header">
@@ -46,13 +49,50 @@
       </nav>
     </header>
 
-    <main class="page-main container">
+    <main class="page-main container about-page">
       <p class="eyebrow">About</p>
-      <h1>A little about me</h1>
-      <div class="content-panel">
-        <p>[TODO: Write a short introduction about yourself.]</p>
-        <p>[TODO: Add your interests, skills, or goals.]</p>
-      </div>
+      <h1 data-about-heading>My journey</h1>
+
+      <section class="about-summary" aria-labelledby="about-summary-heading">
+        <h2 id="about-summary-heading" data-about-summary-heading>About me</h2>
+        <p data-about-summary>I'm an IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish and Russian. I like reading, watching films, drawing and making handmade things.</p>
+        <a class="button about-cv-button" href="cv.html" data-about-cv-link>See my CV</a>
+      </section>
+
+      <section class="about-map" id="journey" data-journey-walk hidden aria-label="Interactive journey"></section>
+
+      <section class="about-fallback" data-about-fallback aria-labelledby="journey-fallback-title">
+        <h2 id="journey-fallback-title">Journey</h2>
+        <ol class="journey-list">
+          <li>
+            <h3>School No. 171</h3>
+            <p>My eleven years at School No. 171 were challenging but rewarding, shaping my character and ambitions. I built close friendships and pushed myself to try a wide range of school activities. The encouragement of my teachers and peers helped me step outside my comfort zone and grow into who I am today.</p>
+          </li>
+          <li>
+            <h3>Competitions</h3>
+            <p>Throughout my school years, I took part in a range of competitions and earned high placements in several. Here are a few highlights:</p>
+            <ol class="fallback-timeline">
+              <li>
+                <h4>2023-2025</h4>
+                <ul>
+                  <li>First place at the national (Republic) poem Olympiad.</li>
+                  <li>Bronze medal at AMO.</li>
+                  <li>Gold medals at AMO and SASMO.</li>
+                  <li>Gold medal at SASMO.</li>
+                </ul>
+              </li>
+            </ol>
+          </li>
+          <li>
+            <h3>School life</h3>
+            <p>I was an active participant in the school organization “Narahat ürəklər,” which connected students and teachers. We organized events ourselves, including activities related to COP and the environment, and encouraged other students to take part.</p>
+          </li>
+          <li>
+            <h3>State exam</h3>
+            <p>I took the national university entrance exam in 2025–2026 and scored 677 out of 700. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.</p>
+          </li>
+        </ol>
+      </section>
     </main>
 
     <footer class="site-footer">

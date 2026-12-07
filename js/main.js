@@ -52,3 +52,15 @@ const year = document.querySelector("[data-current-year]");
 if (year) {
   year.textContent = String(new Date().getFullYear());
 }
+
+const profilePhoto = document.querySelector("[data-profile-photo]");
+
+if (profilePhoto) {
+  if (profilePhoto.complete) {
+    profilePhoto.hidden = profilePhoto.naturalWidth === 0;
+  } else {
+    profilePhoto.addEventListener("load", () => {
+      profilePhoto.hidden = false;
+    }, { once: true });
+  }
+}

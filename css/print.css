@@ -1,0 +1,100 @@
+@page {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --color-ink: #111111;
+    --color-muted: #333333;
+    --color-paper: #ffffff;
+    --color-surface: #ffffff;
+    --color-accent: #222222;
+    --color-accent-dark: #222222;
+    --color-line: #b8b8b8;
+    --color-on-accent: #ffffff;
+  }
+
+  html,
+  body {
+    min-width: 0;
+    min-height: 0;
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 8.5pt;
+    line-height: 1.25;
+  }
+
+  .site-header,
+  .site-footer,
+  .cv-print-button {
+    display: none !important;
+  }
+
+  .cv-page {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cv-heading {
+    margin-bottom: 4mm;
+    padding-bottom: 3mm;
+    border-bottom-width: 1px;
+  }
+
+  .cv-heading .eyebrow {
+    margin-bottom: 1mm;
+    font-size: 8pt;
+  }
+
+  .cv-heading h1 {
+    font-size: 23pt;
+  }
+
+  .cv-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 4mm;
+  }
+
+  .cv-column {
+    gap: 3mm;
+  }
+
+  .cv-section {
+    padding: 3mm 3.5mm;
+    border-color: #cccccc;
+    border-radius: 0;
+    background: #ffffff !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv-section h2 {
+    margin-bottom: 1.5mm;
+    font-size: 10pt;
+  }
+
+  .cv-section p,
+  .cv-list strong,
+  .cv-years strong {
+    font-size: 8.5pt;
+  }
+
+  .cv-list,
+  .cv-years {
+    gap: 1.5mm;
+  }
+
+  .cv-list span,
+  .cv-years span {
+    font-size: 8pt;
+  }
+
+  .cv-years li {
+    grid-template-columns: 10mm minmax(0, 1fr);
+    gap: 2mm;
+  }
+}

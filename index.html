@@ -8,9 +8,18 @@
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/intro.css">
     <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/intro.js"></script>
   </head>
   <body>
+    <div id="intro" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title" tabindex="-1" hidden>
+      <button class="intro-skip" type="button" data-skip-intro>Skip intro</button>
+      <div class="intro-dialog">
+        <div class="intro-content" data-intro-content></div>
+      </div>
+    </div>
+
     <header class="site-header">
       <nav class="site-nav container" aria-label="Main navigation">
         <a class="brand" href="index.html">Portfolio</a>
@@ -48,16 +57,24 @@
 
     <main>
       <section class="hero container">
-        <p class="eyebrow">Personal portfolio</p>
-        <h1>Hello, and welcome.</h1>
-        <p class="hero-copy">[TODO: Add a short introduction.]</p>
-        <a class="button" href="pages/projects.html">View my projects <span aria-hidden="true">→</span></a>
-      </section>
-      <section class="home-note">
-        <div class="container">
-          <p class="eyebrow">A little about this site</p>
-          <h2>Work in progress</h2>
-          <p>[TODO: Add a brief note about what visitors can find here.]</p>
+        <div class="profile-frame" role="img" aria-label="Profile photo of Zarif Sultan">
+          <svg class="profile-placeholder" viewBox="0 0 160 160" aria-hidden="true">
+            <circle cx="80" cy="80" r="79" fill="var(--color-line)"/>
+            <circle cx="80" cy="58" r="24" fill="var(--color-muted)" opacity=".75"/>
+            <path d="M32 146c6-29 25-43 48-43s42 14 48 43" fill="var(--color-muted)" opacity=".75"/>
+          </svg>
+          <img class="profile-photo" src="images/profile.jpg" alt="Profile photo of Zarif Sultan" data-profile-photo hidden>
+        </div>
+        <div class="hero-content">
+          <p class="eyebrow">Personal portfolio</p>
+          <h1 tabindex="-1">Zarif Sultan</h1>
+          <p class="hero-copy">I'm Zarif Sultan, a first-year IT student at ADA University.</p>
+          <nav class="hero-actions" aria-label="Explore the site">
+            <a class="button" href="pages/about.html">About</a>
+            <a class="button" href="pages/projects.html">Projects</a>
+            <a class="button" href="pages/cv.html">CV</a>
+            <a class="button" href="pages/game.html">Game</a>
+          </nav>
         </div>
       </section>
     </main>
