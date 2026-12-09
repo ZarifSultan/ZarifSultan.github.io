@@ -1,5 +1,30 @@
 .about-page {
+  position: relative;
   max-width: 1160px;
+}
+
+.about-page::before,
+.about-page::after {
+  position: absolute;
+  z-index: -1;
+  color: var(--academy-gold);
+  content: "✧";
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.about-page::before {
+  top: 1rem;
+  right: 7%;
+}
+
+.about-page::after {
+  top: 25rem;
+  left: 2%;
+  content: "✦";
+  font-size: 0.8rem;
 }
 
 .about-page h1 {
@@ -74,6 +99,13 @@
   font-size: 1.4rem;
 }
 
+.about-summary h2::before {
+  margin-right: 0.45rem;
+  color: var(--academy-gold);
+  content: "❧";
+  font-size: 0.9em;
+}
+
 .about-summary p {
   margin: 0;
   color: var(--color-muted);
@@ -131,6 +163,39 @@
   border: 1px solid rgb(180 139 75 / 36%);
   border-radius: 0.9rem;
   background: rgb(255 253 247 / 72%);
+}
+
+.about-map .walk-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--color-ink);
+}
+
+.about-map .walk-title::before {
+  color: var(--academy-gold);
+  content: "⚜";
+  font-size: 0.8em;
+}
+
+.about-map .walk-description {
+  border-left-color: var(--color-accent);
+  background: #fffaf0;
+  box-shadow: 0 8px 18px rgb(82 57 43 / 7%);
+}
+
+.about-map .map-progress {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(173 137 80 / 42%);
+  border-radius: 0.55rem;
+  background: #fffaf0;
+}
+
+.about-map .map-actions {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid rgb(173 137 80 / 34%);
+  border-radius: 0.7rem;
+  background: linear-gradient(90deg, #fffaf0, #f3e5c7);
 }
 
 .about-map .castle-map {

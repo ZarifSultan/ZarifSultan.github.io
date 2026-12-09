@@ -1,12 +1,44 @@
 .game-page {
   max-width: 1040px;
+  background: #FAF6EE;
+  color: #2C1E1A;
 }
 
 .alchemy-game {
+  color: #2C1E1A;
+}
+
+.alchemy-game {
+  position: relative;
+  isolation: isolate;
   --alchemy-crimson: #823d4a;
   --alchemy-crimson-dark: #632d38;
   --alchemy-gold: #b48b4b;
   --alchemy-cream: #fffaf0;
+}
+
+.alchemy-game::before,
+.alchemy-game::after {
+  position: absolute;
+  z-index: -1;
+  color: var(--alchemy-gold);
+  content: "✧";
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.alchemy-game::before {
+  top: 2rem;
+  left: 5%;
+}
+
+.alchemy-game::after {
+  right: 6%;
+  bottom: 3rem;
+  content: "✦";
+  font-size: 0.85rem;
 }
 
 .game-door-stage {
@@ -111,12 +143,15 @@
 }
 
 .workshop-scene {
+  position: relative;
   max-width: 940px;
   margin: 0 auto;
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--color-line);
   border-radius: 1rem;
-  background: var(--alchemy-cream);
+  background:
+    linear-gradient(135deg, rgb(255 250 240 / 7%), transparent 48%),
+    #221b1a;
   box-shadow: 0 18px 42px rgb(82 57 43 / 10%);
   animation: workshop-arrive 500ms ease-out both;
 }
@@ -124,12 +159,17 @@
 .workshop-header {
   max-width: 680px;
   margin: 0 auto 1.25rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid rgb(173 137 80 / 42%);
+  border-radius: 0.8rem;
+  background: linear-gradient(135deg, #49352d, #2d2524);
+  box-shadow: inset 0 0 0 4px rgb(207 174 103 / 12%), 0 8px 18px rgb(12 8 7 / 30%);
   text-align: center;
 }
 
 .game-kicker {
   margin: 0 0 0.45rem;
-  color: var(--alchemy-crimson);
+  color: #d7a64e;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -137,13 +177,13 @@
 
 .workshop-title {
   margin-bottom: 0.5rem;
-  color: var(--color-ink);
+  color: #fff4d7;
   font-size: clamp(2rem, 5vw, 3.2rem);
 }
 
 .workshop-intro {
   margin: 0;
-  color: var(--color-muted);
+  color: #d8c6a9;
 }
 
 .game-progress-row {
@@ -160,12 +200,12 @@
   appearance: none;
   border: 0;
   border-radius: 999px;
-  background: #e6d7bd;
+  background: #55423a;
 }
 
 .game-progress::-webkit-progress-bar {
   border-radius: 999px;
-  background: #e6d7bd;
+  background: #55423a;
 }
 
 .game-progress::-webkit-progress-value,
@@ -202,7 +242,7 @@
   height: auto;
   margin-bottom: 1.3rem;
   overflow: hidden;
-  border: 1px solid #b48b4b;
+  border: 3px double #8e6d3d;
   border-radius: 0.75rem;
   box-shadow: 0 7px 18px rgb(82 57 43 / 12%);
 }
@@ -211,19 +251,491 @@
   fill: url("#workshop-wall");
 }
 
+.workshop-wall-patina {
+  pointer-events: none;
+}
+
+.wall-aged-seam {
+  fill: none;
+  stroke: #66503e;
+  stroke-linecap: round;
+  stroke-width: 3;
+  opacity: 0.34;
+}
+
+.wall-aged-stain {
+  fill: #5b4739;
+  opacity: 0.14;
+}
+
+.workshop-brickwork {
+  pointer-events: none;
+}
+
+.wall-brick-line {
+  fill: none;
+  stroke: #765f48;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+  opacity: 0.3;
+}
+
 .workshop-table {
-  fill: #6b4634;
+  fill: url("#workshop-wood");
+}
+
+.workshop-vignette {
+  fill: url("#workshop-vignette");
+  pointer-events: none;
+}
+
+.workshop-wood-grain {
+  fill: none;
+  stroke: #2f1e19;
+  stroke-linecap: round;
+  stroke-width: 1.4;
+  opacity: 0.38;
 }
 
 .workshop-shelf {
   fill: none;
-  stroke: #8e603c;
+  stroke: #795237;
   stroke-linecap: round;
   stroke-width: 9;
 }
 
+.alchemy-blueprint {
+  fill: none;
+  stroke: #c9b48a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+  opacity: 0.3;
+}
+
+.blueprint-circle {
+  stroke-dasharray: 4 7;
+}
+
+.blueprint-star,
+.blueprint-crosshair,
+.blueprint-diamond,
+.blueprint-triangle {
+  stroke-width: 1.1;
+}
+
+.scale-stand,
+.scale-base,
+.scale-beam,
+.scale-chain {
+  fill: none;
+  stroke: #9c7139;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.scale-pan {
+  fill: #d3a85d;
+  stroke: #795629;
+  stroke-width: 1.2;
+}
+
+.scroll-paper {
+  fill: #f3dfae;
+  stroke: #a97f42;
+  stroke-width: 1.2;
+}
+
+.scroll-line {
+  fill: none;
+  stroke: #9b7745;
+  stroke-linecap: round;
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.scroll-star {
+  fill: #8a3547;
+  font-family: Georgia, serif;
+  font-size: 13px;
+}
+
+.flask-glass {
+  fill: rgb(255 255 255 / 28%);
+  stroke: #8c9da0;
+  stroke-width: 2;
+}
+
+.flask-neck {
+  fill: none;
+  stroke: #8c9da0;
+  stroke-width: 1.5;
+}
+
+.flask-liquid {
+  fill: #d5aa45;
+  filter: drop-shadow(0 0 5px rgb(235 194 82 / 70%));
+  stroke: #a47732;
+  stroke-width: 1;
+}
+
+.flask-cork {
+  fill: #9c7042;
+  stroke: #694827;
+  stroke-width: 1;
+}
+
+.measuring-cup {
+  fill: rgb(255 255 255 / 45%);
+  stroke: #8c9da0;
+  stroke-width: 1.5;
+}
+
+.stirring-spoon {
+  fill: none;
+  stroke: #8d5f31;
+  stroke-linecap: round;
+  stroke-width: 3;
+}
+
+.round-flask {
+  fill: rgb(255 255 255 / 38%);
+  stroke: #8c9da0;
+  stroke-width: 2;
+}
+
+.distillation-tube {
+  fill: none;
+  stroke: #83979a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+}
+
+.distillation-stand {
+  fill: none;
+  stroke: #5e402d;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.distillation-base {
+  fill: #5e402d;
+  stroke: #34251d;
+  stroke-width: 1;
+}
+
+.distillation-base-ring {
+  fill: none;
+  stroke: #7d5433;
+  stroke-width: 2;
+}
+
+.flask-bubble {
+  fill: none;
+  stroke: #d5aa45;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.mortar-bowl {
+  fill: #927d6e;
+  stroke: #5f4b43;
+  stroke-width: 1.5;
+}
+
+.mortar-pestle {
+  fill: #b69a82;
+  stroke: #604d43;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.lantern-glow {
+  fill: #f5cd67;
+  filter: blur(7px);
+  opacity: 0.3;
+}
+
+.lantern-body {
+  fill: #b48b4b;
+  stroke: #704b2b;
+  stroke-width: 2;
+}
+
+.lantern-frame {
+  fill: none;
+  stroke: #704b2b;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.lantern-flame {
+  fill: #f5c64e;
+  filter: drop-shadow(0 0 5px rgb(255 184 56 / 82%));
+}
+
+.used-ingredient-slot {
+  opacity: 0.58;
+}
+
+.used-ingredient-slot[hidden] {
+  display: none;
+}
+
+.used-ingredient-slot.is-used {
+  opacity: 1;
+}
+
+.used-slot-panel {
+  fill: #4b3027;
+  stroke: #b48b4b;
+  stroke-width: 1.2;
+}
+
+.used-slot-bottle {
+  fill: #6d4a36;
+  stroke: #d3a85d;
+  stroke-width: 1;
+}
+
+.used-ingredient-slot.is-used .used-slot-bottle {
+  fill: #d5aa45;
+  filter: drop-shadow(0 0 4px rgb(235 194 82 / 70%));
+}
+
+.used-slot-check {
+  fill: none;
+  stroke: #fff3bd;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+  opacity: 0;
+}
+
+.used-ingredient-slot.is-used .used-slot-check {
+  opacity: 1;
+}
+
+.used-slot-name {
+  fill: #f3e5c7;
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.elixir-shelf-frame {
+  overflow: visible;
+}
+
+.workshop-svg .elixir-tray {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.35rem;
+  overflow: hidden;
+  border: 2px solid #9c7042;
+  border-radius: 0.4rem;
+  background: #4b3027;
+}
+
+.workshop-svg .elixir-empty {
+  grid-column: 1 / -1;
+  align-self: center;
+  margin: 0;
+  color: #f3e5c7;
+  font-size: 0.62rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.workshop-svg .elixir-card {
+  min-width: 0;
+  gap: 0.25rem;
+  padding: 0.2rem;
+  border-color: #b48b4b;
+  border-radius: 0.25rem;
+  box-shadow: none;
+}
+
+.workshop-svg .elixir-vial {
+  width: 1.2rem;
+  height: 1.55rem;
+  flex: 0 0 1.2rem;
+  font-size: 0.5rem;
+}
+
+.workshop-svg .elixir-card-copy strong {
+  font-size: 0.58rem;
+}
+
+.workshop-svg .elixir-card-copy span {
+  font-size: 0.5rem;
+}
+
 .workshop-jar {
   filter: drop-shadow(2px 3px 2px rgb(61 37 26 / 20%));
+  transition: opacity 180ms ease, filter 180ms ease, transform 180ms ease;
+}
+
+.bottle-body {
+  stroke: rgb(74 48 39 / 62%);
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+  filter: saturate(0.82) sepia(0.14) drop-shadow(2px 3px 2px rgb(34 22 17 / 32%));
+}
+
+.bottle-vial {
+  stroke-width: 1.6;
+}
+
+.bottle-cylinder,
+.bottle-square,
+.bottle-squat {
+  stroke-width: 1.5;
+}
+
+.bottle-parchment-label {
+  fill: #f3dfae;
+  stroke: #9c7042;
+  stroke-width: 0.9;
+}
+
+.bottle-label-tie {
+  fill: none;
+  stroke: #8a5d34;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.bottle-diamond-label {
+  fill: #f3dfae;
+  stroke: #9c7042;
+  stroke-width: 0.9;
+}
+
+.bottle-brass-lid {
+  fill: #b48b4b;
+  stroke: #704b2b;
+  stroke-width: 1.2;
+}
+
+.bottle-wax-seal {
+  fill: #8a3547;
+  stroke: #542632;
+  stroke-width: 1;
+}
+
+.bottle-sheen {
+  fill: none;
+  stroke: rgb(255 249 221 / 72%);
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.bottle-neck {
+  fill: rgb(255 255 255 / 28%);
+  stroke: #8c9da0;
+  stroke-width: 0.8;
+}
+
+.bottle-cork-cap {
+  fill: #9c7042;
+  stroke: #694827;
+  stroke-width: 1;
+}
+
+.bottle-glass-lip {
+  fill: rgb(220 238 234 / 65%);
+  stroke: #7d9696;
+  stroke-width: 1;
+}
+
+.bottle-lip {
+  fill: none;
+  stroke: #c9b68b;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+
+.bottle-grime {
+  fill: none;
+  stroke: #604438;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+  opacity: 0.48;
+}
+
+.bottle-scratch {
+  fill: none;
+  stroke: #c6aa79;
+  stroke-linecap: round;
+  stroke-width: 0.9;
+  opacity: 0.46;
+}
+
+.bottle-parchment-label,
+.bottle-diamond-label {
+  filter: sepia(0.35);
+  opacity: 0.9;
+}
+
+.bottle-cork-cap,
+.bottle-brass-lid,
+.jar-cork {
+  filter: sepia(0.3) saturate(0.75);
+}
+
+.workshop-plants {
+  pointer-events: none;
+}
+
+.plant-pot {
+  fill: #8a4e35;
+  stroke: #4a2d24;
+  stroke-width: 1.5;
+}
+
+.plant-stems {
+  fill: none;
+  stroke: #526946;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.plant-leaves {
+  fill: #71845b;
+  stroke: #3f5239;
+  stroke-linejoin: round;
+  stroke-width: 1;
+}
+
+.workshop-jar.is-used {
+  filter: drop-shadow(0 0 7px rgb(226 190 89 / 72%));
+  transform: translateY(-2px);
+}
+
+.workshop-jar.is-skipped {
+  opacity: 0.62;
+}
+
+.jar-used-mark {
+  fill: none;
+  stroke: #fff3bd;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 3;
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.workshop-jar.is-used .jar-used-mark {
+  opacity: 1;
 }
 
 .jar-cork {
@@ -306,9 +818,17 @@
 
 .round-title {
   margin: 0;
-  color: var(--alchemy-crimson);
+  color: #f2d594;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   text-align: center;
+}
+
+.workshop-scene .recipe-description {
+  color: #d8c6a9;
+}
+
+.workshop-scene .recipe-rule {
+  color: #f2d594;
 }
 
 .recipe-copy {
@@ -336,14 +856,31 @@
 
 .ingredient-choice {
   min-width: 0;
-  padding: 0.9rem;
+  padding: 1.7rem 0.9rem 0.9rem;
   border: 1px solid var(--color-line);
   border-radius: 0.7rem;
-  background: #fffdf7;
+  background: linear-gradient(145deg, #fffdf7, #f2e3c2);
+  box-shadow: 0 5px 14px rgb(82 57 43 / 6%);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.ingredient-choice.is-added {
+  border-color: var(--alchemy-gold);
+  box-shadow: 0 7px 18px rgb(173 137 80 / 16%);
+  transform: translateY(-2px);
+}
+
+.ingredient-choice.is-skipped {
+  opacity: 0.82;
 }
 
 .ingredient-choice legend {
+  position: relative;
+  top: 0.7rem;
+  display: block;
+  margin-bottom: 0.9rem;
   padding: 0 0.35rem;
+  background: #fffaf0;
   color: var(--alchemy-crimson);
   font-family: var(--font-heading);
   font-size: 1.15rem;
@@ -371,6 +908,127 @@
   border-color: var(--alchemy-gold);
   background: #f7e9c9;
   color: var(--alchemy-crimson-dark);
+}
+
+.ingredient-trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.4rem;
+  margin-top: 0.9rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px dashed rgb(173 137 80 / 70%);
+  border-radius: 0.55rem;
+  background: #fff8e9;
+}
+
+.trail-label {
+  color: var(--alchemy-crimson-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.trail-empty {
+  color: var(--color-muted);
+  font-size: 0.84rem;
+}
+
+.ingredient-tag {
+  width: auto;
+  padding: 4px 10px;
+  border: 1px solid #d5ad5d;
+  border-radius: 999px;
+  background: #f7e9c9;
+  color: #62491c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ingredient-flight {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d5ad5d;
+  border-radius: 999px;
+  background: #fff8e9;
+  color: var(--alchemy-crimson-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.ingredient-flight.is-flying {
+  animation: ingredient-drop 700ms cubic-bezier(0.35, 0.8, 0.25, 1) forwards;
+}
+
+.elixir-tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.7rem;
+  margin: 0.8rem 0 1.1rem;
+  padding: 0.75rem;
+  border: 1px solid rgb(173 137 80 / 48%);
+  border-radius: 0.7rem;
+  background: linear-gradient(90deg, #f3e5c7, #fffaf0, #f3e5c7);
+}
+
+.elixir-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.elixir-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid rgb(173 137 80 / 55%);
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--elixir-tint) 18%, #fffaf0);
+  box-shadow: 0 4px 12px rgb(82 57 43 / 7%);
+  animation: elixir-arrive 320ms ease-out both;
+}
+
+.elixir-vial {
+  display: grid;
+  width: 2rem;
+  height: 2.4rem;
+  place-items: center;
+  border: 2px solid var(--elixir-tint);
+  border-radius: 0.55rem 0.55rem 0.7rem 0.7rem;
+  background: color-mix(in srgb, var(--elixir-tint) 72%, #fff6df);
+  color: #fff8e9;
+  font-size: 0.9rem;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 28%), 0 3px 7px rgb(82 57 43 / 14%);
+}
+
+.elixir-card-copy {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.elixir-card-copy strong {
+  overflow: hidden;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.elixir-card-copy span {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
 }
 
 .brew-button,
@@ -483,6 +1141,28 @@
   100% { opacity: 0; transform: translateY(-22px) scale(1.1); }
 }
 
+@keyframes ingredient-drop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--flight-x) - 50%), calc(var(--flight-y) - 50%)) scale(0.7);
+  }
+}
+
+@keyframes elixir-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (max-width: 620px) {
   .game-progress-row {
     grid-template-columns: 1fr auto;
@@ -505,7 +1185,16 @@
   }
 
   .workshop-door-panel,
-  .cauldron-glow {
+  .cauldron-glow,
+  .workshop-jar,
+  .ingredient-choice,
+  .ingredient-flight,
+  .elixir-card {
     transition: none;
+  }
+
+  .ingredient-flight.is-flying,
+  .elixir-card {
+    animation: none;
   }
 }

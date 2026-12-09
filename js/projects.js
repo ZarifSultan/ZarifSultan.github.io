@@ -47,27 +47,48 @@ function makeCard(project) {
   card.dataset.project = String(project.number);
 
   const header = makeElement("header", "project-card-header");
-  header.append(
-    makeElement("span", "project-card-number", String(project.number).padStart(2, "0")),
-    makeIcon(project.icon),
-  );
+  const detailsId = `project-details-${project.number}`;
+  const toggle = makeElement("button", "project-card-toggle");
+  toggle.type = "button";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", detailsId);
+  toggle.setAttribute("aria-label", `Open details for ${project.title}`);
+  const number = makeElement("span", "project-card-number", String(project.number).padStart(2, "0"));
+  const title = makeElement("span", "project-card-name", project.title);
+  toggle.append(number, makeIcon(project.icon), title);
+  header.append(toggle);
   card.append(header);
 
+  const imagePanel = makeElement("div", "project-card-image");
   if (project.image) {
-    const imagePanel = makeElement("div", "project-card-image");
     imagePanel.style.backgroundImage = `url("${project.image}")`;
-    imagePanel.setAttribute("role", "img");
-    imagePanel.setAttribute("aria-label", project.title);
-    card.append(imagePanel);
+  } else {
+    imagePanel.classList.add("project-photo-placeholder");
+    imagePanel.setAttribute("aria-label", `${project.title} project image placeholder`);
+    imagePanel.append(
+      makeElement("span", "project-photo-mark", "✧"),
+      makeElement("span", "project-photo-label", "Project image"),
+    );
   }
+  imagePanel.setAttribute("role", "img");
+  imagePanel.setAttribute("aria-label", imagePanel.getAttribute("aria-label") || project.title);
+  card.append(imagePanel);
 
   const content = makeElement("div", "project-card-content");
+  content.id = detailsId;
+  content.hidden = true;
   content.append(
     makeElement("h2", "project-card-title", project.title),
     makeElement("p", "project-card-description", project.description),
     makeElement("p", "project-card-detail", `${projectLabels.role} ${project.role}`),
     makeElement("p", "project-card-detail", `${projectLabels.team} ${project.team}`),
   );
+
+  const projectLink = makeElement("a", "project-card-link", "Open project link");
+  projectLink.href = project.videos[0]?.url || "#";
+  projectLink.target = "_blank";
+  projectLink.rel = "noreferrer";
+  content.append(projectLink);
 
   const videos = makeElement("div", "project-videos");
   videos.append(makeElement("h3", "project-videos-title", projectLabels.videos));
@@ -86,6 +107,15 @@ function makeCard(project) {
 
   content.append(videos);
   card.append(content);
+  toggle.addEventListener("click", () => {
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!expanded));
+    toggle.setAttribute("aria-label", `${expanded ? "Open" : "Close"} details for ${project.title}`);
+    content.hidden = expanded;
+    if (!expanded) {
+      content.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  });
   return card;
 }
 
