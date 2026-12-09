@@ -1,11 +1,9 @@
 const STORAGE_KEY = "portfolio-state";
 const DEFAULT_STATE = Object.freeze({
-  house: "neutral",
   character: "boy",
-  introDone: false,
+  characterSelected: false,
   mode: "light",
 });
-const VALID_HOUSES = ["neutral", "gryffindor", "hufflepuff", "ravenclaw", "slytherin"];
 const VALID_KEYS = Object.keys(DEFAULT_STATE);
 
 let memoryState = { ...DEFAULT_STATE };
@@ -15,14 +13,11 @@ function validateState(state) {
   if (!state || typeof state !== "object" || Array.isArray(state)) {
     throw new TypeError("State must be an object.");
   }
-  if (state.house !== undefined && !VALID_HOUSES.includes(state.house)) {
-    throw new TypeError("House must be a recognized house palette.");
-  }
   if (state.character !== undefined && !["boy", "girl"].includes(state.character)) {
     throw new TypeError('Character must be "boy" or "girl".');
   }
-  if (state.introDone !== undefined && typeof state.introDone !== "boolean") {
-    throw new TypeError("introDone must be a boolean.");
+  if (state.characterSelected !== undefined && typeof state.characterSelected !== "boolean") {
+    throw new TypeError("characterSelected must be a boolean.");
   }
   if (state.mode !== undefined && !["light", "dark"].includes(state.mode)) {
     throw new TypeError('Mode must be "light" or "dark".');
@@ -40,8 +35,17 @@ function initializeState() {
     const stored = window.localStorage.getItem(STORAGE_KEY);
     if (stored) {
       const parsed = JSON.parse(stored);
-      validateState(parsed);
-      memoryState = { ...DEFAULT_STATE, ...parsed };
+      const savedState = {};
+      for (const key of VALID_KEYS) {
+        if (parsed && Object.prototype.hasOwnProperty.call(parsed, key)) {
+          savedState[key] = parsed[key];
+        }
+      }
+      if (savedState.character !== undefined && savedState.characterSelected === undefined) {
+        savedState.characterSelected = true;
+      }
+      validateState(savedState);
+      memoryState = { ...DEFAULT_STATE, ...savedState };
     }
   } catch {
     memoryState = { ...DEFAULT_STATE };

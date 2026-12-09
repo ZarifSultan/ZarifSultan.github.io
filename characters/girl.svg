@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 210" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="walker-skin-girl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f0c8a4"/>
+      <stop offset="100%" stop-color="#bd8665"/>
+    </linearGradient>
+    <linearGradient id="walker-hair-girl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5c4538"/>
+      <stop offset="100%" stop-color="#211c1a"/>
+    </linearGradient>
+  </defs>
+  <ellipse cx="60" cy="203" rx="22" ry="3.5" class="walker-shadow"/>
+  <g class="walker-body">
+    <g class="walker-backpack">
+      <path d="M28 66q-5 3-5 10v50h13V70q0-5-8-4Z" class="walker-backpack-shell"/>
+      <path d="M29 71q4-5 8 0v48M91 71q-4-5-8 0v48" class="walker-backpack-strap"/>
+      <path d="M25 92h10m50 0h10" class="walker-backpack-seam"/>
+    </g>
+    <g class="walker-hair walker-hair-back">
+      <path d="M46 33Q40 17 54 12q16-6 24 11l2 43-6 55-11-3 2-53q-5 7-10 0l2 53-11 3-4-55Z" class="walker-hair-long"/>
+      <path d="M43 61q7 11 5 52m29-52q-7 11-5 52" class="walker-hair-layer"/>
+    </g>
+    <g class="walker-left-leg walk-leg walk-leg-back">
+      <path d="M40 123h18l-1 39-5 29H41l5-30Z" class="walker-trouser"/>
+      <path d="M41 188h12q7 1 10 8l-1 5H36q-2-8 5-13Z" class="walker-boot"/>
+      <path d="M38 201h25" class="walker-boot-sole"/>
+      <path d="M47 132v48" class="walker-trouser-highlight"/>
+    </g>
+    <g class="walker-right-leg walk-leg walk-leg-front">
+      <path d="M62 123h18l-5 38 5 30H66l-5-29Z" class="walker-trouser"/>
+      <path d="M67 188h12q7 1 10 8l-1 5H62q-2-8 5-13Z" class="walker-boot"/>
+      <path d="M64 201h25" class="walker-boot-sole"/>
+      <path d="M71 132v48" class="walker-trouser-highlight"/>
+    </g>
+    <path d="M54 46h12v10q0 4 4 6l-2 5q-8 3-16 0l-2-5q4-2 4-6Z" class="walker-neck"/>
+    <g class="walker-torso">
+      <path d="M42 61 31 70l5 58q24 7 48 0l5-58-11-9-18 11Z" class="walker-jacket"/>
+      <path d="M49 61 60 75 71 61l-3 37H52Z" class="walker-shirt"/>
+      <path d="M49 61 60 75 71 61" class="walker-collar"/>
+      <path d="M56 74h8l3 25-7 8-7-8Z" class="walker-tie"/>
+      <path d="M56 68h8l2 6-6 5-6-5Z" class="walker-tie-knot"/>
+      <path d="M39 83 36 124m45-41 3 41M48 103l-3 23m27-23 3 23" class="walker-jacket-seam"/>
+      <path d="M36 128q24 6 48 0" class="walker-jacket-hem"/>
+      <path d="M37 101h10l4 4-4 4H37Zm36 0h10l-4 8H73l-4-4Z" class="walker-pocket"/>
+    </g>
+    <g class="walker-left-arm walk-arm walk-arm-back">
+      <path d="M39 67 29 73 20 99l9 5 16-26Z" class="walker-sleeve"/>
+      <path d="M25 100 32 103l-4 18-7-2Z" class="walker-forearm"/>
+      <path d="M21 117q4-4 9 0l-1 8q-4 4-9 0Z" class="walker-hand"/>
+      <path d="M23 119v5m4-5v5" class="walker-hand-detail"/>
+    </g>
+    <g class="walker-right-arm walk-arm walk-arm-front">
+      <path d="M81 67 91 73l9 26-9 5-16-26Z" class="walker-sleeve"/>
+      <path d="M95 100 88 103l4 18 7-2Z" class="walker-forearm"/>
+      <path d="M99 117q-4-4-9 0l1 8q4 4 9 0Z" class="walker-hand"/>
+      <path d="M97 119v5m-4-5v5" class="walker-hand-detail"/>
+    </g>
+    <g class="walker-head">
+      <g class="walker-ears">
+        <circle cx="47" cy="32" r="3" class="walker-ear"/>
+        <circle cx="73" cy="32" r="3" class="walker-ear"/>
+        <path d="M47 30q2 2 0 4m26-4q-2 2 0 4" class="walker-ear-detail"/>
+      </g>
+      <path d="M47 31q1-11 13-13 12 2 13 13l-2 8q-2 7-11 8Q51 47 49 39Z" class="walker-face"/>
+      <g class="walker-face-detail">
+        <path d="M51 31q4-3 7 0m4 0q4-3 7 0" class="walker-brow"/>
+        <ellipse cx="54" cy="36" rx="2.5" ry="1.8" class="walker-eye-white"/>
+        <ellipse cx="66" cy="36" rx="2.5" ry="1.8" class="walker-eye-white"/>
+        <circle cx="55" cy="36" r="1.2" class="walker-pupil"/>
+        <circle cx="67" cy="36" r="1.2" class="walker-pupil"/>
+        <path d="m60 37-1.5 5 2.5 1m-5 3q4 3 8 0" class="walker-face-line"/>
+      </g>
+    </g>
+    <g class="walker-hair walker-hair-front">
+      <path d="M46 33Q41 17 54 12q16-6 24 11l-2 17q-7-11-16-14-6 7-14 9Z" class="walker-hair-fringe"/>
+      <path d="M49 18q8-7 14-5m-11 11q8-6 18-6" class="walker-hair-layer"/>
+      <path d="M48 28q-5 5-3 11m27-11q5 5 3 11" class="walker-hair-strand"/>
+    </g>
+  </g>
+</svg>

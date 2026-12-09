@@ -1,0 +1,336 @@
+.walking-character {
+  position: absolute;
+  z-index: 1;
+  bottom: 4px;
+  width: auto;
+  height: 45%;
+  max-height: 190px;
+  min-height: 112px;
+  overflow: visible;
+  pointer-events: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 2px rgb(22 18 15 / 28%));
+}
+
+.walker-shadow {
+  fill: #241d17;
+  opacity: 0.3;
+}
+
+.walker-backpack-shell {
+  fill: var(--walker-crimson, #8a3547);
+  stroke: #4b2027;
+  stroke-width: 1.2;
+}
+
+.walker-backpack-strap,
+.walker-backpack-seam {
+  fill: none;
+  stroke: #e6bf70;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.walker-jacket,
+.walker-sleeve {
+  fill: var(--walker-crimson, #8a3547);
+  stroke: #4b2027;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walker-jacket-seam,
+.walker-jacket-hem {
+  fill: none;
+  stroke: #e6bf70;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.walker-pocket {
+  fill: #732f3f;
+  stroke: #e6bf70;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-shirt {
+  fill: #fff6df;
+  stroke: #8d744e;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-collar {
+  fill: none;
+  stroke: #fff6df;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.walker-tie,
+.walker-tie-knot {
+  fill: #d7a94d;
+  stroke: #765622;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-trouser {
+  fill: #3e3740;
+  stroke: #28242a;
+  stroke-linejoin: round;
+  stroke-width: 1.1;
+}
+
+.walker-trouser-highlight {
+  fill: none;
+  stroke: #726878;
+  stroke-linecap: round;
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.walker-boot {
+  fill: #4a3028;
+  stroke: #2b211e;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.walker-boot-sole {
+  fill: none;
+  stroke: #211916;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.walker-forearm,
+.walker-hand,
+.walker-neck,
+.walker-ear {
+  fill: url("#walker-skin-boy");
+}
+
+.walker-forearm {
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 5.5;
+}
+
+.walker-hand {
+  stroke: #704e3b;
+  stroke-width: 0.8;
+}
+
+.walker-hand-detail,
+.walker-ear-detail {
+  fill: none;
+  stroke: #815b46;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.walker-neck,
+.walker-face {
+  stroke: #704e3b;
+  stroke-width: 1.2;
+}
+
+.walker-face {
+  fill: url("#walker-skin-boy");
+}
+
+.walking-character.character-girl .walker-forearm,
+.walking-character.character-girl .walker-hand,
+.walking-character.character-girl .walker-neck,
+.walking-character.character-girl .walker-ear,
+.walking-character.character-girl .walker-face {
+  fill: url("#walker-skin-girl");
+}
+
+.walker-hair-cap,
+.walker-hair-long,
+.walker-hair-fringe {
+  fill: url("#walker-hair-boy");
+  stroke: #211c1a;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walking-character.character-girl .walker-hair-long,
+.walking-character.character-girl .walker-hair-fringe {
+  fill: url("#walker-hair-girl");
+}
+
+.walker-hair-layer {
+  fill: none;
+  stroke: #957761;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.walker-hair-strand {
+  fill: none;
+  stroke: #a28167;
+  stroke-linecap: round;
+  stroke-width: 0.9;
+}
+
+.walker-face-detail {
+  fill: #342b29;
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.walker-face-detail path {
+  fill: none;
+}
+
+.walker-eye-white {
+  fill: #f3e8d8;
+  stroke: #684a38;
+  stroke-width: 0.7;
+}
+
+.walker-pupil {
+  fill: #342b29;
+  stroke: none;
+}
+
+.walker-brow {
+  stroke: #4a3329;
+  stroke-width: 1.3;
+}
+
+.walker-face-line {
+  stroke: #815b46;
+  stroke-width: 1;
+}
+
+.walker-body {
+  transform-box: view-box;
+  transform-origin: 60px 124px;
+}
+
+.walker-torso {
+  transform-box: view-box;
+  transform-origin: 60px 76px;
+}
+
+.walker-left-arm {
+  transform-box: view-box;
+  transform-origin: 39px 67px;
+}
+
+.walker-right-arm {
+  transform-box: view-box;
+  transform-origin: 81px 67px;
+}
+
+.walker-left-leg {
+  transform-box: view-box;
+  transform-origin: 49px 123px;
+}
+
+.walker-right-leg {
+  transform-box: view-box;
+  transform-origin: 71px 123px;
+}
+
+.walker-hair {
+  transform-box: view-box;
+  transform-origin: 60px 22px;
+}
+
+.walker-backpack {
+  transform-box: view-box;
+  transform-origin: 60px 72px;
+}
+
+.walking-character.is-walking .walker-body {
+  animation: walker-body-bob 800ms ease-in-out infinite;
+}
+
+.walking-character.is-walking .walker-torso {
+  animation: walker-breathe 800ms ease-in-out infinite;
+}
+
+.walking-character.is-walking .walker-left-arm,
+.walking-character.is-walking .walker-right-arm {
+  animation: walker-arm-swing 800ms ease-in-out infinite;
+}
+
+.walking-character.is-walking .walker-right-arm,
+.walking-character.is-walking .walker-right-leg {
+  animation-delay: -400ms;
+}
+
+.walking-character.is-walking .walker-left-leg,
+.walking-character.is-walking .walker-right-leg {
+  animation: walker-leg-swing 800ms ease-in-out infinite;
+}
+
+.walking-character.is-walking .walker-right-leg {
+  animation-delay: -400ms;
+}
+
+.walking-character.is-walking .walker-hair {
+  animation: walker-hair-sway 800ms ease-in-out infinite;
+}
+
+.walking-character.is-walking .walker-backpack {
+  animation: walker-backpack-sway 800ms ease-in-out infinite;
+}
+
+@keyframes walker-body-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2px) rotate(0.35deg); }
+}
+
+@keyframes walker-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.012); }
+}
+
+@keyframes walker-arm-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(16deg) translateY(-1px); }
+  75% { transform: rotate(-16deg) translateY(1px); }
+}
+
+@keyframes walker-leg-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-20deg) translateY(-1px); }
+  75% { transform: rotate(20deg) translateY(-1px); }
+}
+
+@keyframes walker-hair-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes walker-backpack-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walking-character.is-walking .walker-body,
+  .walking-character.is-walking .walker-torso,
+  .walking-character.is-walking .walker-hair,
+  .walking-character.is-walking .walker-left-arm,
+  .walking-character.is-walking .walker-right-arm,
+  .walking-character.is-walking .walker-left-leg,
+  .walking-character.is-walking .walker-right-leg {
+    animation: none;
+  }
+
+  .walking-character.is-walking .walker-backpack {
+    animation: none;
+  }
+}

@@ -1,60 +1,14 @@
-:root,
-html[data-house="neutral"] {
+:root {
   color-scheme: light;
-  --color-ink: #17231f;
-  --color-muted: #4b5c53;
-  --color-paper: #f5f7f5;
-  --color-surface: #ffffff;
-  --color-accent: #245c49;
-  --color-accent-dark: #194533;
+  --color-ink: #352c2a;
+  --color-muted: #665954;
+  --color-paper: #f9f5eb;
+  --color-surface: #fffdf7;
+  --color-accent: #823d4a;
+  --color-accent-dark: #632d38;
   --color-on-accent: #ffffff;
-  --color-line: #d7e0da;
+  --color-line: #dfd1b9;
 }
-
-html[data-house="gryffindor"] {
-  --color-ink: #32191c;
-  --color-muted: #64474a;
-  --color-paper: #fbf3f2;
-  --color-surface: #ffffff;
-  --color-accent: #7a2934;
-  --color-accent-dark: #5e1c27;
-  --color-on-accent: #ffffff;
-  --color-line: #ead9d8;
-}
-
-html[data-house="hufflepuff"] {
-  --color-ink: #302713;
-  --color-muted: #5f5130;
-  --color-paper: #fbf8ec;
-  --color-surface: #fffefa;
-  --color-accent: #68500b;
-  --color-accent-dark: #4e3b06;
-  --color-on-accent: #ffffff;
-  --color-line: #e7dfc7;
-}
-
-html[data-house="ravenclaw"] {
-  --color-ink: #192238;
-  --color-muted: #46546e;
-  --color-paper: #f2f5fa;
-  --color-surface: #ffffff;
-  --color-accent: #294977;
-  --color-accent-dark: #1d365b;
-  --color-on-accent: #ffffff;
-  --color-line: #d9e0eb;
-}
-
-html[data-house="slytherin"] {
-  --color-ink: #172820;
-  --color-muted: #405b4a;
-  --color-paper: #f0f6f1;
-  --color-surface: #ffffff;
-  --color-accent: #245c43;
-  --color-accent-dark: #184531;
-  --color-on-accent: #ffffff;
-  --color-line: #d6e3d9;
-}
-
 html[data-mode="dark"] {
   color-scheme: dark;
   --color-ink: #f2eee8;
@@ -65,48 +19,4 @@ html[data-mode="dark"] {
   --color-accent-dark: #c1dcfb;
   --color-on-accent: #142033;
   --color-line: #454b53;
-}
-
-html[data-mode="dark"][data-house="gryffindor"] {
-  --color-ink: #fff0ed;
-  --color-muted: #e4c4c1;
-  --color-paper: #211719;
-  --color-surface: #302123;
-  --color-accent: #ffabb2;
-  --color-accent-dark: #ffc2c6;
-  --color-on-accent: #35171b;
-  --color-line: #59383b;
-}
-
-html[data-mode="dark"][data-house="hufflepuff"] {
-  --color-ink: #fff6d8;
-  --color-muted: #e8d9a8;
-  --color-paper: #211d12;
-  --color-surface: #302a19;
-  --color-accent: #f5d276;
-  --color-accent-dark: #ffe3a0;
-  --color-on-accent: #30220a;
-  --color-line: #574a2e;
-}
-
-html[data-mode="dark"][data-house="ravenclaw"] {
-  --color-ink: #edf2ff;
-  --color-muted: #c8d3ec;
-  --color-paper: #151a25;
-  --color-surface: #202838;
-  --color-accent: #a9c5ff;
-  --color-accent-dark: #c2d5ff;
-  --color-on-accent: #17233c;
-  --color-line: #3c4a63;
-}
-
-html[data-mode="dark"][data-house="slytherin"] {
-  --color-ink: #eaf8ed;
-  --color-muted: #c1dfc8;
-  --color-paper: #141d18;
-  --color-surface: #1e2b23;
-  --color-accent: #9cddb2;
-  --color-accent-dark: #b6ecc8;
-  --color-on-accent: #14251a;
-  --color-line: #385242;
 }

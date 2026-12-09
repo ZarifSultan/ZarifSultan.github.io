@@ -1,4 +1,5 @@
 .walk-screen {
+  --walker-crimson: #8a3547;
   --castle-paper: #e8dfce;
   --castle-stone-front: #b9ac94;
   --castle-stone-side: #5c5246;
@@ -59,6 +60,71 @@
   stroke-linecap: round;
 }
 
+.castle-surroundings {
+  pointer-events: none;
+}
+
+.castle-label-group {
+  pointer-events: none;
+}
+
+.castle-cloud {
+  fill: #fffdf6;
+  opacity: 0.42;
+}
+
+.castle-distant-hills {
+  fill: #9d9a8d;
+  opacity: 0.48;
+}
+
+.castle-moat {
+  fill: #8fa9aa;
+  stroke: #536f70;
+  stroke-width: 2;
+  opacity: 0.86;
+}
+
+.castle-water-line {
+  fill: none;
+  stroke: #c9d8d0;
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.72;
+}
+
+.castle-bridge {
+  fill: #9c7049;
+  stroke: #533d2c;
+  stroke-width: 2;
+}
+
+.castle-rock {
+  fill: #827a6a;
+  stroke: #4b463d;
+  stroke-width: 2;
+}
+
+.castle-tree-trunk {
+  fill: #624733;
+  stroke: #3e3027;
+  stroke-width: 1.5;
+}
+
+.castle-tree-canopy {
+  fill: #657650;
+  stroke: #3d4c37;
+  stroke-width: 2;
+}
+
+.castle-tree-highlight {
+  fill: none;
+  stroke: #a7ad78;
+  stroke-linecap: round;
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
 .castle-ground-shadow {
   fill: var(--castle-ground-shadow);
   opacity: 0.55;
@@ -113,24 +179,6 @@
   filter: drop-shadow(3px 4px 2px rgb(20 27 25 / 24%));
 }
 
-.castle-final-door-frame {
-  fill: #c6a567;
-  stroke: var(--castle-ink);
-  stroke-width: 1.5;
-}
-
-.castle-final-door {
-  fill: #30261c;
-  stroke: #6e5534;
-  stroke-width: 1.2;
-}
-
-.castle-final-door-handle {
-  fill: #f2d594;
-  stroke: #573f20;
-  stroke-width: 0.8;
-}
-
 .castle-flag {
   fill: #8d4039;
   stroke: #4a2d2b;
@@ -150,6 +198,221 @@
   opacity: 0.45;
 }
 
+.castle-window {
+  fill: url("#castle-window");
+  stroke: #e3d3b3;
+  stroke-width: 3;
+}
+
+.castle-masonry {
+  fill: none;
+  stroke: #4d493f;
+  stroke-linecap: round;
+  stroke-width: 1.3;
+  opacity: 0.34;
+}
+
+.castle-iso-shadow {
+  fill: var(--castle-ground-shadow);
+  opacity: 0.42;
+}
+
+.castle-iso-window {
+  fill: url("#castle-window");
+  stroke: #e3d3b3;
+  stroke-linejoin: round;
+  stroke-width: 1.4;
+}
+
+.castle-iso-gate {
+  fill: var(--castle-ink);
+  stroke: var(--castle-metal);
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.castle-route-marker {
+  fill: #8d4039;
+  stroke: #f2d594;
+  stroke-width: 2;
+}
+
+.castle-route-number {
+  fill: #fff8e9;
+  font-family: var(--font-body);
+  font-size: 9px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.castle-tower-part,
+.castle-interactive-tower {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: filter 180ms ease, transform 180ms ease, fill 220ms ease, stroke 220ms ease;
+}
+
+.castle-interactive-tower {
+  fill: transparent;
+  stroke: none;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.castle-tower-part.is-map-highlighted {
+  filter: drop-shadow(0 0 5px #f2d594);
+  transform: translateY(-6px);
+}
+
+.castle-interactive-tower.is-map-highlighted {
+  filter: drop-shadow(0 0 5px #f2d594);
+  transform: translateY(-6px);
+}
+
+.castle-iso-window.is-read {
+  fill: #f2d594;
+  filter: drop-shadow(0 0 4px #f2d594);
+}
+
+.castle-model-flag {
+  pointer-events: none;
+}
+
+.castle-flag-pole {
+  stroke: #4a2d2b;
+  stroke-linecap: round;
+  stroke-width: 1;
+}
+
+.castle-flag-cloth {
+  fill: #8d4039;
+  stroke: #4a2d2b;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: map-flag-sway 4s ease-in-out infinite;
+}
+
+.castle-model-flag.is-read .castle-flag-cloth {
+  fill: #c6a567;
+  stroke: #735a37;
+}
+
+.castle-drawbridge {
+  fill: #9c7049;
+  stroke: #533d2c;
+  stroke-width: 1.8;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  transform: rotate(-18deg);
+  transition: transform 700ms cubic-bezier(0.35, 0.8, 0.25, 1);
+}
+
+.castle-map.is-unlocked .castle-drawbridge {
+  transform: rotate(0deg);
+}
+
+.castle-map.is-unlocked .castle-final-gate {
+  filter: drop-shadow(0 0 7px #f2d594);
+  stroke: #f2d594;
+}
+
+.castle-cloud {
+  animation: map-cloud-drift 18s ease-in-out infinite alternate;
+}
+
+.map-marker-head {
+  fill: #d9b79f;
+  stroke: #704e3b;
+  stroke-width: 1;
+}
+
+.map-marker-body {
+  fill: var(--color-accent);
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+
+.map-marker-limbs {
+  fill: none;
+  stroke: #4a342d;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.map-marker-lantern {
+  fill: #d7a64e;
+  stroke: #704e3b;
+  stroke-width: 1.2;
+}
+
+.map-marker-lantern-line {
+  fill: none;
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.map-story-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+@keyframes map-flag-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes map-cloud-drift {
+  from { transform: translateX(-3px); }
+  to { transform: translateX(9px); }
+}
+
+.castle-label-pointer {
+  stroke: #8d7e67;
+  stroke-linecap: round;
+  stroke-width: 1;
+}
+
+.castle-label-tag {
+  fill: #fbf6ea;
+  stroke: #8d7e67;
+  stroke-width: 1;
+}
+
+.castle-label-text {
+  fill: var(--castle-ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.castle-map-key {
+  display: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.map-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.map-actions .map-progress {
+  margin: 0;
+}
+
+.map-actions .walk-primary {
+  margin-top: 0;
+}
+
 .candle-core {
   fill: url("#candle-core");
   animation: candle-flicker 900ms ease-in-out infinite alternate;
@@ -162,12 +425,6 @@
     opacity: 0.55;
     transform: scale(0.82, 1.08);
   }
-}
-
-.castle-window {
-  fill: url("#castle-window");
-  stroke: #e3d3b3;
-  stroke-width: 3;
 }
 
 .fantasy-owl .owl-body {
@@ -214,6 +471,7 @@
   stroke-dasharray: 2 10;
   stroke-linecap: round;
   stroke-width: 5.5;
+  pointer-events: none;
 }
 
 .map-landmark-label {
@@ -1431,89 +1689,266 @@
   fill: var(--color-accent-dark);
 }
 
-.walking-character.is-walking .walker-upper-body {
-  animation: walk-body-bob 420ms ease-in-out infinite;
+.walker-backpack-shell {
+  fill: var(--walker-crimson);
+  stroke: #4b2027;
+  stroke-width: 1.2;
+}
+
+.walker-backpack-strap,
+.walker-backpack-seam {
+  fill: none;
+  stroke: #e6bf70;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.walker-jacket,
+.walker-sleeve {
+  fill: var(--walker-crimson);
+  stroke: #4b2027;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walker-jacket-seam,
+.walker-jacket-hem {
+  fill: none;
+  stroke: #e6bf70;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.walker-shirt {
+  fill: #fff6df;
+  stroke: #8d744e;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-collar {
+  fill: none;
+  stroke: #fff6df;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.walker-tie,
+.walker-tie-knot {
+  fill: #d7a94d;
+  stroke: #765622;
+  stroke-linejoin: round;
+  stroke-width: 0.8;
+}
+
+.walker-trouser {
+  fill: #3e3740;
+  stroke: #28242a;
+  stroke-linejoin: round;
+  stroke-width: 1.1;
+}
+
+.walker-trouser-highlight {
+  fill: none;
+  stroke: #726878;
+  stroke-linecap: round;
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.walker-boot {
+  fill: #4a3028;
+  stroke: #2b211e;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.walker-boot-sole {
+  fill: none;
+  stroke: #211916;
+  stroke-linecap: round;
+  stroke-width: 2;
+}
+
+.walker-forearm,
+.walker-hand,
+.walker-neck,
+.walker-ear {
+  fill: url("#walker-skin");
+}
+
+.walker-forearm {
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 5.5;
+}
+
+.walker-hand {
+  stroke: #704e3b;
+  stroke-width: 0.8;
+}
+
+.walker-hand-detail,
+.walker-ear-detail {
+  fill: none;
+  stroke: #815b46;
+  stroke-linecap: round;
+  stroke-width: 0.8;
+}
+
+.walker-neck {
+  stroke: #bd8665;
+  stroke-width: 0.6;
+}
+
+.walker-face {
+  fill: url("#walker-skin");
+  stroke: #704e3b;
+  stroke-width: 1.2;
+}
+
+.walker-hair-cap,
+.walker-hair-long,
+.walker-hair-fringe {
+  fill: url("#walker-hair");
+  stroke: #211c1a;
+  stroke-linejoin: round;
+  stroke-width: 1.2;
+}
+
+.walker-hair-layer {
+  fill: none;
+  stroke: #957761;
+  stroke-linecap: round;
+  stroke-width: 1.1;
+}
+
+.walker-face-detail {
+  fill: #342b29;
+  stroke: #704e3b;
+  stroke-linecap: round;
+  stroke-width: 1.2;
+}
+
+.walker-face-detail path {
+  fill: none;
+}
+
+.walker-eye-white {
+  fill: #f3e8d8;
+  stroke: #684a38;
+  stroke-width: 0.7;
+}
+
+.walker-pupil {
+  fill: #342b29;
+  stroke: none;
+}
+
+.walker-brow {
+  stroke: #4a3329;
+  stroke-width: 1.3;
+}
+
+.walker-face-line {
+  stroke: #815b46;
+  stroke-width: 1;
+}
+
+.walker-body {
   transform-box: view-box;
-  transform-origin: 60px 142px;
+  transform-origin: 60px 124px;
 }
 
-.walking-character.is-walking .walk-arm-front,
-.walking-character.is-walking .walk-leg-back {
-  animation: walk-arm-swing 420ms ease-in-out infinite;
+.walker-torso {
   transform-box: view-box;
+  transform-origin: 60px 76px;
 }
 
-.walking-character.is-walking .walk-arm-back,
-.walking-character.is-walking .walk-leg-front {
-  animation: walk-arm-swing 420ms ease-in-out infinite;
-  animation-delay: -210ms;
+.walker-left-arm {
   transform-box: view-box;
+  transform-origin: 39px 67px;
 }
 
-.walking-character.is-walking .walk-leg-front,
-.walking-character.is-walking .walk-leg-back {
-  animation-name: walk-leg-swing;
+.walker-right-arm {
+  transform-box: view-box;
+  transform-origin: 81px 67px;
 }
 
-.walking-character.is-walking .walk-arm-back {
-  transform-origin: 38px 82px;
+.walker-left-leg {
+  transform-box: view-box;
+  transform-origin: 49px 123px;
 }
 
-.walking-character.is-walking .walk-arm-front {
-  transform-origin: 82px 82px;
+.walker-right-leg {
+  transform-box: view-box;
+  transform-origin: 71px 123px;
 }
 
-.walking-character.is-walking .walk-leg-back {
-  transform-origin: 49px 142px;
+.walker-hair {
+  transform-box: view-box;
+  transform-origin: 60px 22px;
 }
 
-.walking-character.is-walking .walk-leg-front {
-  transform-origin: 69px 142px;
+.walking-character.is-walking .walker-body {
+  animation: walker-body-bob 800ms ease-in-out infinite;
 }
 
-@keyframes walk-body-bob {
-  0%,
-  50%,
-  100% {
-    transform: translateY(0);
-  }
-
-  25%,
-  75% {
-    transform: translateY(-1px);
-  }
+.walking-character.is-walking .walker-torso {
+  animation: walker-breathe 800ms ease-in-out infinite;
 }
 
-@keyframes walk-arm-swing {
-  0%,
-  50%,
-  100% {
-    transform: rotate(0);
-  }
-
-  25% {
-    transform: rotate(7deg);
-  }
-
-  75% {
-    transform: rotate(-7deg);
-  }
+.walking-character.is-walking .walker-left-arm,
+.walking-character.is-walking .walker-right-arm {
+  animation: walker-arm-swing 800ms ease-in-out infinite;
 }
 
-@keyframes walk-leg-swing {
-  0%,
-  50%,
-  100% {
-    transform: rotate(0);
-  }
+.walking-character.is-walking .walker-right-arm,
+.walking-character.is-walking .walker-right-leg {
+  animation-delay: -400ms;
+}
 
-  25% {
-    transform: rotate(8deg);
-  }
+.walking-character.is-walking .walker-left-leg,
+.walking-character.is-walking .walker-right-leg {
+  animation: walker-leg-swing 800ms ease-in-out infinite;
+}
 
-  75% {
-    transform: rotate(-8deg);
-  }
+.walking-character.is-walking .walker-right-leg {
+  animation-delay: -400ms;
+}
+
+.walking-character.is-walking .walker-hair {
+  animation: walker-hair-sway 800ms ease-in-out infinite;
+}
+
+@keyframes walker-body-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes walker-breathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.012); }
+}
+
+@keyframes walker-arm-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+}
+
+@keyframes walker-leg-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-20deg); }
+  75% { transform: rotate(20deg); }
+}
+
+@keyframes walker-hair-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
 }
 
 .distance-label {
@@ -2239,6 +2674,33 @@
   }
 }
 
+@media (max-width: 640px) {
+  .castle-label-text {
+    font-size: 13px;
+  }
+
+  .castle-map-key:not([hidden]) {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.7rem;
+  }
+
+  .castle-map-key li {
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #8d7e67;
+    border-radius: 0.5rem;
+    background: #fbf6ea;
+    color: #2c2a26;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+
+  .map-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+}
+
 @media (max-width: 600px) {
   .journey-finale .journey-finale-title {
     max-width: 100%;
@@ -2351,10 +2813,25 @@
     transition: none;
   }
 
-  .walking-character.is-walking .walker-upper-body,
-  .walking-character.is-walking .walk-arm,
-  .walking-character.is-walking .walk-leg {
+  .walking-character.is-walking .walker-body,
+  .walking-character.is-walking .walker-torso,
+  .walking-character.is-walking .walker-hair,
+  .walking-character.is-walking .walker-left-arm,
+  .walking-character.is-walking .walker-right-arm,
+  .walking-character.is-walking .walker-left-leg,
+  .walking-character.is-walking .walker-right-leg {
     animation: none;
+  }
+
+  .castle-flag-cloth,
+  .castle-cloud {
+    animation: none;
+  }
+
+  .castle-drawbridge,
+  .castle-tower-part,
+  .castle-interactive-tower {
+    transition: none;
   }
 
   .door-leaf,

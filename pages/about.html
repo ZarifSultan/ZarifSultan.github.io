@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-house="neutral" data-mode="light">
+<html lang="en" data-mode="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,13 +10,24 @@
     <link rel="stylesheet" href="../css/themes.css">
     <link rel="stylesheet" href="../css/about.css">
     <link rel="stylesheet" href="../css/walk.css">
+    <link rel="stylesheet" href="../characters/characters.css">
     <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/character.js"></script>
     <script type="module" src="../js/about.js"></script>
   </head>
   <body>
     <header class="site-header">
       <nav class="site-nav container" aria-label="Main navigation">
-        <a class="brand" href="../index.html">Portfolio</a>
+        <div class="brand-tools">
+          <a class="brand" href="../index.html">Portfolio</a>
+          <button class="character-toggle" type="button" data-character-toggle hidden aria-label="Change character" title="Change character">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+              <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5.5 20c.7-3.5 2.8-5.3 6.5-5.3s5.8 1.8 6.5 5.3M4 8.5a8 8 0 0 1 4-3.2M20 15.5a8 8 0 0 1-4 3.2M5 5.2 8.1 5M4.6 8.1 4 5.2M19 18.8l-3.1.2M19.4 15.9l.6 2.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+            </svg>
+            <span class="sr-only">Change character</span>
+          </button>
+        </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>
           <span class="sr-only">Toggle navigation</span>
           <span class="nav-toggle-line"></span>
@@ -104,8 +115,6 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a class="replay-link" href="../index.html" data-replay-intro>Replay intro</a>
-        <p class="fan-note">Fan-made, not affiliated with Warner Bros. or J.K. Rowling.</p>
       </div>
     </footer>
   </body>

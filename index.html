@@ -1,28 +1,30 @@
 <!doctype html>
-<html lang="en" data-house="neutral" data-mode="light">
+<html lang="en" data-mode="light">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A personal portfolio website.">
+    <meta name="description" content="Zarif Sultan's personal portfolio.">
     <title>Home | Personal Portfolio</title>
     <script src="js/theme.js"></script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/themes.css">
-    <link rel="stylesheet" href="css/intro.css">
+    <link rel="stylesheet" href="characters/characters.css">
     <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/intro.js"></script>
+    <script type="module" src="js/character.js"></script>
   </head>
   <body>
-    <div id="intro" class="intro-overlay" role="dialog" aria-modal="true" aria-labelledby="intro-title" tabindex="-1" hidden>
-      <button class="intro-skip" type="button" data-skip-intro>Skip intro</button>
-      <div class="intro-dialog">
-        <div class="intro-content" data-intro-content></div>
-      </div>
-    </div>
-
     <header class="site-header">
       <nav class="site-nav container" aria-label="Main navigation">
-        <a class="brand" href="index.html">Portfolio</a>
+        <div class="brand-tools">
+          <a class="brand" href="index.html">Portfolio</a>
+          <button class="character-toggle" type="button" data-character-toggle hidden aria-label="Change character" title="Change character">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20">
+              <circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M5.5 20c.7-3.5 2.8-5.3 6.5-5.3s5.8 1.8 6.5 5.3M4 8.5a8 8 0 0 1 4-3.2M20 15.5a8 8 0 0 1-4 3.2M5 5.2 8.1 5M4.6 8.1 4 5.2M19 18.8l-3.1.2M19.4 15.9l.6 2.9" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"/>
+            </svg>
+            <span class="sr-only">Change character</span>
+          </button>
+        </div>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" hidden>
           <span class="sr-only">Toggle navigation</span>
           <span class="nav-toggle-line"></span>
@@ -66,14 +68,11 @@
           <img class="profile-photo" src="images/profile.jpg" alt="Profile photo of Zarif Sultan" data-profile-photo hidden>
         </div>
         <div class="hero-content">
-          <p class="eyebrow">Personal portfolio</p>
-          <h1 tabindex="-1">Zarif Sultan</h1>
-          <p class="hero-copy">I'm Zarif Sultan, a first-year IT student at ADA University.</p>
+          <p class="eyebrow">Zarif Sultan · IT student at ADA University</p>
+          <h1 tabindex="-1">Welcome to my website</h1>
+          <p class="hero-copy">I'm a first-year IT student who enjoys programming in Python, reading, and drawing.</p>
           <nav class="hero-actions" aria-label="Explore the site">
-            <a class="button" href="pages/about.html">About</a>
-            <a class="button" href="pages/projects.html">Projects</a>
-            <a class="button" href="pages/cv.html">CV</a>
-            <a class="button" href="pages/game.html">Game</a>
+            <a class="button" href="pages/about.html#journey" data-begin-exploring>Begin exploring</a>
           </nav>
         </div>
       </section>
@@ -88,8 +87,6 @@
           </svg>
           <span>GitHub</span>
         </a>
-        <a class="replay-link" href="index.html" data-replay-intro>Replay intro</a>
-        <p class="fan-note">Fan-made, not affiliated with Warner Bros. or J.K. Rowling.</p>
       </div>
     </footer>
   </body>

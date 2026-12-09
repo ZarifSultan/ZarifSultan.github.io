@@ -7,12 +7,13 @@
 }
 
 .project-card {
+  position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--color-line);
   border-radius: 14px;
   background: var(--color-surface);
-  box-shadow: 0 8px 24px rgb(23 35 31 / 6%);
+  box-shadow: 0 8px 24px rgb(82 57 43 / 7%);
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -22,32 +23,38 @@
 }
 
 .project-card-header {
-  min-height: 132px;
+  min-height: 120px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 1.5rem 1.75rem;
-  background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
-  color: var(--color-on-accent, #ffffff);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+  color: var(--color-accent);
 }
 
 .project-card-number {
   font-family: var(--font-heading);
-  font-size: clamp(2.5rem, 5vw, 3.5rem);
-  font-weight: 800;
-  letter-spacing: -0.07em;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  letter-spacing: -0.03em;
   line-height: 1;
 }
 
 .project-icon {
-  width: 52px;
-  height: 52px;
+  width: 46px;
+  height: 46px;
   overflow: visible;
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.5;
+  transition: filter 180ms ease;
+}
+
+.project-card:hover .project-icon {
+  filter: drop-shadow(0 0 5px var(--academy-gold));
 }
 
 .project-card-content {
@@ -60,6 +67,17 @@
   font-size: 1.5rem;
   letter-spacing: -0.04em;
   line-height: 1.2;
+}
+
+.project-card-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-left: 0.4rem;
+  background: var(--academy-gold);
+  mask: var(--academy-sparkle) center / contain no-repeat;
+  -webkit-mask: var(--academy-sparkle) center / contain no-repeat;
 }
 
 .project-card-description {

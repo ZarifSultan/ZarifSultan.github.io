@@ -7,7 +7,6 @@ const modeButton = document.querySelector("[data-mode-toggle]");
 const modeLabel = document.querySelector("[data-mode-label]");
 
 function applyState(state) {
-  root.dataset.house = state.house;
   root.dataset.mode = state.mode;
 
   if (modeLabel) {
@@ -36,12 +35,6 @@ if (modeButton) {
     setState({ mode: state.mode === "light" ? "dark" : "light" });
   });
 }
-
-document.querySelectorAll("[data-replay-intro]").forEach((link) => {
-  link.addEventListener("click", () => {
-    setState({ introDone: false });
-  });
-});
 
 window.addEventListener("statechange", (event) => {
   applyState(event.detail);

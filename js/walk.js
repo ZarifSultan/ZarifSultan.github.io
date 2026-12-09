@@ -51,6 +51,14 @@ if (content && fallback) {
   let leftWalkButton;
   let rightWalkButton;
   let heldStepTimer = 0;
+  let mapSvg;
+  let mapScreen;
+  let mapRoutePoints = [];
+  let mapMarker;
+  let mapWalkFrame = 0;
+  let mapWalkIndex = 0;
+  let mapWalkWaiting = false;
+  let mapAnnouncement;
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -222,174 +230,6 @@ if (content && fallback) {
     svg.append(defs);
   }
 
-  function drawCastle(svg, mobile) {
-    const castle = makeSvgElement("g", { class: "map-castle" });
-    if (mobile) {
-      castle.append(
-        makeSvgElement("path", {
-          d: "M24 134 210 42 396 134v568L210 824 24 702Z",
-          class: "castle-ground-shadow",
-        }),
-        makeSvgElement("path", {
-          d: "M48 143 210 70 372 143v535L210 785 48 678Z",
-          class: "castle-courtyard",
-        }),
-        makeSvgElement("path", {
-          d: "M24 134 66 153v510L24 702ZM396 134l-42 19v510l42 39Z",
-          class: "castle-wall-side",
-        }),
-        makeSvgElement("path", {
-          d: "M48 143 210 70l162 73v62L210 130 48 205Z",
-          class: "castle-wall-top",
-        }),
-        makeSvgElement("path", {
-          d: "M48 678 210 785l162-107v35L210 824 48 713Z",
-          class: "castle-wall-front",
-        }),
-        makeSvgElement("path", {
-          d: "M105 240 210 194l105 46v112l-105 48-105-48Z",
-          class: "castle-wall-side",
-        }),
-        makeSvgElement("path", {
-          d: "M210 194 315 240v112l-105 48Z",
-          class: "castle-wall-front",
-        }),
-        makeSvgElement("path", {
-          d: "m105 240 105-52 105 52-105 51Z",
-          class: "castle-roof-top",
-        }),
-        makeSvgElement("path", {
-          d: "M72 250v-15l23 8v405l-23-15Zm276 0v-15l-23 8v405l23-15Z",
-          class: "castle-battlement",
-        }),
-      );
-      for (const [x, y] of [[145, 275], [275, 275], [145, 322], [275, 322]]) {
-        castle.append(makeSvgElement("rect", {
-          x, y, width: 20, height: 34, rx: 10, class: "castle-window",
-        }));
-      }
-      addCastleTower(castle, 82, 244, 0.62);
-      addCastleTower(castle, 338, 244, 0.62);
-      addCastleTower(castle, 82, 505, 0.48);
-      addCastleTower(castle, 338, 610, 0.48, true);
-      addCastleTower(castle, 210, 178, 0.88);
-      castle.append(makeSvgElement("path", {
-        d: "M80 370h75m110 0h80M80 455h85m108 0h65M82 568h68m120 0h76M85 650h76m102 0h72",
-        class: "castle-stonework",
-      }));
-    } else {
-      castle.append(
-        makeSvgElement("path", {
-          d: "M24 258 380 144 736 258 380 414Z",
-          class: "castle-ground-shadow",
-        }),
-        makeSvgElement("path", {
-          d: "M54 260 380 166 706 260 380 390Z",
-          class: "castle-courtyard",
-        }),
-        makeSvgElement("path", {
-          d: "M54 260 105 245v96l-51 19ZM706 260l-51-15v96l51 19Z",
-          class: "castle-wall-side",
-        }),
-        makeSvgElement("path", {
-          d: "M105 245 245 207v96l-140 38ZM515 207l140 38v96l-140-38Z",
-          class: "castle-wall-front",
-        }),
-        makeSvgElement("path", {
-          d: "M105 245 245 207l-18-32-140 42ZM515 207l140 38-18-30-140-40Z",
-          class: "castle-wall-top",
-        }),
-        makeSvgElement("path", {
-          d: "M245 207 380 164l135 43v127l-135 52-135-52Z",
-          class: "castle-wall-side",
-        }),
-        makeSvgElement("path", {
-          d: "M380 164 515 207v127l-135 52Z",
-          class: "castle-wall-front",
-        }),
-        makeSvgElement("path", {
-          d: "m245 207 135-54 135 54-135 53Z",
-          class: "castle-roof-top",
-        }),
-      );
-      addCastleTower(castle, 132, 218, 0.9);
-      addCastleTower(castle, 628, 218, 0.9, true);
-      addCastleTower(castle, 275, 208, 0.65);
-      addCastleTower(castle, 485, 208, 0.65);
-      addCastleTower(castle, 380, 187, 1.08);
-      castle.append(makeSvgElement("path", {
-        d: "M66 286h68m45 0h60m320 0h50m46 0h39M82 326h62m49 0h48m334 0h48m40 0h28M260 302h52m215 0h48",
-        class: "castle-stonework",
-      }));
-    }
-    svg.append(castle);
-  }
-
-  function addCastleTower(parent, x, y, scale = 1, isFinalDoor = false) {
-    const tower = makeSvgElement("g", {
-      class: "castle-tower",
-      transform: `translate(${x} ${y}) scale(${scale})`,
-    });
-    tower.append(
-      makeSvgElement("path", {
-        d: "M-30 0 0-13v96l-30-11Z",
-        class: "castle-tower-side",
-      }),
-      makeSvgElement("path", {
-        d: "M0-13 30 0v96L0 83Z",
-        class: "castle-tower-front",
-      }),
-      makeSvgElement("path", {
-        d: "M-34 0 0-19v-49l-34 22Z",
-        class: "castle-roof-side",
-      }),
-      makeSvgElement("path", {
-        d: "M0-19 34 0v-46L0-68Z",
-        class: "castle-roof-front",
-      }),
-      makeSvgElement("path", {
-        d: "m-34-46 34-22 34 22L0-27Z",
-        class: "castle-roof-top",
-      }),
-      makeSvgElement("rect", {
-        x: -19, y: 17, width: 12, height: 25, rx: 6, class: "castle-window",
-      }),
-      makeSvgElement("rect", {
-        x: 7, y: 15, width: 12, height: 25, rx: 6, class: "castle-window",
-      }),
-      makeSvgElement("rect", {
-        x: 7, y: 54, width: 12, height: 21, rx: 6, class: "castle-window",
-      }),
-      makeSvgElement("path", {
-        d: "M0-68v-25l22 8v14L0-78Z",
-        class: "castle-flag",
-      }),
-      makeSvgElement("path", {
-        d: "M-30 83 0 96l30-13",
-        class: "castle-stonework",
-      }),
-    );
-    if (isFinalDoor) {
-      tower.append(
-        makeSvgElement("path", {
-          d: "M6 36 24 43v29L6 65Z",
-          class: "castle-final-door-frame",
-        }),
-        makeSvgElement("path", {
-          d: "M9 40 21 45v23L9 63Z",
-          class: "castle-final-door",
-        }),
-        makeSvgElement("circle", {
-          cx: 18,
-          cy: 56,
-          r: 1.4,
-          class: "castle-final-door-handle",
-        }),
-      );
-    }
-    parent.append(tower);
-  }
-
   function addOwl(parent, x, y, scale = 1) {
     const owl = makeSvgElement("g", {
       class: "fantasy-owl",
@@ -420,6 +260,63 @@ if (content && fallback) {
     parent.append(owl);
   }
 
+  function drawLegacyCastle(svg, mobile) {
+    const castle = makeSvgElement("g", { class: "map-castle" });
+    if (mobile) {
+      castle.append(
+        makeSvgElement("path", { d: "M24 134 210 42 396 134v568L210 824 24 702Z", class: "castle-ground-shadow" }),
+        makeSvgElement("path", { d: "M48 143 210 70 372 143v535L210 785 48 678Z", class: "castle-courtyard" }),
+        makeSvgElement("path", { d: "M24 134 66 153v510L24 702ZM396 134l-42 19v510l42 39Z", class: "castle-wall-side" }),
+        makeSvgElement("path", { d: "M48 143 210 70l162 73v62L210 130 48 205Z", class: "castle-wall-top" }),
+        makeSvgElement("path", { d: "M48 678 210 785l162-107v35L210 824 48 713Z", class: "castle-wall-front" }),
+        makeSvgElement("path", { d: "M105 240 210 194l105 46v112l-105 48-105-48Z", class: "castle-wall-side" }),
+        makeSvgElement("path", { d: "M210 194 315 240v112l-105 48Z", class: "castle-wall-front" }),
+        makeSvgElement("path", { d: "m105 240 105-52 105 52-105 51Z", class: "castle-roof-top" }),
+      );
+      addLegacyTower(castle, 82, 244, 0.62);
+      addLegacyTower(castle, 338, 244, 0.62);
+      addLegacyTower(castle, 82, 505, 0.48);
+      addLegacyTower(castle, 338, 610, 0.48);
+      addLegacyTower(castle, 210, 178, 0.88);
+    } else {
+      castle.append(
+        makeSvgElement("path", { d: "M24 258 380 144 736 258 380 414Z", class: "castle-ground-shadow" }),
+        makeSvgElement("path", { d: "M54 260 380 166 706 260 380 390Z", class: "castle-courtyard" }),
+        makeSvgElement("path", { d: "M54 260 105 245v96l-51 19ZM706 260l-51-15v96l51 19Z", class: "castle-wall-side" }),
+        makeSvgElement("path", { d: "M105 245 245 207v96l-140 38ZM515 207l140 38v96l-140-38Z", class: "castle-wall-front" }),
+        makeSvgElement("path", { d: "M105 245 245 207l-18-32-140 42ZM515 207l140 38-18-30-140-40Z", class: "castle-wall-top" }),
+        makeSvgElement("path", { d: "M245 207 380 164l135 43v127l-135 52-135-52Z", class: "castle-wall-side" }),
+        makeSvgElement("path", { d: "M380 164 515 207v127l-135 52Z", class: "castle-wall-front" }),
+        makeSvgElement("path", { d: "m245 207 135-54 135 54-135 53Z", class: "castle-roof-top" }),
+      );
+      addLegacyTower(castle, 132, 218, 0.9);
+      addLegacyTower(castle, 628, 218, 0.9);
+      addLegacyTower(castle, 275, 208, 0.65);
+      addLegacyTower(castle, 485, 208, 0.65);
+      addLegacyTower(castle, 380, 187, 1.08);
+    }
+    svg.append(castle);
+  }
+
+  function addLegacyTower(parent, x, y, scale = 1) {
+    const tower = makeSvgElement("g", {
+      class: "castle-tower",
+      transform: `translate(${x} ${y}) scale(${scale})`,
+    });
+    tower.append(
+      makeSvgElement("path", { d: "M-30 0 0-13v96l-30-11Z", class: "castle-tower-side" }),
+      makeSvgElement("path", { d: "M0-13 30 0v96L0 83Z", class: "castle-tower-front" }),
+      makeSvgElement("path", { d: "M-34 0 0-19v-49l-34 22Z", class: "castle-roof-side" }),
+      makeSvgElement("path", { d: "M0-19 34 0v-46L0-68Z", class: "castle-roof-front" }),
+      makeSvgElement("path", { d: "m-34-46 34-22 34 22L0-27Z", class: "castle-roof-top" }),
+      makeSvgElement("rect", { x: -19, y: 17, width: 12, height: 25, rx: 6, class: "castle-window" }),
+      makeSvgElement("rect", { x: 7, y: 15, width: 12, height: 25, rx: 6, class: "castle-window" }),
+      makeSvgElement("rect", { x: 7, y: 54, width: 12, height: 21, rx: 6, class: "castle-window" }),
+      makeSvgElement("path", { d: "M0-68v-25l22 8v14L0-78Z", class: "castle-flag" }),
+    );
+    parent.append(tower);
+  }
+
   function drawMap(svg) {
     const mobile = mapMobile.matches;
     const towers = mobile
@@ -441,32 +338,529 @@ if (content && fallback) {
       d: towers.map(({ x, y }, index) => `${index ? "L" : "M"}${x} ${y}`).join(" "),
       class: "map-route",
     });
-    svg.setAttribute("viewBox", mobile ? "0 0 420 850" : "0 0 760 420");
     svg.replaceChildren();
+    svg.setAttribute("viewBox", mobile ? "0 0 420 850" : "0 0 760 420");
     addCastleGradients(svg);
-    drawCastle(svg, mobile);
-    if (mobile) {
-      addOwl(svg, 356, 102, 0.58);
-      addOwl(svg, 64, 695, 0.5);
-    } else {
-      addOwl(svg, 718, 96, 0.55);
-      addOwl(svg, 42, 170, 0.48);
-    }
+    addMapSurroundings(svg, mobile);
+    drawLegacyCastle(svg, mobile);
     svg.append(route);
-
     journeyStops.forEach((stop, index) => {
       const { labelX, labelY, anchor } = towers[index];
       addMapText(svg, stop.title, labelX, labelY, "map-landmark-label", anchor);
     });
     const finalDoor = towers[journeyStops.length];
-    addMapText(
-      svg,
-      "Final door",
-      finalDoor.labelX,
-      finalDoor.labelY,
-      "map-landmark-label",
-      finalDoor.anchor,
+    addMapText(svg, "Final door", finalDoor.labelX, finalDoor.labelY, "map-landmark-label", finalDoor.anchor);
+  }
+
+  function isoProject(point, mobile) {
+    const angle = Math.PI / 6;
+    const scale = mobile ? 2.1 : 2.6;
+    const origin = mobile ? { x: 210, y: 160 } : { x: 380, y: 145 };
+    return {
+      x: ((point.x - point.y) * Math.cos(angle) * scale) + origin.x,
+      y: ((point.x + point.y) * Math.sin(angle) * scale) - (point.z * scale) + origin.y,
+    };
+  }
+
+  function buildCastleModel() {
+    const model = {
+      boxes: [],
+      roofs: [],
+      windows: [],
+      gates: [],
+      flags: [],
+      landmarks: [],
+    };
+    const addBox = (box) => model.boxes.push(box);
+    const towers = [
+      { title: "School No. 171", x: 9, y: 31, width: 15, depth: 15, height: 28, labelOffset: { x: -18, y: -8 } },
+      { title: "Competitions", x: 31, y: 31, width: 15, depth: 15, height: 25, labelOffset: { x: -8, y: -29 } },
+      { title: "School life", x: 48, y: 28, width: 21, depth: 19, height: 42, labelOffset: { x: 14, y: -43 } },
+      { title: "State exam", x: 71, y: 31, width: 15, depth: 15, height: 25, labelOffset: { x: 32, y: -27 } },
+      { title: "Final door", x: 92, y: 31, width: 16, depth: 16, height: 30, final: true, labelOffset: { x: 48, y: -8 } },
+    ];
+
+    addBox({ x: 5, y: 4, width: 106, depth: 5, height: 11, type: "wall" });
+    addBox({ x: 4, y: 70, width: 45, depth: 6, height: 12, type: "wall" });
+    addBox({ x: 67, y: 70, width: 45, depth: 6, height: 12, type: "wall" });
+    addBox({ x: 4, y: 4, width: 6, depth: 72, height: 10, type: "wall" });
+    addBox({ x: 106, y: 4, width: 6, depth: 72, height: 10, type: "wall" });
+
+    towers.forEach((tower, towerIndex) => {
+      addBox({
+        x: tower.x,
+        y: tower.y,
+        width: tower.width,
+        depth: tower.depth,
+        height: tower.height,
+        type: "tower",
+        towerIndex,
+      });
+      model.roofs.push({
+        x: tower.x,
+        y: tower.y,
+        width: tower.width,
+        depth: tower.depth,
+        z: tower.height,
+        height: tower.final ? 13 : 11,
+        towerIndex,
+      });
+      addTowerBattlements(model, tower, towerIndex);
+      addTowerWindows(model, tower, towerIndex);
+      model.landmarks.push({
+        title: tower.title,
+        x: tower.x + (tower.width / 2),
+        y: tower.y + (tower.depth / 2),
+        z: tower.height + (tower.final ? 14 : 12),
+        routePoint: { x: tower.x + (tower.width / 2), y: 57, z: 0 },
+        pointerPoint: { x: tower.x + (tower.width / 2), y: tower.y + tower.depth, z: 2 },
+        labelOffset: tower.labelOffset,
+        towerIndex,
+        final: Boolean(tower.final),
+      });
+      if (tower.final) {
+        model.gates.push({
+          x: tower.x + 3,
+          y: tower.y + tower.depth + 0.02,
+          width: tower.width - 6,
+          height: 19,
+          towerIndex,
+          final: true,
+        });
+      }
+      model.flags.push({
+        x: tower.x + tower.width / 2,
+        y: tower.y + tower.depth / 2,
+        z: tower.height + (tower.final ? 13 : 11),
+        towerIndex,
+      });
+    });
+
+    model.gates.push({ x: 51, y: 76.02, width: 15, height: 12, final: false });
+    return model;
+  }
+
+  function addTowerBattlements(model, tower, towerIndex) {
+    const z = tower.height;
+    for (let x = tower.x + 1; x < tower.x + tower.width - 1; x += 5) {
+      model.boxes.push({
+        x, y: tower.y, width: 3, depth: 3, height: 3, z, type: "battlement", towerIndex,
+      });
+      model.boxes.push({
+        x,
+        y: tower.y + tower.depth - 3,
+        width: 3,
+        depth: 3,
+        height: 3,
+        z,
+        type: "battlement",
+        towerIndex,
+      });
+    }
+    for (let y = tower.y + 4; y < tower.y + tower.depth - 3; y += 5) {
+      model.boxes.push({
+        x: tower.x, y, width: 3, depth: 3, height: 3, z, type: "battlement", towerIndex,
+      });
+      model.boxes.push({
+        x: tower.x + tower.width - 3,
+        y,
+        width: 3,
+        depth: 3,
+        height: 3,
+        z,
+        type: "battlement",
+        towerIndex,
+      });
+    }
+  }
+
+  function addTowerWindows(model, tower, towerIndex) {
+    for (const z of [10, 21]) {
+      model.windows.push({
+        plane: "y",
+        x: tower.x + (tower.width * 0.34),
+        y: tower.y + tower.depth + 0.03,
+        z,
+        width: 3.2,
+        height: 7,
+        towerIndex,
+      });
+    }
+    model.windows.push({
+      plane: "x",
+      x: tower.x - 0.03,
+      y: tower.y + (tower.depth * 0.38),
+      z: 12,
+      width: 3,
+      height: 7,
+      towerIndex,
+    });
+  }
+
+  function addIsoLabel(svg, landmark, number, project) {
+    const labelPoint = project({ x: landmark.x, y: landmark.y, z: landmark.z });
+    const pointerPoint = project(landmark.pointerPoint);
+    labelPoint.x += landmark.labelOffset?.x || 0;
+    labelPoint.y += landmark.labelOffset?.y || 0;
+    const width = Math.max(108, (landmark.title.length * 7.1) + 24);
+    const height = 28;
+    const group = makeSvgElement("g", { class: "castle-label-group" });
+    group.append(
+      makeSvgElement("line", {
+        x1: pointerPoint.x,
+        y1: pointerPoint.y,
+        x2: labelPoint.x,
+        y2: labelPoint.y + (height / 2),
+        class: "castle-label-pointer",
+      }),
+      makeSvgElement("rect", {
+        x: labelPoint.x - (width / 2),
+        y: labelPoint.y - height,
+        width,
+        height,
+        rx: 8,
+        class: "castle-label-tag",
+      }),
+      makeSvgElement("text", {
+        x: labelPoint.x,
+        y: labelPoint.y - 10,
+        class: "castle-label-text",
+        "text-anchor": "middle",
+      }),
     );
+    group.lastChild.textContent = `${number}. ${landmark.title}`;
+    svg.append(group);
+  }
+
+  function drawIsometricCastle(svg, mobile) {
+    const model = buildCastleModel();
+    const project = (point) => isoProject(point, mobile);
+    svg.setAttribute("viewBox", mobile ? "0 0 420 430" : "0 0 760 430");
+    addCastleGradients(svg);
+    addMapSurroundings(svg, mobile);
+
+    const ground = [
+      project({ x: 0, y: 0, z: 0 }),
+      project({ x: 116, y: 0, z: 0 }),
+      project({ x: 116, y: 80, z: 0 }),
+      project({ x: 0, y: 80, z: 0 }),
+    ];
+    svg.append(
+      makeSvgElement("polygon", {
+        points: ground.map((point) => `${point.x},${point.y}`).join(" "),
+        class: "castle-courtyard",
+      }),
+      makeSvgElement("ellipse", {
+        cx: project({ x: 56, y: 43, z: 0 }).x,
+        cy: project({ x: 56, y: 43, z: 0 }).y + 9,
+        rx: mobile ? 145 : 220,
+        ry: mobile ? 16 : 22,
+        class: "castle-iso-shadow",
+      }),
+    );
+
+    const faces = [];
+    for (const box of model.boxes) addIsoBoxFaces(faces, box, project);
+    for (const roof of model.roofs) addIsoRoofFaces(faces, roof, project);
+    faces.sort((first, second) => first.depth - second.depth || first.order - second.order);
+    for (const face of faces) {
+      const polygon = makeSvgElement("polygon", {
+        points: face.points.map((point) => `${point.x},${point.y}`).join(" "),
+        class: face.className,
+      });
+      if (face.towerIndex !== undefined) {
+        polygon.classList.add("castle-tower-part");
+        polygon.setAttribute("data-tower-index", String(face.towerIndex));
+      }
+      svg.append(polygon);
+    }
+    for (const window of model.windows) {
+      const polygon = makeSvgElement("polygon", {
+        points: projectWindow(window, project).map((point) => `${point.x},${point.y}`).join(" "),
+        class: "castle-iso-window",
+      });
+      polygon.classList.add("castle-tower-part");
+      polygon.setAttribute("data-tower-index", String(window.towerIndex));
+      svg.append(polygon);
+    }
+    for (const gate of model.gates) {
+      const points = projectWindow({
+        plane: "y",
+        x: gate.x,
+        y: gate.y,
+        z: 0,
+        width: gate.width,
+        height: gate.height,
+      }, project);
+      const polygon = makeSvgElement("polygon", {
+        points: points.map((point) => `${point.x},${point.y}`).join(" "),
+        class: gate.final ? "castle-iso-gate castle-final-gate" : "castle-iso-gate",
+      });
+      if (gate.towerIndex !== undefined) {
+        polygon.classList.add("castle-tower-part");
+        polygon.setAttribute("data-tower-index", String(gate.towerIndex));
+      }
+      svg.append(polygon);
+    }
+    for (const flag of model.flags) {
+      addModelFlag(svg, flag, project);
+    }
+    for (const landmark of model.landmarks) {
+      const footprint = [
+        project({ x: landmark.x - 7, y: landmark.y - 7, z: 0 }),
+        project({ x: landmark.x + 7, y: landmark.y - 7, z: 0 }),
+        project({ x: landmark.x + 7, y: landmark.y + 7, z: 0 }),
+        project({ x: landmark.x - 7, y: landmark.y + 7, z: 0 }),
+      ];
+      const overlay = makeSvgElement("polygon", {
+        points: footprint.map((point) => `${point.x},${point.y}`).join(" "),
+        class: "castle-interactive-tower",
+        "data-tower-index": landmark.towerIndex,
+        role: "button",
+        tabindex: "0",
+        "aria-label": `Read story: ${landmark.title}`,
+      });
+      overlay.append(makeSvgElement("title", {}));
+      overlay.lastChild.textContent = landmark.title;
+      svg.append(overlay);
+    }
+    const bridge = projectWindow({
+      plane: "y",
+      x: 51,
+      y: 76,
+      z: 0.4,
+      width: 15,
+      height: 0.8,
+    }, project);
+    svg.append(makeSvgElement("polygon", {
+      points: bridge.map((point) => `${point.x},${point.y}`).join(" "),
+      class: "castle-drawbridge",
+    }));
+    return {
+      project,
+      drawbridge: svg.querySelector(".castle-drawbridge"),
+      landmarks: model.landmarks.map((landmark) => ({
+        ...landmark,
+        routePoint: project(landmark.routePoint),
+      })),
+    };
+  }
+
+  function addModelFlag(svg, flag, project) {
+    const poleBottom = project({ x: flag.x, y: flag.y, z: flag.z });
+    const poleTop = project({ x: flag.x, y: flag.y, z: flag.z + 11 });
+    const group = makeSvgElement("g", {
+      class: "castle-model-flag castle-tower-part",
+      "data-tower-index": flag.towerIndex,
+    });
+    group.append(
+      makeSvgElement("line", {
+        x1: poleBottom.x,
+        y1: poleBottom.y,
+        x2: poleTop.x,
+        y2: poleTop.y,
+        class: "castle-flag-pole",
+      }),
+      makeSvgElement("path", {
+        d: `M${poleTop.x} ${poleTop.y}l16 5-16 7Z`,
+        class: "castle-flag-cloth",
+      }),
+    );
+    svg.append(group);
+  }
+
+  function addIsoBoxFaces(faces, box, project) {
+    const z = box.z || 0;
+    const top = z + box.height;
+    const xFace = [
+      project({ x: box.x, y: box.y, z }),
+      project({ x: box.x, y: box.y + box.depth, z }),
+      project({ x: box.x, y: box.y + box.depth, z: top }),
+      project({ x: box.x, y: box.y, z: top }),
+    ];
+    const yFace = [
+      project({ x: box.x, y: box.y, z }),
+      project({ x: box.x + box.width, y: box.y, z }),
+      project({ x: box.x + box.width, y: box.y, z: top }),
+      project({ x: box.x, y: box.y, z: top }),
+    ];
+    const topFace = [
+      project({ x: box.x, y: box.y, z: top }),
+      project({ x: box.x + box.width, y: box.y, z: top }),
+      project({ x: box.x + box.width, y: box.y + box.depth, z: top }),
+      project({ x: box.x, y: box.y + box.depth, z: top }),
+    ];
+    const tower = box.type === "tower" || box.type === "battlement";
+    const topClass = box.type === "battlement"
+      ? "castle-tower-front"
+      : tower
+        ? "castle-roof-top"
+        : "castle-wall-top";
+    faces.push(
+      {
+        points: xFace,
+        className: tower ? "castle-tower-side" : "castle-wall-side",
+        depth: box.x + box.y + 0.2,
+        order: 0,
+        towerIndex: box.towerIndex,
+      },
+      {
+        points: yFace,
+        className: tower ? "castle-tower-front" : "castle-wall-front",
+        depth: box.x + box.y + box.depth,
+        order: 1,
+        towerIndex: box.towerIndex,
+      },
+      {
+        points: topFace,
+        className: topClass,
+        depth: box.x + box.y + box.depth + 0.4,
+        order: 2,
+        towerIndex: box.towerIndex,
+      },
+    );
+  }
+
+  function addIsoRoofFaces(faces, roof, project) {
+    const z = roof.z + roof.height;
+    const peak = project({ x: roof.x + roof.width / 2, y: roof.y + roof.depth / 2, z });
+    const frontLeft = project({ x: roof.x, y: roof.y, z: roof.z });
+    const frontRight = project({ x: roof.x + roof.width, y: roof.y, z: roof.z });
+    const backRight = project({ x: roof.x + roof.width, y: roof.y + roof.depth, z: roof.z });
+    const backLeft = project({ x: roof.x, y: roof.y + roof.depth, z: roof.z });
+    faces.push(
+      {
+        points: [frontLeft, frontRight, peak],
+        className: "castle-roof-front",
+        depth: roof.x + roof.y + 0.1,
+        order: 0,
+        towerIndex: roof.towerIndex,
+      },
+      {
+        points: [frontRight, backRight, peak],
+        className: "castle-roof-side",
+        depth: roof.x + roof.y + roof.depth,
+        order: 1,
+        towerIndex: roof.towerIndex,
+      },
+      {
+        points: [backRight, backLeft, peak],
+        className: "castle-roof-side",
+        depth: roof.x + roof.y + roof.depth + 0.2,
+        order: 2,
+        towerIndex: roof.towerIndex,
+      },
+      {
+        points: [backLeft, frontLeft, peak],
+        className: "castle-roof-front",
+        depth: roof.x + roof.y + 0.3,
+        order: 3,
+        towerIndex: roof.towerIndex,
+      },
+    );
+  }
+
+  function projectWindow(window, project) {
+    if (window.plane === "x") {
+      return [
+        project({ x: window.x, y: window.y, z: window.z }),
+        project({ x: window.x, y: window.y + window.width, z: window.z }),
+        project({ x: window.x, y: window.y + window.width, z: window.z + window.height }),
+        project({ x: window.x, y: window.y, z: window.z + window.height }),
+      ];
+    }
+    return [
+      project({ x: window.x, y: window.y, z: window.z }),
+      project({ x: window.x + window.width, y: window.y, z: window.z }),
+      project({ x: window.x + window.width, y: window.y, z: window.z + window.height }),
+      project({ x: window.x, y: window.y, z: window.z + window.height }),
+    ];
+  }
+
+  function addMapSurroundings(parent, mobile) {
+    const surroundings = makeSvgElement("g", { class: "castle-surroundings" });
+    if (mobile) {
+      surroundings.append(
+        makeSvgElement("path", {
+          d: "M32 98q18-20 38-2 18-21 38 3h-76Zm285 14q18-20 38-2 18-21 38 3h-76Z",
+          class: "castle-cloud",
+        }),
+        makeSvgElement("path", {
+          d: "M10 150q90-50 180 0t220 0v42H10Z",
+          class: "castle-distant-hills",
+        }),
+        makeSvgElement("path", {
+          d: "M18 685 210 788l192-103v34L210 824 18 719Z",
+          class: "castle-moat",
+        }),
+        makeSvgElement("path", {
+          d: "M192 705h36l-18 83h-36Z",
+          class: "castle-bridge",
+        }),
+        makeSvgElement("path", {
+          d: "M36 756q22-10 42 0m264 0q22-10 42 0",
+          class: "castle-water-line",
+        }),
+      );
+      addMapTree(surroundings, 35, 205, 0.8);
+      addMapTree(surroundings, 385, 205, 0.8);
+      addMapTree(surroundings, 56, 725, 0.62);
+      addMapTree(surroundings, 365, 725, 0.62);
+    } else {
+      surroundings.append(
+        makeSvgElement("path", {
+          d: "M72 112q24-25 48-2 22-24 48 4H72Zm520 28q24-25 48-2 22-24 48 4h-96Z",
+          class: "castle-cloud",
+        }),
+        makeSvgElement("path", {
+          d: "M0 226q80-46 160 0t160 0 160 0 160 0 120 0v78H0Z",
+          class: "castle-distant-hills",
+        }),
+        makeSvgElement("path", {
+          d: "M18 292 380 401l362-109v38L380 420 18 330Z",
+          class: "castle-moat",
+        }),
+        makeSvgElement("path", {
+          d: "M344 320h72l-28 80h-44Z",
+          class: "castle-bridge",
+        }),
+        makeSvgElement("path", {
+          d: "M62 352q30-12 60 0m520 0q30-12 60 0M245 382q30-12 60 0m150 0q30-12 60 0",
+          class: "castle-water-line",
+        }),
+        makeSvgElement("path", {
+          d: "M70 274 90 255l20 19-16 13Zm595 0 20-19 20 19-16 13Z",
+          class: "castle-rock",
+        }),
+      );
+      addMapTree(surroundings, 58, 245, 0.82);
+      addMapTree(surroundings, 704, 245, 0.82);
+      addMapTree(surroundings, 38, 330, 0.58);
+      addMapTree(surroundings, 722, 330, 0.58);
+    }
+    parent.append(surroundings);
+  }
+
+  function addMapTree(parent, x, y, scale = 1) {
+    const tree = makeSvgElement("g", {
+      class: "castle-tree",
+      transform: `translate(${x} ${y}) scale(${scale})`,
+    });
+    tree.append(
+      makeSvgElement("path", {
+        d: "M-5 0h10l4 38H-9Z",
+        class: "castle-tree-trunk",
+      }),
+      makeSvgElement("path", {
+        d: "M0-45q-22 8-16 27-22 7-5 22 20 15 42 0 17-15-5-22 6-19-16-27Z",
+        class: "castle-tree-canopy",
+      }),
+      makeSvgElement("path", {
+        d: "M-8-28q8-10 18-7m-24 23q18-10 31 0",
+        class: "castle-tree-highlight",
+      }),
+    );
+    parent.append(tree);
   }
 
   function showMap() {
@@ -488,6 +882,165 @@ if (content && fallback) {
     const start = makeButton(walkText.startWalking, "walk-primary", startWalking);
     screen.append(heading, description, exploreProgress, svg, start);
     replaceContent(screen);
+  }
+
+  function ensureMapStoryCard() {
+    if (journeyCard && mapScreen?.contains(journeyCard)) return;
+    journeyCard = makeElement("article", "journey-card map-journey-card");
+    journeyCard.id = "journey-story-card";
+    journeyCard.hidden = true;
+    journeyCard.setAttribute("aria-live", "polite");
+    journeyCard.setAttribute("aria-atomic", "true");
+    journeyCount = makeElement("p", "journey-count");
+    journeyTitle = makeElement("h2", "journey-title");
+    journeyDetails = makeElement("div", "journey-details");
+    journeyCard.append(journeyCount, journeyTitle, journeyDetails);
+    mapScreen.append(journeyCard);
+  }
+
+  function showMapStory(stop, index) {
+    ensureMapStoryCard();
+    visited.add(index);
+    saveJourneyProgress();
+    journeyCount.textContent = walkText.journeyStopCount
+      .replace("{current}", String(index + 1))
+      .replace("{total}", String(journeyStops.length));
+    journeyTitle.textContent = stop.title;
+    populateJourneyDetails(journeyDetails, stop);
+    const actions = makeElement("div", "map-story-actions");
+    const close = makeButton(walkText.closeStory, "walk-primary journey-close", () => {
+      journeyCard.hidden = true;
+      if (mapWalkWaiting) continueMapWalk();
+    });
+    actions.append(close);
+    if (mapWalkWaiting) {
+      actions.append(makeButton("Continue walking", "walk-primary map-continue", continueMapWalk));
+    }
+    const oldActions = journeyCard.querySelector(".map-story-actions");
+    if (oldActions) oldActions.remove();
+    journeyCard.append(actions);
+    journeyCard.hidden = false;
+    updateMapReadState();
+    if (liveAnnouncement) liveAnnouncement.textContent = stop.title;
+    journeyCard.scrollIntoView({
+      block: "nearest",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
+
+  function showMapFinalCard() {
+    ensureMapStoryCard();
+    journeyCompleted = true;
+    saveJourneyProgress();
+    updateMapReadState();
+    journeyCount.textContent = "Final door";
+    journeyTitle.textContent = journeyFinale.title;
+    journeyDetails.replaceChildren(
+      makeElement("p", "journey-finale-description", journeyFinale.description),
+    );
+    const actions = makeElement("div", "map-story-actions");
+    const projects = makeElement("a", "walk-primary", "Projects");
+    projects.href = "projects.html";
+    const cv = makeElement("a", "walk-primary", "CV");
+    cv.href = "cv.html";
+    actions.append(projects, cv);
+    const oldActions = journeyCard.querySelector(".map-story-actions");
+    if (oldActions) oldActions.remove();
+    journeyCard.append(actions);
+    journeyCard.hidden = false;
+    journeyCard.scrollIntoView({
+      block: "nearest",
+      behavior: reducedMotion.matches ? "auto" : "smooth",
+    });
+  }
+
+  function openMapTower(index) {
+    if (stage === "map-walking") {
+      mapWalkWaiting = false;
+      if (mapWalkFrame) window.cancelAnimationFrame(mapWalkFrame);
+      mapWalkFrame = 0;
+    }
+    if (index === journeyStops.length) {
+      if (hasReadAllJourneyStories()) {
+        showMapFinalCard();
+      } else {
+        if (mapAnnouncement) mapAnnouncement.textContent = walkText.doorLocked;
+      }
+      return;
+    }
+    showMapStory(journeyStops[index], index);
+  }
+
+  function makeMapMarker() {
+    const state = getState();
+    const marker = makeSvgElement("g", {
+      class: state.characterSelected ? "map-walk-marker map-character-marker" : "map-walk-marker map-lantern-marker",
+      "aria-hidden": "true",
+    });
+    if (state.characterSelected) {
+      marker.append(
+        makeSvgElement("circle", { cx: 0, cy: -13, r: 5, class: "map-marker-head" }),
+        makeSvgElement("path", { d: "M-7 2q7-11 14 0l-2 9H-5Z", class: "map-marker-body" }),
+        makeSvgElement("path", { d: "M-6 3-10 10m16-7 4 7M-3 11l-2 8m8-8 2 8", class: "map-marker-limbs" }),
+      );
+    } else {
+      marker.append(
+        makeSvgElement("path", { d: "M0-17 8-7v16H-8V-7Z", class: "map-marker-lantern" }),
+        makeSvgElement("path", { d: "M-4-17q4-6 8 0M-3-7h6", class: "map-marker-lantern-line" }),
+      );
+    }
+    return marker;
+  }
+
+  function positionMapMarker(point) {
+    if (mapMarker) mapMarker.setAttribute("transform", `translate(${point.x} ${point.y - 7})`);
+  }
+
+  function beginMapWalk() {
+    if (stage !== "map" || !mapSvg || !mapRoutePoints.length) return;
+    stage = "map-walking";
+    mapWalkIndex = 0;
+    mapWalkWaiting = true;
+    mapMarker = makeMapMarker();
+    mapSvg.append(mapMarker);
+    positionMapMarker(mapRoutePoints[0]);
+    showMapStory(journeyStops[0], 0);
+  }
+
+  function continueMapWalk() {
+    if (stage !== "map-walking" || !mapWalkWaiting) return;
+    mapWalkWaiting = false;
+    if (journeyCard) journeyCard.hidden = true;
+    const nextIndex = mapWalkIndex + 1;
+    if (nextIndex >= mapRoutePoints.length) {
+      showMapFinalCard();
+      return;
+    }
+    const from = mapRoutePoints[mapWalkIndex];
+    const to = mapRoutePoints[nextIndex];
+    const duration = reducedMotion.matches ? 0 : 2500;
+    const started = performance.now();
+    const animate = (now) => {
+      const progress = duration === 0 ? 1 : Math.min(1, (now - started) / duration);
+      const eased = progress * progress * (3 - (2 * progress));
+      positionMapMarker({
+        x: from.x + ((to.x - from.x) * eased),
+        y: from.y + ((to.y - from.y) * eased),
+      });
+      if (progress < 1) {
+        mapWalkFrame = window.requestAnimationFrame(animate);
+        return;
+      }
+      mapWalkFrame = 0;
+      mapWalkIndex = nextIndex;
+      if (mapWalkIndex < journeyStops.length) {
+        mapWalkWaiting = true;
+        showMapStory(journeyStops[mapWalkIndex], mapWalkIndex);
+      } else {
+        showMapFinalCard();
+      }
+    };
+    mapWalkFrame = window.requestAnimationFrame(animate);
   }
 
   function addCorridorGradients(svg) {
@@ -1288,178 +1841,145 @@ if (content && fallback) {
       makeSvgElement("stop", { offset: "0%", "stop-color": "#5c4538" }),
       makeSvgElement("stop", { offset: "100%", "stop-color": "#211c1a" }),
     );
-    const clothGradient = makeSvgElement("linearGradient", {
-      id: "walker-cloth",
-      x1: "0%",
-      y1: "0%",
-      x2: "100%",
-      y2: "0%",
-    });
-    clothGradient.append(
-      makeSvgElement("stop", { offset: "0%", class: "walker-cloth-shadow" }),
-      makeSvgElement("stop", { offset: "50%", class: "walker-cloth-mid" }),
-      makeSvgElement("stop", { offset: "100%", class: "walker-cloth-shadow" }),
-    );
-    const trouserGradient = makeSvgElement("linearGradient", {
-      id: "walker-trousers",
-      x1: "0%",
-      y1: "0%",
-      x2: "100%",
-      y2: "0%",
-    });
-    trouserGradient.append(
-      makeSvgElement("stop", { offset: "0%", "stop-color": "#292624" }),
-      makeSvgElement("stop", { offset: "50%", "stop-color": "#4a423c" }),
-      makeSvgElement("stop", { offset: "100%", "stop-color": "#292624" }),
-    );
-    defs.append(skinGradient, hairGradient, clothGradient, trouserGradient);
+    defs.append(skinGradient, hairGradient);
+
+    const path = (d, className) => makeSvgElement("path", { d, class: className });
+    const group = (className, ...children) => {
+      const element = makeSvgElement("g", { class: className });
+      element.append(...children);
+      return element;
+    };
+
     const shadow = makeSvgElement("ellipse", {
-      cx: 60, cy: 201, rx: 30, ry: 5, class: "walker-shadow",
+      cx: 60, cy: 203, rx: 22, ry: 3.5, class: "walker-shadow",
     });
-    const backLeg = makeSvgElement("g", { class: "walk-leg walk-leg-back" });
-    backLeg.append(
-      makeSvgElement("path", { d: "M49 142 56 145 53 169 48 174 46 193", class: "walker-limb" }),
-      makeSvgElement("path", { d: "M46 191h7q4 1 7 6l-1 3q-10 3-21 0-3-2-1-7Z", class: "walker-boot" }),
-      makeSvgElement("path", { d: "M45 143 57 145 54 170 48 174 47 193l-9-2 4-28Z", class: "walker-trouser" }),
-      makeSvgElement("path", { d: "M38 202q10 3 21 0", class: "walker-boot-sole" }),
-      makeSvgElement("path", { d: "m46 152-2 27", class: "walker-trouser-highlight" }),
+    const backpack = group(
+      "walker-backpack",
+      path("M28 66q-5 3-5 10v50h13V70q0-5-8-4Z", "walker-backpack-shell"),
+      path("M29 71q4-5 8 0v48M91 71q-4-5-8 0v48", "walker-backpack-strap"),
+      path("M25 92h10m50 0h10", "walker-backpack-seam"),
     );
-    const frontLeg = makeSvgElement("g", { class: "walk-leg walk-leg-front" });
-    frontLeg.append(
-      makeSvgElement("path", { d: "M69 142 64 145 66 169 73 174 77 193", class: "walker-limb" }),
-      makeSvgElement("path", { d: "M77 191h7q4 1 7 6l-1 3q-10 3-21 0-3-2-1-7Z", class: "walker-boot" }),
-      makeSvgElement("path", { d: "M63 144 75 144 77 170 82 192l-10 3-7-21-5-12Z", class: "walker-trouser" }),
-      makeSvgElement("path", { d: "M69 202q10 3 21 0", class: "walker-boot-sole" }),
-      makeSvgElement("path", { d: "m68 152 4 27", class: "walker-trouser-highlight" }),
+    const leftLeg = group(
+      "walker-left-leg walk-leg walk-leg-back",
+      path("M40 123h18l-1 39-5 29H41l5-30Z", "walker-trouser"),
+      path("M41 188h12q7 1 10 8l-1 5H36q-2-8 5-13Z", "walker-boot"),
+      path("M38 201h25", "walker-boot-sole"),
+      path("M47 132v48", "walker-trouser-highlight"),
     );
-    const robe = makeSvgElement("path", {
-      d: "M45 69 34 77 31 101 34 119 29 164q31 8 62 0l-5-45 3-18-3-24-10-8-16 11Z M52 137l8 6 8-6v38H52Z",
-      class: "walker-robe",
-      "fill-rule": "evenodd",
-    });
-    const backArm = makeSvgElement("g", { class: "walk-arm walk-arm-back" });
-    backArm.append(
-      makeSvgElement("path", { d: "M38 82 26 112l8 8 1 20", class: "walker-forearm" }),
-      makeSvgElement("path", {
-        d: "M38 78 47 83 36 111l-9 10-8-5 9-27Z",
-        class: "walker-sleeve",
-      }),
-      makeSvgElement("path", { d: "m22 112 11 5-4 7-11-5", class: "walker-cuff" }),
-      makeSvgElement("path", { d: "m20 116 11 5", class: "walker-cuff-stripe" }),
-      makeSvgElement("path", {
-        d: "M32 138q-4 2-3 7l2 7q1 3 3 2l2-4 3 4q2 1 3-1l-1-4q3 0 3-3l-3-6q-2-3-5-2Z",
-        class: "walker-hand",
-      }),
-      makeSvgElement("path", { d: "m33 144 1 5m4-4 1 4", class: "walker-hand-detail" }),
+    const rightLeg = group(
+      "walker-right-leg walk-leg walk-leg-front",
+      path("M62 123h18l-5 38 5 30H66l-5-29Z", "walker-trouser"),
+      path("M67 188h12q7 1 10 8l-1 5H62q-2-8 5-13Z", "walker-boot"),
+      path("M64 201h25", "walker-boot-sole"),
+      path("M71 132v48", "walker-trouser-highlight"),
     );
-    const frontArm = makeSvgElement("g", { class: "walk-arm walk-arm-front" });
-    frontArm.append(
-      makeSvgElement("path", { d: "M82 82 94 111l-8 9-1 20", class: "walker-forearm" }),
-      makeSvgElement("path", {
-        d: "m82 78-9 5 11 28 9 10 8-5-9-27Z",
-        class: "walker-sleeve",
-      }),
-      makeSvgElement("path", { d: "m98 111-11 5 4 8 11-5", class: "walker-cuff" }),
-      makeSvgElement("path", { d: "m100 115-11 5", class: "walker-cuff-stripe" }),
-      makeSvgElement("path", {
-        d: "M88 138q4 2 3 7l-2 7q-1 3-3 2l-2-4-3 4q-2 1-3-1l1-4q-3 0-3-3l3-6q2-3 5-2Z",
-        class: "walker-hand",
-      }),
-      makeSvgElement("path", { d: "m87 144-1 5m-4-4-1 4", class: "walker-hand-detail" }),
+    const leftArm = group(
+      "walker-left-arm walk-arm walk-arm-back",
+      path("M39 67 29 73 20 99l9 5 16-26Z", "walker-sleeve"),
+      path("M25 100 32 103l-4 18-7-2Z", "walker-forearm"),
+      path("M21 117q4-4 9 0l-1 8q-4 4-9 0Z", "walker-hand"),
+      path("M23 119v5m4-5v5", "walker-hand-detail"),
     );
-    const neck = makeSvgElement("path", {
-      d: "M54 49h12v6q0 3 3 4l-1 5q-8 3-16 0l-1-5q3-1 3-4Z",
-      class: "walker-neck",
-    });
-    const robeFold = makeSvgElement("path", {
-      d: "M39 104 34 158m42-54 10 54M48 110l-3 40m27-40 5 40",
-      class: "walker-robe-fold",
-    });
-    const robeEdge = makeSvgElement("path", {
-      d: "m44 71 16 15 16-15M35 84l-1 32-4 44m50-76 1 32 4 44M29 164q31 7 62 0",
-      class: "walker-robe-edge",
-    });
-    const collar = makeSvgElement("path", {
-      d: "m52 64 8 6 8-6",
-      class: "walker-collar",
-    });
-    const shirt = makeSvgElement("path", {
-      d: "M48 75 60 85 72 75l5 22-10 14H53L43 97Z",
-      class: "walker-shirt",
-    });
-    const neckCollar = makeSvgElement("path", {
-      d: "M51 55Q60 61 69 55l5 11q-14 7-28 0Z",
-      class: "walker-neck-collar",
-    });
-    const tie = makeSvgElement("path", {
-      d: "M56 82h8l4 24-8 9-8-9Z",
-      class: "walker-tie",
-    });
-    const tieKnot = makeSvgElement("path", {
-      d: "M56 74h8l2 6-6 5-6-5Z",
-      class: "walker-tie-knot",
-    });
-    const ears = makeSvgElement("g", { class: "walker-ears" });
-    ears.append(
-      makeSvgElement("circle", { cx: 38, cy: 49, r: 4, class: "walker-ear" }),
-      makeSvgElement("circle", { cx: 82, cy: 49, r: 4, class: "walker-ear" }),
-      makeSvgElement("path", { d: "M38 47q3 2 0 5m44-5q-3 2 0 5", class: "walker-ear-detail" }),
+    const rightArm = group(
+      "walker-right-arm walk-arm walk-arm-front",
+      path("M81 67 91 73l9 26-9 5-16-26Z", "walker-sleeve"),
+      path("M95 100 88 103l4 18 7-2Z", "walker-forearm"),
+      path("M99 117q-4-4-9 0l1 8q4 4 9 0Z", "walker-hand"),
+      path("M97 119v5m-4-5v5", "walker-hand-detail"),
     );
-    const face = makeSvgElement("path", {
-      d: "M39 43q1-23 21-24 20 1 21 24l-3 13q-4 14-18 16Q46 70 42 56Z",
-      class: "walker-face",
-    });
-    const hairPath = character === "girl"
-      ? "M39 49Q32 17 53 10q20-7 31 13 5 11 0 31l-4 30-10-12-1-28q-13 8-29 5l-1 39-9-8Z"
-      : "M39 47Q34 17 54 12q18-5 27 11 6 11 1 28L75 40q-10 2-19-8-6 10-18 15Z";
-    const hair = makeSvgElement("path", { d: hairPath, class: "walker-hair" });
-    const hairDetail = makeSvgElement("path", {
-      d: character === "girl"
-        ? "M43 25q10-14 24-9m-21 17q11-11 23-13m-20 4q-3 20-2 29m34-32q6 15 4 28"
-        : "M43 27q9-13 24-9m-21 17q9-11 20-13m-18 8q-5 11-7 17m28-20q7 10 7 20",
-      class: "walker-hair-detail",
-    });
-    const faceDetail = makeSvgElement("g", { class: "walker-face-detail" });
-    faceDetail.append(
-      makeSvgElement("path", { d: "M47 43q5-4 10 0m7 0q5-4 10 0", class: "walker-brow" }),
-      makeSvgElement("ellipse", { cx: 52, cy: 49, rx: 3.2, ry: 2.4, class: "walker-eye-white" }),
-      makeSvgElement("ellipse", { cx: 68, cy: 49, rx: 3.2, ry: 2.4, class: "walker-eye-white" }),
-      makeSvgElement("circle", { cx: 53, cy: 49, r: 1.6, class: "walker-pupil" }),
-      makeSvgElement("circle", { cx: 69, cy: 49, r: 1.6, class: "walker-pupil" }),
-      makeSvgElement("path", { d: "m60 50-2 8 3 1m-6 5q5 4 10 0", class: "walker-face-line" }),
-      makeSvgElement("path", { d: "M43 57q3 2 6 1m28-1q-3 2-6 1", class: "walker-cheek" }),
+    const torso = group(
+      "walker-torso",
+      path("M42 61 31 70l5 58q24 7 48 0l5-58-11-9-18 11Z", "walker-jacket"),
+      path("M49 61 60 75 71 61l-3 37H52Z", "walker-shirt"),
+      path("M49 61 60 75 71 61", "walker-collar"),
+      path("M56 74h8l3 25-7 8-7-8Z", "walker-tie"),
+      path("M56 68h8l2 6-6 5-6-5Z", "walker-tie-knot"),
+      path("M39 83 36 124m45-41 3 41M48 103l-3 23m27-23 3 23", "walker-jacket-seam"),
+      path("M36 128q24 6 48 0", "walker-jacket-hem"),
     );
-    const head = makeSvgElement("g", {
-      class: "walker-head",
-      transform: "translate(60 40) scale(0.68) translate(-60 -45)",
-    });
-    head.append(ears, face, hair, hairDetail, faceDetail);
-    const upperBody = makeSvgElement("g", { class: "walker-upper-body" });
-    upperBody.append(
-      backArm,
+    const neck = path("M54 46h12v10q0 4 4 6l-2 5q-8 3-16 0l-2-5q4-2 4-6Z", "walker-neck");
+
+    const ears = group(
+      "walker-ears",
+      makeSvgElement("circle", { cx: 47, cy: 32, r: 3, class: "walker-ear" }),
+      makeSvgElement("circle", { cx: 73, cy: 32, r: 3, class: "walker-ear" }),
+      path("M47 30q2 2 0 4m26-4q-2 2 0 4", "walker-ear-detail"),
+    );
+    const face = path(
+      "M47 31q1-11 13-13 12 2 13 13l-2 8q-2 7-11 8Q51 47 49 39Z",
+      "walker-face",
+    );
+    const faceDetail = group(
+      "walker-face-detail",
+      path("M51 31q4-3 7 0m4 0q4-3 7 0", "walker-brow"),
+      makeSvgElement("ellipse", { cx: 54, cy: 36, rx: 2.5, ry: 1.8, class: "walker-eye-white" }),
+      makeSvgElement("ellipse", { cx: 66, cy: 36, rx: 2.5, ry: 1.8, class: "walker-eye-white" }),
+      makeSvgElement("circle", { cx: 55, cy: 36, r: 1.2, class: "walker-pupil" }),
+      makeSvgElement("circle", { cx: 67, cy: 36, r: 1.2, class: "walker-pupil" }),
+      path("m60 37-1.5 5 2.5 1m-5 3q4 3 8 0", "walker-face-line"),
+    );
+    const head = group("walker-head", ears, face, faceDetail);
+
+    const boyHair = group(
+      "walker-hair walker-hair-front",
+      path("M46 33Q42 18 55 13q15-5 21 9l-2 12-6-7-5 7-5-8-7 7-3-5-2 8Z", "walker-hair-cap"),
+      path("M49 19q6-6 12-5m-8 9q7-6 14-6m-5 8q6-4 10-2", "walker-hair-layer"),
+    );
+    const girlHairBack = group(
+      "walker-hair walker-hair-back",
+      path("M46 33Q40 17 54 12q16-6 24 11l2 43-6 55-11-3 2-53q-5 7-10 0l2 53-11 3-4-55Z", "walker-hair-long"),
+      path("M43 61q7 11 5 52m29-52q-7 11-5 52", "walker-hair-layer"),
+    );
+    const girlHairFront = group(
+      "walker-hair walker-hair-front",
+      path("M46 33Q41 17 54 12q16-6 24 11l-2 17q-7-11-16-14-6 7-14 9Z", "walker-hair-fringe"),
+      path("M49 18q8-7 14-5m-11 11q8-6 18-6", "walker-hair-layer"),
+    );
+    const backHair = character === "girl" ? [girlHairBack] : [];
+    const frontHair = character === "girl" ? [girlHairFront] : [boyHair];
+    const body = group(
+      "walker-body",
+      backpack,
+      ...backHair,
+      leftLeg,
+      rightLeg,
       neck,
-      robe,
-      shirt,
-      neckCollar,
-      tie,
-      tieKnot,
-      robeFold,
-      robeEdge,
-      collar,
-      frontArm,
+      torso,
+      leftArm,
+      rightArm,
       head,
+      ...frontHair,
     );
-    svg.append(
-      defs,
-      shadow,
-      backLeg,
-      frontLeg,
-      upperBody,
-    );
+    svg.append(defs, shadow, body);
     return svg;
   }
 
-  function showWalkingScene() {
+  async function loadCharacterAsset(character) {
+    const fileName = character === "girl" ? "girl.svg" : "boy.svg";
+    try {
+      const response = await fetch(new URL(`../characters/${fileName}`, import.meta.url));
+      if (!response.ok) {
+        throw new Error(`Character asset request failed with status ${response.status}.`);
+      }
+      const markup = await response.text();
+      const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
+      const source = parsed.documentElement;
+      if (!source || source.tagName.toLowerCase() !== "svg") {
+        throw new TypeError("Character asset did not contain an SVG root.");
+      }
+      const svg = document.importNode(source, true);
+      svg.classList.add("walking-character");
+      svg.classList.add(`character-${character}`);
+      svg.setAttribute("aria-hidden", "true");
+      svg.setAttribute("focusable", "false");
+      return svg;
+    } catch (error) {
+      console.warn(`Could not load ${fileName}; using the built-in character fallback.`, error);
+      return makeWalkingCharacter(character);
+    }
+  }
+
+  async function showWalkingScene() {
     stage = "walking";
     position = 0;
     doorReached = false;
@@ -1471,7 +1991,11 @@ if (content && fallback) {
     const viewport = makeElement("div", "corridor-viewport");
     corridorViewport = viewport;
     viewport.append(makeCorridorSvg());
-    characterElement = makeWalkingCharacter(getState().character);
+    const selectedCharacter = getState().character;
+    characterElement = await loadCharacterAsset(selectedCharacter);
+    if (getState().character !== selectedCharacter) {
+      characterElement = await loadCharacterAsset(getState().character);
+    }
     viewport.append(characterElement);
 
     exploreProgress = makeElement("p", "map-progress", formatExploreProgress());
@@ -1538,6 +2062,21 @@ if (content && fallback) {
     updateScenePosition();
     leftWalkButton.focus();
   }
+
+  async function replaceWalkingCharacter(character) {
+    if (stage !== "walking" || !characterElement) return;
+    const replacement = await loadCharacterAsset(character);
+    if (stage !== "walking") return;
+    replacement.style.left = characterElement.style.left;
+    replacement.classList.toggle("is-walking", characterElement.classList.contains("is-walking"));
+    characterElement.replaceWith(replacement);
+    characterElement = replacement;
+    updateScenePosition();
+  }
+
+  window.addEventListener("statechange", (event) => {
+    if (event.detail?.character) void replaceWalkingCharacter(event.detail.character);
+  });
 
   function startWalking() {
     showWalkingScene();
@@ -2008,6 +2547,13 @@ if (content && fallback) {
   }
 
   window.addEventListener("keydown", (event) => {
+    if (stage !== "map-walking" || !mapWalkWaiting) return;
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    continueMapWalk();
+  });
+
+  window.addEventListener("keydown", (event) => {
     if (stage !== "walking" || doorReached) return;
     const moveDirection = keyDirection(event);
     if (!moveDirection) return;
@@ -2037,6 +2583,8 @@ if (content && fallback) {
       if (stage === "map") {
         const svg = content.querySelector(".castle-map");
         if (svg) drawMap(svg);
+        const key = content.querySelector(".castle-map-key");
+        if (key) key.hidden = !mapMobile.matches;
       }
     });
   }

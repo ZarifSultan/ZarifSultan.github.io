@@ -103,6 +103,56 @@
   color: var(--color-accent);
 }
 
+@media screen {
+  .cv-heading {
+    position: relative;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border: 1px solid var(--color-line);
+    outline: 1px solid var(--color-line);
+    outline-offset: -8px;
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    box-shadow: 0 12px 32px rgb(82 57 43 / 7%);
+  }
+
+  .cv-heading::before {
+    position: absolute;
+    top: 1rem;
+    left: 1.2rem;
+    color: var(--academy-gold);
+    content: "⚜";
+    font-size: 0.9rem;
+  }
+
+  .cv-heading::after {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    width: 0.8rem;
+    height: 0.8rem;
+    background: var(--academy-gold);
+    mask: var(--academy-sparkle) center / contain no-repeat;
+    -webkit-mask: var(--academy-sparkle) center / contain no-repeat;
+  }
+
+  .cv-section {
+    border-radius: 0.75rem;
+    box-shadow: 0 6px 20px rgb(82 57 43 / 5%);
+  }
+
+  .cv-section h2::before {
+    content: "";
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.45rem;
+    background: var(--academy-gold);
+    mask: var(--academy-sparkle) center / contain no-repeat;
+    -webkit-mask: var(--academy-sparkle) center / contain no-repeat;
+  }
+}
+
 @media (max-width: 700px) {
   .cv-heading {
     align-items: flex-start;
