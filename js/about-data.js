@@ -67,7 +67,7 @@ export const journeyStops = [
     id: "state-exam",
     title: "State exam",
     paragraphs: [
-      "I took the national university entrance exam in 2025–2026 and scored 677 out of 700. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.",
+      "I took the national university entrance exam in 2026 and scored 677 out of 700. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.",
     ],
   },
 ];
