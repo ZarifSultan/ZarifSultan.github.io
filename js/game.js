@@ -2,12 +2,15 @@ import { recipes } from "./game-data.js";
 
 const root = document.querySelector("[data-game-root]");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const alchemyCompletionKey = "portfolio-alchemy-completed-v1";
+const initialDoorMarkup = root?.innerHTML || "";
 
 if (root) {
   let roundIndex = 0;
   let choices = {};
   let workshop;
   let brewedElixirs = [];
+  let completedBefore = false;
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -500,12 +503,22 @@ if (root) {
     workshop.classList.add("game-complete");
     const content = workshop.querySelector("[data-round-content]");
     content.replaceChildren(
+      makeWorkshopSvg(),
       makeElement("p", "master-seal", "✦"),
       makeElement("h2", "master-title", "Alchemist Master"),
       makeElement("p", "master-copy", "You read every gate correctly and brought all four potions to life."),
       makeElement("a", "button master-link", "See how I built these gates for real"),
+      makeButton("Brew again", "button brew-again", resetGame),
+      makeButton("Return to door", "button return-to-door", renderDoor),
     );
-    content.querySelector(".master-link").href = "projects.html";
+    content.querySelector(".master-link").href = "projects.html#project-1";
+    renderElixirTray();
+    completedBefore = true;
+    try {
+      window.localStorage.setItem(alchemyCompletionKey, "true");
+    } catch (error) {
+      console.warn("Could not save Alchemy completion state.", error);
+    }
   }
 
   function renderRound() {
@@ -602,9 +615,62 @@ if (root) {
   function resetGame() {
     roundIndex = 0;
     brewedElixirs = [];
+    completedBefore = false;
     workshop.classList.remove("brew-success", "brew-failure", "game-complete");
+    try {
+      window.localStorage.removeItem(alchemyCompletionKey);
+    } catch (error) {
+      console.warn("Could not clear Alchemy completion state.", error);
+    }
     renderRound();
-    renderElixirTray();
+  }
+
+  function completedElixirs() {
+    return recipes.map((recipe) => ({
+      id: recipe.id,
+      name: recipe.title,
+      gate: recipe.gate,
+      status: "Brewed",
+      tint: recipe.gate === "NOT" ? "#91b5bd" : "#c89c46",
+    }));
+  }
+
+  function readCompletionState() {
+    try {
+      return window.localStorage.getItem(alchemyCompletionKey) === "true";
+    } catch (error) {
+      console.warn("Could not read Alchemy completion state.", error);
+      return false;
+    }
+  }
+
+  function showCompletedWorkshop() {
+    brewedElixirs = completedElixirs();
+    roundIndex = 0;
+    renderWorkshop();
+    roundIndex = recipes.length;
+    updateProgress();
+    renderCompletion();
+  }
+
+  function decorateMasterDoor() {
+    const stage = root.querySelector(".game-door-stage");
+    if (!stage || stage.classList.contains("is-master-door")) return;
+    stage.classList.add("is-master-door");
+    const badge = makeElement("span", "master-door-badge", "✦");
+    badge.setAttribute("role", "img");
+    badge.setAttribute("aria-label", "Alchemist Master");
+    badge.title = "Alchemist Master";
+    stage.append(badge);
+    root.querySelector("[data-open-workshop]").textContent = "Enter again";
+  }
+
+  function renderDoor() {
+    root.innerHTML = initialDoorMarkup;
+    const doorButton = root.querySelector("[data-open-workshop]");
+    doorButton?.addEventListener("click", openDoor);
+    completedBefore = completedBefore || readCompletionState();
+    if (completedBefore) decorateMasterDoor();
   }
 
   function renderWorkshop() {
@@ -643,11 +709,26 @@ if (root) {
     stage.classList.add("is-opening");
     button.disabled = true;
     button.setAttribute("aria-expanded", "true");
-    window.setTimeout(renderWorkshop, reducedMotion.matches ? 0 : 850);
+    const shouldRestoreCompletion = completedBefore || readCompletionState();
+    completedBefore = shouldRestoreCompletion;
+    window.setTimeout(() => {
+      if (shouldRestoreCompletion) {
+        showCompletedWorkshop();
+      } else {
+        renderWorkshop();
+      }
+      root.scrollIntoView({
+        block: "start",
+        behavior: reducedMotion.matches ? "auto" : "smooth",
+      });
+    }, reducedMotion.matches ? 0 : 1400);
   }
 
-  const doorButton = root.querySelector("[data-open-workshop]");
-  if (doorButton) {
-    doorButton.addEventListener("click", openDoor);
+  try {
+    completedBefore = window.localStorage.getItem(alchemyCompletionKey) === "true";
+  } catch (error) {
+    console.warn("Could not read Alchemy completion state.", error);
+    completedBefore = false;
   }
+  renderDoor();
 }

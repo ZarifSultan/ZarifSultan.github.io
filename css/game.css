@@ -71,7 +71,7 @@
     repeating-linear-gradient(8deg, #713e2e 0 18px, #814b35 19px 22px);
   box-shadow: inset 0 0 0 10px rgb(43 24 20 / 30%);
   transform-origin: left center;
-  transition: transform 850ms cubic-bezier(0.55, 0.02, 0.25, 1.04), filter 850ms ease;
+  transition: transform 1400ms cubic-bezier(0.55, 0.02, 0.25, 1.04), filter 1400ms ease;
 }
 
 .workshop-door-panel::after {
@@ -104,6 +104,31 @@
 .game-door-stage.is-opening .workshop-door-panel {
   filter: brightness(0.65);
   transform: rotateY(-102deg);
+}
+
+.is-master-door .workshop-door {
+  border-color: #b48b4b;
+  box-shadow: 0 18px 34px rgb(65 42 32 / 22%), inset 0 0 0 4px #f0cb72, 0 0 24px rgb(226 190 89 / 28%);
+}
+
+.master-door-badge {
+  position: absolute;
+  top: 1.1rem;
+  right: 50%;
+  z-index: 2;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border: 3px double #f0cb72;
+  border-radius: 50%;
+  background: #823d4a;
+  box-shadow: 0 0 18px rgb(226 190 89 / 56%);
+  color: #fff1bd;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  transform: translateX(50%);
+  animation: master-door-glow 2.8s ease-in-out infinite;
 }
 
 .door-enter {
@@ -154,6 +179,71 @@
     #221b1a;
   box-shadow: 0 18px 42px rgb(82 57 43 / 10%);
   animation: workshop-arrive 500ms ease-out both;
+}
+
+.workshop-scene.game-complete {
+  overflow: hidden;
+  border-color: #d5ad5d;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(245 205 103 / 42%), transparent 32%),
+    linear-gradient(135deg, #70502d, #c49a4b 48%, #6f432f);
+  box-shadow: 0 20px 55px rgb(87 52 24 / 25%), inset 0 0 45px rgb(255 224 134 / 18%);
+}
+
+.workshop-scene.game-complete::before {
+  position: absolute;
+  inset: 1rem;
+  color: #ffe6a3;
+  content: "✧        ✦       ✧       ✦        ✧";
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  letter-spacing: 1.2rem;
+  opacity: 0.62;
+  pointer-events: none;
+  animation: completed-sparkles 4s ease-in-out infinite;
+}
+
+.game-complete .workshop-header,
+.game-complete .game-progress-row {
+  position: relative;
+  z-index: 1;
+  border-color: rgb(255 230 163 / 55%);
+  background: rgb(60 36 25 / 48%);
+}
+
+.game-complete .workshop-svg {
+  position: relative;
+  z-index: 1;
+  border-color: #e6bf70;
+  box-shadow: 0 0 28px rgb(245 205 103 / 38%);
+}
+
+.game-complete .cauldron-glow {
+  opacity: 0.92;
+}
+
+.game-complete .cauldron-bubble {
+  animation: bubble-rise 800ms ease-in-out infinite;
+  opacity: 1;
+}
+
+.game-complete .master-seal,
+.game-complete .master-title,
+.game-complete .master-copy,
+.game-complete .master-link,
+.game-complete .brew-again {
+  position: relative;
+  z-index: 1;
+}
+
+.game-complete .master-title,
+.game-complete .master-copy {
+  color: #fff3c9;
+}
+
+.game-complete .master-link,
+.game-complete .brew-again {
+  margin-inline: 0.35rem;
 }
 
 .workshop-header {
@@ -1130,6 +1220,11 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes master-door-glow {
+  0%, 100% { box-shadow: 0 0 12px rgb(226 190 89 / 35%); }
+  50% { box-shadow: 0 0 26px rgb(226 190 89 / 72%); }
+}
+
 @keyframes bubble-rise {
   0%, 100% { transform: translateY(3px); opacity: 0.45; }
   50% { transform: translateY(-10px); opacity: 1; }
@@ -1156,6 +1251,11 @@
   from {
     opacity: 0;
     transform: translateY(6px) scale(0.96);
+  }
+
+  @keyframes completed-sparkles {
+    0%, 100% { opacity: 0.36; transform: translateY(0); }
+    50% { opacity: 0.82; transform: translateY(-5px); }
   }
   to {
     opacity: 1;
@@ -1193,8 +1293,13 @@
     transition: none;
   }
 
+  .master-door-badge {
+    animation: none;
+  }
+
   .ingredient-flight.is-flying,
-  .elixir-card {
+  .elixir-card,
+  .game-complete::before {
     animation: none;
   }
 }

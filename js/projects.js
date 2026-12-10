@@ -45,6 +45,7 @@ function makeIcon(name) {
 function makeCard(project) {
   const card = makeElement("article", "project-card");
   card.dataset.project = String(project.number);
+  card.id = `project-${project.number}`;
 
   const header = makeElement("header", "project-card-header");
   const detailsId = `project-details-${project.number}`;
@@ -135,4 +136,10 @@ if (grid) {
     fragment.append(makeCard(project));
   }
   grid.append(fragment);
+
+  const requestedProject = window.location.hash.match(/^#project-(\d+)$/);
+  if (requestedProject) {
+    const card = document.getElementById(`project-${requestedProject[1]}`);
+    card?.querySelector(".project-card-toggle")?.click();
+  }
 }
