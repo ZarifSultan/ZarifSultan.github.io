@@ -125,6 +125,16 @@ a {
   transform: translateY(-1px);
 }
 
+.home-page .character-toggle {
+  width: 52px;
+  height: 52px;
+}
+
+.home-page .character-toggle svg {
+  width: 27px;
+  height: 27px;
+}
+
 .nav-menu {
   display: flex;
   align-items: center;
@@ -526,8 +536,8 @@ html[data-mode="light"] body {
 .hero .eyebrow::before {
   content: "";
   display: inline-grid;
-  width: 2.35rem;
-  height: 2.35rem;
+  width: 2.7rem;
+  height: 2.7rem;
   place-items: center;
   border: 2px double #d7bc83;
   border-radius: 50%;
@@ -536,7 +546,7 @@ html[data-mode="light"] body {
 }
 
 .hero .eyebrow {
-  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
   letter-spacing: 0.12em;
 }
 
