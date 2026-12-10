@@ -53,7 +53,7 @@ function makeCard(project) {
   toggle.type = "button";
   toggle.setAttribute("aria-expanded", "true");
   toggle.setAttribute("aria-controls", detailsId);
-  toggle.setAttribute("aria-label", `Close details for ${project.title}`);
+  toggle.setAttribute("aria-label", `View details for ${project.title}`);
   const number = makeElement("span", "project-card-number", String(project.number).padStart(2, "0"));
   const title = makeElement("span", "project-card-name", project.title);
   toggle.append(number, makeIcon(project.icon), title);
@@ -116,14 +116,11 @@ function makeCard(project) {
   card.append(content);
   card.classList.add("is-expanded");
   toggle.addEventListener("click", () => {
-    const expanded = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!expanded));
-    toggle.setAttribute("aria-label", `${expanded ? "Open" : "Close"} details for ${project.title}`);
-    card.classList.toggle("is-expanded", !expanded);
-    content.hidden = expanded;
-    if (!expanded) {
-      content.scrollIntoView({ block: "nearest", behavior: "smooth" });
-    }
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", `View details for ${project.title}`);
+    card.classList.add("is-expanded");
+    content.hidden = false;
+    content.scrollIntoView({ block: "nearest", behavior: "smooth" });
   });
   return card;
 }

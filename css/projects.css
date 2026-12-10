@@ -6,6 +6,63 @@
   margin-top: 2.5rem;
 }
 
+.project-quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 2rem;
+}
+
+.project-quick-links a {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgb(82 57 43 / 5%);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.project-quick-links a:hover,
+.project-quick-links a:focus-visible {
+  border-color: var(--academy-gold);
+  box-shadow: 0 9px 20px rgb(82 57 43 / 11%);
+  transform: translateY(-2px);
+}
+
+.project-quick-links span {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid var(--academy-gold);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.project-quick-links strong {
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+}
+
+.project-quick-links svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  flex: 0 0 1.35rem;
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
 .project-card {
   position: relative;
   min-width: 0;
@@ -246,6 +303,10 @@
 }
 
 @media (max-width: 700px) {
+  .project-quick-links {
+    grid-template-columns: 1fr;
+  }
+
   .project-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
