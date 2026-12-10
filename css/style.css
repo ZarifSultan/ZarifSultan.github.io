@@ -185,10 +185,16 @@ a {
   min-width: 0;
 }
 
-.profile-frame {
-  position: relative;
+.profile-column {
+  display: grid;
   grid-column: 2;
   grid-row: 1;
+  justify-items: center;
+  min-width: 0;
+}
+
+.profile-frame {
+  position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   overflow: hidden;
@@ -747,10 +753,17 @@ html[data-mode="light"] body {
     grid-row: 2;
   }
 
-  .profile-frame {
+  .profile-column {
     grid-column: 1;
     grid-row: 1;
     width: clamp(180px, 48vw, 260px);
+    justify-self: center;
+  }
+
+  .profile-frame {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
     justify-self: center;
   }
 
