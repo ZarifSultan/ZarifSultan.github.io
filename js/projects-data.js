@@ -12,7 +12,7 @@ export const projects = [
     role: "I built the XOR gate, filmed and edited the video, and organized the team.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "logic",
-    image: "",
+    images: ["../images/logic-gates.jpeg"],
     videos: [
       {
         title: "Logic gates",
@@ -31,7 +31,7 @@ export const projects = [
     role: "I contacted the school, arranged the event, filmed, and presented.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "code",
-    image: "",
+    images: ["../images/hour-of-code-team.jpeg", "../images/hour-of-code-classroom.jpeg"],
     videos: [
       {
         title: "Hour of Code session",
@@ -46,7 +46,7 @@ export const projects = [
     role: "I filmed, coded, and organized the process.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "robot",
-    image: "",
+    images: ["../images/robotics.jpeg"],
     videos: [
       {
         title: "Line-following robot",

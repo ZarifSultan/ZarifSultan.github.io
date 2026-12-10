@@ -135,6 +135,19 @@
   background-size: cover;
 }
 
+.project-photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 2px;
+  background: var(--color-line);
+}
+
+.project-photo {
+  min-height: 180px;
+  background-position: center;
+  background-size: cover;
+}
+
 .project-photo-placeholder {
   display: grid;
   min-height: 150px;

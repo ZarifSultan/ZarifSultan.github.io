@@ -59,9 +59,17 @@ function makeCard(project) {
   header.append(toggle);
   card.append(header);
 
+  const imagePaths = project.images || (project.image ? [project.image] : []);
   const imagePanel = makeElement("div", "project-card-image");
-  if (project.image) {
-    imagePanel.style.backgroundImage = `url("${project.image}")`;
+  if (imagePaths.length) {
+    imagePanel.classList.add("project-photo-gallery");
+    for (const imagePath of imagePaths) {
+      const image = makeElement("div", "project-photo");
+      image.style.backgroundImage = `url("${imagePath}")`;
+      image.setAttribute("role", "img");
+      image.setAttribute("aria-label", project.title);
+      imagePanel.append(image);
+    }
   } else {
     imagePanel.classList.add("project-photo-placeholder");
     imagePanel.setAttribute("aria-label", `${project.title} project image placeholder`);
