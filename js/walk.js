@@ -1354,6 +1354,12 @@ if (content && fallback) {
       [30, 231, 8, 28, "umber"],
       [39, 237, 10, 22, "ochre"],
       [50, 233, 8, 26, "russet"],
+      [61, 202, 9, 28, "brown"],
+      [71, 205, 8, 25, "umber"],
+      [80, 234, 9, 25, "olive"],
+      [91, 231, 8, 28, "russet"],
+      [101, 236, 9, 23, "ochre"],
+      [112, 204, 8, 27, "brown"],
     ];
     for (const [xOffset, y, width, height, color] of bookSpines) {
       books.append(makeSvgElement("rect", {
@@ -1366,7 +1372,7 @@ if (content && fallback) {
       }));
     }
     books.append(makeSvgElement("path", {
-      d: `M${x + 18} 209h7m11-5h7m11 5h6m-43 32h7m11-5h6m11 5h7`,
+      d: `M${x + 18} 209h7m11-5h7m11 5h6m15-3h7m11 5h6m11 25h7m11-5h6m11 5h7`,
       class: "cupboard-book-detail",
     }));
 
