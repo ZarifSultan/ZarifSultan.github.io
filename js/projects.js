@@ -50,14 +50,15 @@ function makeCard(project) {
   const detailsId = `project-details-${project.number}`;
   const toggle = makeElement("button", "project-card-toggle");
   toggle.type = "button";
-  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-expanded", "true");
   toggle.setAttribute("aria-controls", detailsId);
-  toggle.setAttribute("aria-label", `Open details for ${project.title}`);
+  toggle.setAttribute("aria-label", `Close details for ${project.title}`);
   const number = makeElement("span", "project-card-number", String(project.number).padStart(2, "0"));
   const title = makeElement("span", "project-card-name", project.title);
   toggle.append(number, makeIcon(project.icon), title);
   header.append(toggle);
-  card.append(header);
+  const overview = makeElement("div", "project-card-overview");
+  overview.append(header);
 
   const imagePaths = project.images || (project.image ? [project.image] : []);
   const imagePanel = makeElement("div", "project-card-image");
@@ -80,11 +81,12 @@ function makeCard(project) {
   }
   imagePanel.setAttribute("role", "img");
   imagePanel.setAttribute("aria-label", imagePanel.getAttribute("aria-label") || project.title);
-  card.append(imagePanel);
+  overview.append(imagePanel);
+  card.append(overview);
 
   const content = makeElement("div", "project-card-content");
   content.id = detailsId;
-  content.hidden = true;
+  content.hidden = false;
   content.append(
     makeElement("h2", "project-card-title", project.title),
     makeElement("p", "project-card-description", project.description),
@@ -102,23 +104,21 @@ function makeCard(project) {
   videos.append(makeElement("h3", "project-videos-title", projectLabels.videos));
 
   for (const video of project.videos) {
-    const videoFrame = makeElement("div", "project-video");
-    const iframe = document.createElement("iframe");
-    iframe.src = video.url;
-    iframe.title = `${project.title}: ${video.title}`;
-    iframe.loading = "lazy";
-    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-    iframe.allowFullscreen = true;
-    videoFrame.append(iframe);
-    videos.append(videoFrame);
+    const videoLink = makeElement("a", "project-video-link", `Watch: ${video.title}`);
+    videoLink.href = video.url;
+    videoLink.target = "_blank";
+    videoLink.rel = "noreferrer";
+    videos.append(videoLink);
   }
 
   content.append(videos);
   card.append(content);
+  card.classList.add("is-expanded");
   toggle.addEventListener("click", () => {
     const expanded = toggle.getAttribute("aria-expanded") === "true";
     toggle.setAttribute("aria-expanded", String(!expanded));
     toggle.setAttribute("aria-label", `${expanded ? "Open" : "Close"} details for ${project.title}`);
+    card.classList.toggle("is-expanded", !expanded);
     content.hidden = expanded;
     if (!expanded) {
       content.scrollIntoView({ block: "nearest", behavior: "smooth" });

@@ -67,6 +67,23 @@
   font-size: 0.92rem;
 }
 
+.cv-skill-group + .cv-skill-group {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.cv-skill-group h3 {
+  margin: 0 0 0.3rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+}
+
+.cv-section-intro {
+  margin-bottom: 0.9rem !important;
+}
+
 .cv-list,
 .cv-years {
   display: grid;
@@ -79,6 +96,46 @@
 .cv-list li {
   display: grid;
   gap: 0.12rem;
+}
+
+.cv-exam-entry {
+  gap: 0.55rem !important;
+}
+
+.cv-exam-score {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-top: 0.15rem;
+}
+
+.cv-exam-score span {
+  display: grid;
+  gap: 0.08rem;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.45rem;
+  background: var(--color-paper);
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.cv-exam-total {
+  display: flex !important;
+  align-items: baseline;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+}
+
+.cv-exam-total b {
+  display: inline;
+}
+
+.cv-exam-score b {
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .cv-list strong,
@@ -101,6 +158,10 @@
 
 .cv-years strong {
   color: var(--color-accent);
+}
+
+.cv-activities li {
+  grid-template-columns: minmax(8rem, 0.45fr) minmax(0, 1fr);
 }
 
 @media screen {
@@ -171,5 +232,9 @@
 
   .cv-column {
     gap: 1rem;
+  }
+
+  .cv-exam-score {
+    grid-template-columns: 1fr;
   }
 }

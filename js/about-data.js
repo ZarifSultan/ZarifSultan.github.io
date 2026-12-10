@@ -1,7 +1,7 @@
 export const aboutText = {
   heading: "My journey",
   summaryHeading: "About me",
-  summary: "I'm a first-year IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish and Russian. I like reading, watching films, drawing and making handmade things. I also like baking and cooking.",
+  summary: "I'm a first-year IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish and Russian. I like reading, watching films, drawing, solving puzzles, and baking.",
   cvLink: "See my CV",
   mapLabel: "Interactive castle map and journey walk",
   fallbackHeading: "Journey",
@@ -9,7 +9,7 @@ export const aboutText = {
 
 export const walkText = {
   mapTitle: "My journey through the castle",
-  mapDescription: "The first four towers mark my journey through School No. 171, competitions, school life, and the state exam. The fifth tower is the final door to ADA University.",
+  mapDescription: "Explore the castle to learn more about me.",
   startWalking: "Start walking",
   walkingTitle: "A walk through my journey",
   walkingInstructions: "Click a portrait, painting, or classroom door to read its story. Read all four to unlock the final door.",
@@ -37,7 +37,7 @@ export const journeyStops = [
     id: "school",
     title: "School No. 171",
     paragraphs: [
-      "My eleven years at School No. 171 were challenging but rewarding, shaping my character and ambitions. I built close friendships and pushed myself to try a wide range of school activities. The encouragement of my teachers and peers helped me step outside my comfort zone and grow into who I am today.",
+      "I began my education at School No. 171, named after Z. Mammadov. My 11 years here were both challenging and interesting. During my studies, I tried several activities. This experience made me who I am today.",
     ],
   },
   {
@@ -67,7 +67,7 @@ export const journeyStops = [
     id: "state-exam",
     title: "State exam",
     paragraphs: [
-      "I took the national university entrance exam in 2026 and scored 677 out of 700. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.",
+      "I took the national university entrance exam in 2026 and scored 677 out of 700: 294.8/300 in the first part and 382.2/400 in the second part. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.",
     ],
   },
 ];
