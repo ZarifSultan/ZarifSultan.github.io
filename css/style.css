@@ -173,7 +173,7 @@ a {
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(190px, 26vw, 280px);
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 30vw, 340px);
   align-items: center;
   gap: clamp(2rem, 7vw, 6rem);
   padding-block: clamp(6rem, 15vw, 11rem) clamp(5rem, 10vw, 8rem);
@@ -526,13 +526,18 @@ html[data-mode="light"] body {
 .hero .eyebrow::before {
   content: "";
   display: inline-grid;
-  width: 1.8rem;
-  height: 1.8rem;
+  width: 2.35rem;
+  height: 2.35rem;
   place-items: center;
   border: 2px double #d7bc83;
   border-radius: 50%;
   background: #823d4a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff4d7'%3E%3Cpath d='M12 1c1.4 6.5 4.5 9.6 11 11-6.5 1.4-9.6 4.5-11 11C10.6 16.5 7.5 13.4 1 12 7.5 10.6 10.6 7.5 12 1Z'/%3E%3C/svg%3E") center / 0.5rem no-repeat;
   box-shadow: 0 2px 6px rgb(80 39 40 / 18%);
+}
+
+.hero .eyebrow {
+  font-size: clamp(0.82rem, 1.5vw, 1rem);
+  letter-spacing: 0.12em;
 }
 
 .profile-frame {
@@ -756,7 +761,7 @@ html[data-mode="light"] body {
   .profile-column {
     grid-column: 1;
     grid-row: 1;
-    width: clamp(180px, 48vw, 260px);
+    width: clamp(210px, 58vw, 300px);
     justify-self: center;
   }
 
