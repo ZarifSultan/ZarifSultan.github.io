@@ -11,6 +11,7 @@ if (root) {
   let workshop;
   let brewedElixirs = [];
   let completedBefore = false;
+  let ingredientFallTimer = 0;
 
   function makeElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -155,6 +156,7 @@ if (root) {
     const jarSlots = [
       { x: 72, y: 67 },
       { x: 155, y: 67 },
+      { x: 150, y: 160 },
       { x: 220, y: 160 },
       { x: 510, y: 67 },
       { x: 600, y: 67 },
@@ -167,15 +169,13 @@ if (root) {
       { id: "sun-thistle", crop: "205 60 125 175" },
       { id: "frost-fern", crop: "365 50 125 185" },
       { id: "whisper-moss", crop: "835 55 115 180" },
+      { id: "star-anise", crop: "1380 70 115 165" },
     ];
     const jars = jarRecipes.map((jar, index) => ({ ...jar, ...jarSlots[index] }));
     for (const jar of jars) {
       const jarGroup = makeSvgElement("g", { class: "workshop-jar" });
       jarGroup.setAttribute("data-ingredient", jar.id);
-      jarGroup.append(
-        makeLabAsset(jar.x, jar.y - 8, 42, 66, jar.crop),
-        makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y + 31}l6 6 12-14`, class: "jar-used-mark" }),
-      );
+      jarGroup.append(makeLabAsset(jar.x, jar.y - 8, 42, 66, jar.crop));
       svg.append(jarGroup);
     }
 
@@ -205,7 +205,9 @@ if (root) {
       makeSvgElement("circle", { cx: 348, cy: 241, r: 5, class: "cauldron-bubble bubble-one" }),
       makeSvgElement("circle", { cx: 408, cy: 238, r: 4, class: "cauldron-bubble bubble-two" }),
       makeSvgElement("circle", { cx: 382, cy: 229, r: 3, class: "cauldron-bubble bubble-three" }),
-      makeSvgElement("path", { d: "M350 220q-16-18 2-31m30 30q-12-19 4-36m25 37q-8-16 8-27", class: "cauldron-smoke" }),
+      makeSvgElement("path", { d: "M350 242q-14-14-2-26t0-24", class: "cauldron-smoke smoke-one" }),
+      makeSvgElement("path", { d: "M380 240q-12-15 2-28t0-25", class: "cauldron-smoke smoke-two" }),
+      makeSvgElement("path", { d: "M410 242q12-14 0-26t2-24", class: "cauldron-smoke smoke-three" }),
     );
     svg.append(cauldron);
 
@@ -219,12 +221,14 @@ if (root) {
     const slots = makeSvgElement("g", { class: "used-ingredient-slots", "data-used-slots": "" });
     for (let index = 0; index < 2; index += 1) {
       const slot = makeSvgElement("g", { class: "used-ingredient-slot", "data-used-slot": index });
-      slot.append(
-        makeSvgElement("rect", { x: 285 + index * 110, y: 183, width: 100, height: 28, rx: 8, class: "used-slot-panel" }),
-        makeSvgElement("circle", { cx: 298 + index * 110, cy: 197, r: 7, class: "used-slot-bottle" }),
-        makeSvgElement("path", { d: `M${295 + index * 110} 197l3 3 6-7`, class: "used-slot-check" }),
-        makeSvgElement("text", { x: 311 + index * 110, y: 202, class: "used-slot-name" }),
-      );
+      slot.append(makeSvgElement("image", {
+        x: 312 + index * 78, y: 158, width: 58, height: 58,
+        class: "used-slot-image", preserveAspectRatio: "xMidYMid meet",
+      }));
+      slot.addEventListener("animationend", (event) => {
+        if (event.animationName === "ingredient-appear") slot.classList.remove("is-appearing");
+        if (event.animationName === "ingredient-fall") slot.classList.remove("is-falling");
+      });
       slots.append(slot);
     }
     svg.append(slots);
@@ -330,24 +334,32 @@ if (root) {
     }
   }
 
-  function updateWorkshopIngredientVisuals(recipe) {
-    for (const jar of workshop.querySelectorAll("[data-ingredient]")) {
-      const isAdded = Boolean(choices[jar.dataset.ingredient]);
-      jar.classList.toggle("is-used", isAdded);
-      jar.classList.toggle("is-skipped", choices[jar.dataset.ingredient] === false);
-    }
-  }
-
   function updateIngredientSlots(recipe) {
+    window.clearTimeout(ingredientFallTimer);
+    ingredientFallTimer = 0;
     const slots = workshop.querySelectorAll("[data-used-slot]");
     slots.forEach((slot, index) => {
+      slot.classList.remove("is-falling");
       const ingredient = recipe.ingredients[index];
-      slot.hidden = !ingredient;
-      if (!ingredient) return;
-      const added = Boolean(choices[ingredient.id]);
-      slot.classList.toggle("is-used", added);
-      slot.querySelector(".used-slot-name").textContent = added ? ingredient.name : "";
+      const added = Boolean(ingredient && choices[ingredient.id]);
+      const wasHidden = slot.hasAttribute("hidden");
+      slot.toggleAttribute("hidden", !added);
+      const image = slot.querySelector(".used-slot-image");
+      if (added) {
+        image.setAttribute("href", `../images/ingredients/${ingredient.id}.png`);
+        if (wasHidden && !reducedMotion.matches) slot.classList.add("is-appearing");
+      } else {
+        slot.classList.remove("is-appearing", "is-falling");
+        image.removeAttribute("href");
+      }
     });
+  }
+
+  function makeIngredientImage(ingredient) {
+    const image = makeElement("img", "ingredient-image");
+    image.src = `../images/ingredients/${ingredient.id}.png`;
+    image.alt = "";
+    return image;
   }
 
   function updateIngredientTrail(recipe) {
@@ -355,37 +367,17 @@ if (root) {
     if (!trail) return;
     trail.replaceChildren();
     const added = recipe.ingredients
-      .filter((ingredient) => choices[ingredient.id])
-      .map((ingredient) => ingredient.name);
+      .filter((ingredient) => choices[ingredient.id]);
     trail.append(makeElement("span", "trail-label", "Current brew"));
     if (!added.length) {
       trail.append(makeElement("span", "trail-empty", "Nothing added yet"));
       return;
     }
-    for (const name of added) {
-      trail.append(makeElement("span", "ingredient-tag", `✦ ${name}`));
+    for (const ingredient of added) {
+      const tag = makeElement("span", "ingredient-tag");
+      tag.append(makeIngredientImage(ingredient), document.createTextNode(ingredient.name));
+      trail.append(tag);
     }
-  }
-
-  function animateIngredientUse(name, sourceButton) {
-    const flight = makeElement("span", "ingredient-flight", name);
-    const containerRect = workshop.getBoundingClientRect();
-    const sourceRect = sourceButton.getBoundingClientRect();
-    const target = workshop.querySelector(".cauldron-liquid");
-    const targetRect = target?.getBoundingClientRect();
-    const targetX = targetRect
-      ? targetRect.left + (targetRect.width / 2) - containerRect.left
-      : containerRect.width / 2;
-    const targetY = targetRect
-      ? targetRect.top + (targetRect.height / 2) - containerRect.top
-      : containerRect.height * 0.62;
-    flight.style.left = `${sourceRect.left + (sourceRect.width / 2) - containerRect.left}px`;
-    flight.style.top = `${sourceRect.top - containerRect.top}px`;
-    flight.style.setProperty("--flight-x", `${targetX}px`);
-    flight.style.setProperty("--flight-y", `${targetY}px`);
-    workshop.append(flight);
-    requestAnimationFrame(() => flight.classList.add("is-flying"));
-    window.setTimeout(() => flight.remove(), 750);
   }
 
   function renderCompletion() {
@@ -429,10 +421,8 @@ if (root) {
           for (const option of buttons.children) {
             option.setAttribute("aria-pressed", String(option === button));
           }
-          updateWorkshopIngredientVisuals(recipe);
           updateIngredientSlots(recipe);
           updateIngredientTrail(recipe);
-          if (value) animateIngredientUse(ingredient.name, button);
         });
         button.setAttribute("aria-pressed", String(value === false));
         buttons.append(button);
@@ -461,7 +451,6 @@ if (root) {
       brew,
       roundResult,
     );
-    updateWorkshopIngredientVisuals(recipe);
     updateIngredientSlots(recipe);
     updateIngredientTrail(recipe);
     updateProgress();
@@ -471,6 +460,29 @@ if (root) {
   function brewRecipe(recipe) {
     const values = recipe.ingredients.map((ingredient) => choices[ingredient.id]);
     const success = computeResult(recipe.gate, values);
+    window.clearTimeout(ingredientFallTimer);
+    ingredientFallTimer = 0;
+    const selectedSlots = workshop.querySelectorAll(".used-ingredient-slot:not([hidden])");
+    const hideIngredients = () => {
+      selectedSlots.forEach((slot) => {
+        slot.setAttribute("hidden", "");
+        slot.classList.remove("is-falling");
+        slot.querySelector(".used-slot-image").removeAttribute("href");
+      });
+      ingredientFallTimer = 0;
+    };
+    if (!reducedMotion.matches) {
+      if (selectedSlots.length) {
+        workshop.querySelector(".workshop-svg").scrollIntoView({ block: "nearest", behavior: "auto" });
+      }
+      selectedSlots.forEach((slot) => slot.classList.remove("is-appearing", "is-falling"));
+      if (selectedSlots.length) void workshop.getBoundingClientRect();
+      selectedSlots.forEach((slot) => slot.classList.add("is-falling"));
+      if (selectedSlots.length) ingredientFallTimer = window.setTimeout(hideIngredients, 650);
+    } else {
+      hideIngredients();
+    }
+    workshop.querySelectorAll(".ingredient-tag .ingredient-image").forEach((image) => image.remove());
     workshop.classList.remove("brew-success", "brew-failure");
     void workshop.offsetWidth;
     workshop.classList.add(success ? "brew-success" : "brew-failure");
@@ -478,6 +490,12 @@ if (root) {
     result.replaceChildren();
     result.append(makeElement("p", success ? "brew-message success-message" : "brew-message failure-message",
       success ? "The potion works. Gold light rises from the cauldron." : recipe.hint));
+    if (!success) {
+      result.append(makeButton("Try again", "button retry-brew", () => {
+        renderRound();
+        renderElixirTray();
+      }));
+    }
     result.append(makeTruthTable(recipe));
     if (success) {
       roundIndex += 1;
@@ -498,7 +516,16 @@ if (root) {
       }
       updateProgress();
     }
-    result.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+    const revealResult = () => {
+      if (result.isConnected) {
+        result.scrollIntoView({ block: "nearest", behavior: reducedMotion.matches ? "auto" : "smooth" });
+      }
+    };
+    if (selectedSlots.length && !reducedMotion.matches) {
+      window.setTimeout(revealResult, 650);
+    } else {
+      revealResult();
+    }
   }
 
   function resetGame() {

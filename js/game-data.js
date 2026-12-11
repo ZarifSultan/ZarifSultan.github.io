@@ -18,7 +18,7 @@ export const recipes = [
     description: "One bright ingredient is enough to wake the protective charm.",
     rule: "The potion works if either ingredient is added.",
     ingredients: [
-      { id: "silver-dew", name: "silver dew" },
+      { id: "silver-dew", name: "silver drew" },
       { id: "sun-thistle", name: "sun thistle" },
     ],
     hint: "This gate accepts either ingredient, or both.",
