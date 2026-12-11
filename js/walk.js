@@ -236,6 +236,18 @@ if (content && fallback) {
       transform: `translate(${x} ${y}) scale(${scale})`,
       "aria-hidden": "true",
     });
+    owl.append(makeSvgElement("image", {
+      x: -22,
+      y: -40,
+      width: 44,
+      height: 56,
+      href: "../images/owl-sprite.png",
+      preserveAspectRatio: "xMidYMid meet",
+      class: "corridor-sprite corridor-owl-sprite",
+    }));
+    parent.append(owl);
+    return;
+    /*
     owl.append(
       makeSvgElement("path", {
         d: "M-13-7-19-26-5-17Q0-21 5-17L19-26 13-7",
@@ -258,6 +270,7 @@ if (content && fallback) {
       }),
     );
     parent.append(owl);
+    */
   }
 
   function drawLegacyCastle(svg, mobile) {
@@ -1117,6 +1130,18 @@ if (content && fallback) {
 
   function addWindow(parent, x) {
     const windowGroup = makeSvgElement("g", { class: "corridor-window" });
+    windowGroup.append(makeSvgElement("image", {
+      x,
+      y: 55,
+      width: 118,
+      height: 145,
+      href: "../images/window-sprite.png",
+      preserveAspectRatio: "xMidYMid slice",
+      class: "corridor-sprite corridor-window-sprite",
+    }));
+    parent.append(windowGroup);
+    return;
+    /*
     const outerArch = `M${x} 198V117C${x} 84 ${x + 25} 55 ${x + 59} 55C${x + 93} 55 ${x + 118} 84 ${x + 118} 117V198Z`;
     const innerArch = `M${x + 9} 190V121C${x + 9} 93 ${x + 30} 70 ${x + 59} 70C${x + 88} 70 ${x + 109} 93 ${x + 109} 121V190Z`;
     windowGroup.append(
@@ -1137,6 +1162,7 @@ if (content && fallback) {
       }),
     );
     parent.append(windowGroup);
+    */
   }
 
   function addWallPicture(parent, x, type, stop, index, portraitStyle = "scholar") {
@@ -1168,6 +1194,38 @@ if (content && fallback) {
     );
 
     if (type === "portrait") {
+      const portraitImage = makeSvgElement("image", {
+        x: -30,
+        y: 69,
+        width: 60,
+        height: 88,
+        preserveAspectRatio: "xMidYMid slice",
+        href: portraitStyle === "scholar"
+          ? "../images/portrait-sage.png"
+          : "../images/portrait-woman.png",
+        class: "wall-picture-photo",
+        "aria-hidden": "true",
+      });
+      picture.append(portraitImage);
+      bindJourneyStory(picture, stop, index);
+      parent.append(picture);
+      return;
+    } else {
+      const landscapeImage = makeSvgElement("image", {
+        x: -30,
+        y: 69,
+        width: 60,
+        height: 88,
+        preserveAspectRatio: "xMidYMid slice",
+        href: "../images/moonlit-gothic-castle.png",
+        class: "wall-picture-photo",
+        "aria-hidden": "true",
+      });
+      picture.append(landscapeImage);
+      bindJourneyStory(picture, stop, index);
+      parent.append(picture);
+      return;
+    /*
       const portraitArt = makeSvgElement("g", {
         class: "portrait-art",
           transform: "translate(0 116) scale(0.96) translate(0 -116)",
@@ -1262,7 +1320,9 @@ if (content && fallback) {
         );
       }
       picture.append(portraitArt);
-    } else {
+    */
+    }
+    if (type !== "portrait") {
       picture.append(
         makeSvgElement("circle", { cx: 13, cy: 91, r: 8, class: "picture-moon" }),
         makeSvgElement("path", {
@@ -1443,6 +1503,18 @@ if (content && fallback) {
 
   function addCandle(parent, x) {
     const candle = makeSvgElement("g", { class: "corridor-candle" });
+    candle.append(makeSvgElement("image", {
+      x: x - 15,
+      y: 125,
+      width: 30,
+      height: 76,
+      href: "../images/candle-sprite.png",
+      preserveAspectRatio: "xMidYMid meet",
+      class: "corridor-sprite corridor-candle-sprite",
+    }));
+    parent.append(candle);
+    return;
+    /*
     candle.append(
       makeSvgElement("circle", { cx: x, cy: 128, r: 58, class: "candle-glow" }),
       makeSvgElement("path", {
@@ -1472,6 +1544,7 @@ if (content && fallback) {
       }),
     );
     parent.append(candle);
+    */
   }
 
   function addClassroomDoor(parent, x, widthScale, stop, index) {
@@ -1812,6 +1885,16 @@ if (content && fallback) {
     for (const x of [200, 870]) addOwl(corridorFront, x, 154, 0.72);
     for (const x of [447, 900, 1320, 1640]) addCandle(corridorFront, x);
     addStairs(corridorFront);
+    corridorFront.append(makeSvgElement("image", {
+      x: 1580,
+      y: 238,
+      width: 76,
+      height: 76,
+      href: "../images/route-cat.png",
+      preserveAspectRatio: "xMidYMid meet",
+      class: "corridor-route-cat",
+      "aria-hidden": "true",
+    }));
     addDoor(corridorFront);
     svg.append(corridorWall, corridorBack, corridorFront);
     return svg;

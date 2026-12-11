@@ -678,6 +678,28 @@
   opacity: 0.72;
 }
 
+.corridor-sprite {
+  display: block;
+  pointer-events: none;
+}
+
+.corridor-owl-sprite {
+  filter: drop-shadow(2px 3px 2px rgb(22 16 12 / 34%));
+}
+
+.corridor-window-sprite {
+  filter: drop-shadow(3px 4px 3px rgb(22 16 12 / 38%));
+}
+
+.corridor-candle-sprite {
+  filter: drop-shadow(0 0 7px rgb(255 174 61 / 55%));
+}
+
+.corridor-route-cat {
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 3px rgb(16 12 9 / 40%));
+}
+
 .corridor-window .window-star {
   fill: #f0dfb6;
   stroke: #f0dfb6;
@@ -709,6 +731,12 @@
   fill: none;
   stroke: #dfc27e;
   stroke-width: 0.9;
+}
+
+.wall-picture-photo {
+  display: block;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .wall-picture-corner {
