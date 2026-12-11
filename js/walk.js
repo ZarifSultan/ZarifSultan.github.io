@@ -332,38 +332,16 @@ if (content && fallback) {
   }
 
   function drawMap(svg) {
-    const mobile = mapMobile.matches;
-    const towers = mobile
-      ? [
-          { x: 210, y: 251, labelX: 210, labelY: 278, anchor: "middle" },
-          { x: 82, y: 296, labelX: 125, labelY: 311, anchor: "start" },
-          { x: 338, y: 296, labelX: 295, labelY: 337, anchor: "end" },
-          { x: 82, y: 545, labelX: 125, labelY: 560, anchor: "start" },
-          { x: 338, y: 660, labelX: 338, labelY: 687, anchor: "middle" },
-        ]
-      : [
-          { x: 132, y: 293, labelX: 132, labelY: 319, anchor: "middle" },
-          { x: 275, y: 262, labelX: 275, labelY: 288, anchor: "middle" },
-          { x: 380, y: 277, labelX: 380, labelY: 303, anchor: "middle" },
-          { x: 485, y: 262, labelX: 485, labelY: 288, anchor: "middle" },
-          { x: 628, y: 293, labelX: 628, labelY: 319, anchor: "middle" },
-        ];
-    const route = makeSvgElement("path", {
-      d: towers.map(({ x, y }, index) => `${index ? "L" : "M"}${x} ${y}`).join(" "),
-      class: "map-route",
-    });
     svg.replaceChildren();
-    svg.setAttribute("viewBox", mobile ? "0 0 420 850" : "0 0 760 420");
-    addCastleGradients(svg);
-    addMapSurroundings(svg, mobile);
-    drawLegacyCastle(svg, mobile);
-    svg.append(route);
-    journeyStops.forEach((stop, index) => {
-      const { labelX, labelY, anchor } = towers[index];
-      addMapText(svg, stop.title, labelX, labelY, "map-landmark-label", anchor);
-    });
-    const finalDoor = towers[journeyStops.length];
-    addMapText(svg, "Final door", finalDoor.labelX, finalDoor.labelY, "map-landmark-label", finalDoor.anchor);
+    svg.setAttribute("viewBox", "0 0 760 254");
+    svg.append(makeSvgElement("image", {
+      href: "../images/enchanted-castle.png",
+      x: 0,
+      y: 0,
+      width: 760,
+      height: 254,
+      preserveAspectRatio: "xMidYMid meet",
+    }));
   }
 
   function isoProject(point, mobile) {
@@ -2050,7 +2028,7 @@ if (content && fallback) {
     return svg;
   }
 
-  async function loadCharacterAsset(character) {
+  function loadCharacterAsset(character) {
     const wrapper = document.createElement("div");
     wrapper.className = `walking-character character-${character}`;
     wrapper.setAttribute("aria-hidden", "true");
@@ -2097,6 +2075,7 @@ if (content && fallback) {
       } else if (turnIndex >= 0) {
         turnIndex -= 1;
         sprite.src = turnIndex >= 0 ? frames.turn[turnIndex] : frames.idle;
+        if (turnIndex < 0) wrapper.classList.remove("facing-right");
       } else {
         return;
       }
@@ -2113,6 +2092,9 @@ if (content && fallback) {
         if (!timer) tick();
       },
       stop() {
+        if (wantsWalk && turnIndex === frames.turn.length - 1) {
+          sprite.src = frames.turn[turnIndex];
+        }
         wantsWalk = false;
         if (!timer) tick();
       },
@@ -2130,7 +2112,7 @@ if (content && fallback) {
     };
   }
 
-  async function showWalkingScene() {
+  function showWalkingScene() {
     stage = "walking";
     position = 0;
     doorReached = false;
@@ -2142,11 +2124,8 @@ if (content && fallback) {
     const viewport = makeElement("div", "corridor-viewport");
     corridorViewport = viewport;
     viewport.append(makeCorridorSvg());
-    const selectedCharacter = getState().character;
-    characterElement = await loadCharacterAsset(selectedCharacter);
-    if (getState().character !== selectedCharacter) {
-      characterElement = await loadCharacterAsset(getState().character);
-    }
+    characterAnimator?.destroy();
+    characterElement = loadCharacterAsset(getState().character);
     viewport.append(characterElement);
 
     exploreProgress = makeElement("p", "map-progress", formatExploreProgress());
@@ -2214,13 +2193,12 @@ if (content && fallback) {
     leftWalkButton.focus();
   }
 
-  async function replaceWalkingCharacter(character) {
+  function replaceWalkingCharacter(character) {
     if (stage !== "walking" || !characterElement) return;
     const previous = characterAnimator;
     const wasWalking = previous?.isWalking;
     const facingRight = previous?.facingRight;
-    const replacement = await loadCharacterAsset(character);
-    if (stage !== "walking") return;
+    const replacement = loadCharacterAsset(character);
     previous?.destroy();
     characterAnimator.face(facingRight ? 1 : -1);
     if (wasWalking) characterAnimator.walk(facingRight ? 1 : -1);
@@ -2235,7 +2213,7 @@ if (content && fallback) {
   }
 
   window.addEventListener("statechange", (event) => {
-    if (event.detail?.character) void replaceWalkingCharacter(event.detail.character);
+    if (event.detail?.character) replaceWalkingCharacter(event.detail.character);
   });
 
   function startWalking() {
@@ -2577,13 +2555,7 @@ if (content && fallback) {
     if (event.type === "pointerup" && wasTap) {
       stepCharacter(releaseDirection);
     } else if (wasWalking) {
-      if (event.type === "pointerup") {
-        direction = 0;
-        if (heldStepTimer) window.clearInterval(heldStepTimer);
-        heldStepTimer = 0;
-      } else {
-        stopMovement();
-      }
+      stopMovement();
     }
   }
 
@@ -2650,6 +2622,7 @@ if (content && fallback) {
   function startMovement(moveDirection) {
     if (stage !== "walking" || doorReached) return;
     direction = moveDirection;
+    characterAnimator?.walk(moveDirection);
     if (heldStepTimer) return;
     heldStepTimer = window.setInterval(() => {
       if (!direction || stage !== "walking" || doorReached) {
@@ -2724,15 +2697,16 @@ if (content && fallback) {
       if (!event.repeat) moveBy(moveDirection * 35);
       return;
     }
-    if (autoWalking) stopMovement();
-    if (event.repeat && animationFrame) return;
-    stepCharacter(moveDirection);
+    const key = event.key.toLowerCase();
+    if (event.repeat || activeKey === key) return;
+    if (autoWalking || direction || animationFrame) stopMovement();
+    startMovement(moveDirection);
     activeKey = event.key.toLowerCase();
   });
 
   window.addEventListener("keyup", (event) => {
     if (stage !== "walking" || !activeKey) return;
-    if (event.key.toLowerCase() === activeKey) activeKey = "";
+    if (event.key.toLowerCase() === activeKey) stopMovement();
   });
 
   window.addEventListener("pointerup", releaseWalkingButton);
