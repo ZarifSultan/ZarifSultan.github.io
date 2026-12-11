@@ -2,14 +2,31 @@
   position: absolute;
   z-index: 1;
   bottom: 4px;
-  width: auto;
-  height: 45%;
-  max-height: 190px;
-  min-height: 112px;
+  width: 160px;
+  height: 52%;
+  max-height: 210px;
+  min-height: 125px;
   overflow: visible;
   pointer-events: none;
   transform: translateX(-50%);
   filter: drop-shadow(0 3px 2px rgb(22 18 15 / 28%));
+}
+
+.walking-character > img {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.walking-character.facing-right > .character-sprite {
+  transform: scaleX(-1);
 }
 
 .walker-shadow {
@@ -317,6 +334,14 @@
 @keyframes walker-backpack-sway {
   0%, 100% { transform: rotate(0deg); }
   50% { transform: rotate(-2deg); }
+}
+
+@media (max-width: 760px) {
+  .walking-character {
+    width: 140px;
+    height: 52%;
+    min-height: 120px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

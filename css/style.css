@@ -680,8 +680,11 @@ html[data-mode="light"] body {
 }
 
 .character-choice-preview {
+  display: block;
   width: 105px;
   height: 122px;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .character-choice-face {

@@ -29,6 +29,7 @@ if (content && fallback) {
   let autoWalking = false;
   let doorReached = false;
   let characterElement;
+  let characterAnimator;
   let exploreProgress;
   let corridorViewport;
   let corridorWall;
@@ -992,9 +993,15 @@ if (content && fallback) {
     });
     if (state.characterSelected) {
       marker.append(
-        makeSvgElement("circle", { cx: 0, cy: -13, r: 5, class: "map-marker-head" }),
-        makeSvgElement("path", { d: "M-7 2q7-11 14 0l-2 9H-5Z", class: "map-marker-body" }),
-        makeSvgElement("path", { d: "M-6 3-10 10m16-7 4 7M-3 11l-2 8m8-8 2 8", class: "map-marker-limbs" }),
+        makeSvgElement("image", {
+          x: -25,
+          y: -59,
+          width: 50,
+          height: 59,
+          href: `../images/character-${state.character}-idle.png`,
+          preserveAspectRatio: "xMidYMid meet",
+          class: "map-marker-character-image",
+        }),
       );
     } else {
       marker.append(
@@ -2044,28 +2051,83 @@ if (content && fallback) {
   }
 
   async function loadCharacterAsset(character) {
-    const fileName = character === "girl" ? "girl.svg" : "boy.svg";
-    try {
-      const response = await fetch(new URL(`../characters/${fileName}`, import.meta.url));
-      if (!response.ok) {
-        throw new Error(`Character asset request failed with status ${response.status}.`);
+    const wrapper = document.createElement("div");
+    wrapper.className = `walking-character character-${character}`;
+    wrapper.setAttribute("aria-hidden", "true");
+    const sprite = document.createElement("img");
+    sprite.className = "character-sprite";
+    sprite.alt = "";
+    wrapper.append(sprite);
+    characterAnimator = createCharacterAnimator(character, wrapper, sprite);
+    return wrapper;
+  }
+
+  // Sprites face left; facing right mirrors them. Walking turns from the front pose to the
+  // side first, and releasing plays the same turn in reverse.
+  function createCharacterAnimator(character, wrapper, sprite) {
+    const counts = { boy: { turn: 4, walk: 8 }, girl: { turn: 3, walk: 5 } }[character];
+    const path = (name) => `../images/characters/${character}-${name}.png`;
+    const frames = {
+      idle: path("idle"),
+      turn: Array.from({ length: counts.turn }, (_, index) => path(`turn-${index}`)),
+      walk: Array.from({ length: counts.walk }, (_, index) => path(`walk-${index}`)),
+    };
+    [frames.idle, ...frames.turn, ...frames.walk].forEach((source) => {
+      new Image().src = source;
+    });
+
+    let turnIndex = -1;
+    let walkIndex = 0;
+    let wantsWalk = false;
+    let timer = 0;
+    sprite.src = frames.idle;
+
+    function tick() {
+      timer = 0;
+      let delay = 80;
+      if (wantsWalk) {
+        if (turnIndex < frames.turn.length - 1) {
+          turnIndex += 1;
+          sprite.src = frames.turn[turnIndex];
+        } else {
+          walkIndex = (walkIndex + 1) % frames.walk.length;
+          sprite.src = frames.walk[walkIndex];
+          delay = 105;
+        }
+      } else if (turnIndex >= 0) {
+        turnIndex -= 1;
+        sprite.src = turnIndex >= 0 ? frames.turn[turnIndex] : frames.idle;
+      } else {
+        return;
       }
-      const markup = await response.text();
-      const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
-      const source = parsed.documentElement;
-      if (!source || source.tagName.toLowerCase() !== "svg") {
-        throw new TypeError("Character asset did not contain an SVG root.");
-      }
-      const svg = document.importNode(source, true);
-      svg.classList.add("walking-character");
-      svg.classList.add(`character-${character}`);
-      svg.setAttribute("aria-hidden", "true");
-      svg.setAttribute("focusable", "false");
-      return svg;
-    } catch (error) {
-      console.warn(`Could not load ${fileName}; using the built-in character fallback.`, error);
-      return makeWalkingCharacter(character);
+      timer = window.setTimeout(tick, delay);
     }
+
+    return {
+      face(moveDirection) {
+        wrapper.classList.toggle("facing-right", moveDirection > 0);
+      },
+      walk(moveDirection) {
+        this.face(moveDirection);
+        wantsWalk = true;
+        if (!timer) tick();
+      },
+      stop() {
+        wantsWalk = false;
+        if (!timer) tick();
+      },
+      get isWalking() {
+        return wantsWalk;
+      },
+      get facingRight() {
+        return wrapper.classList.contains("facing-right");
+      },
+      destroy() {
+        window.clearTimeout(timer);
+        timer = 0;
+        wantsWalk = false;
+      },
+    };
   }
 
   async function showWalkingScene() {
@@ -2154,13 +2216,22 @@ if (content && fallback) {
 
   async function replaceWalkingCharacter(character) {
     if (stage !== "walking" || !characterElement) return;
+    const previous = characterAnimator;
+    const wasWalking = previous?.isWalking;
+    const facingRight = previous?.facingRight;
     const replacement = await loadCharacterAsset(character);
     if (stage !== "walking") return;
+    previous?.destroy();
+    characterAnimator.face(facingRight ? 1 : -1);
+    if (wasWalking) characterAnimator.walk(facingRight ? 1 : -1);
     replacement.style.left = characterElement.style.left;
-    replacement.classList.toggle("is-walking", characterElement.classList.contains("is-walking"));
     characterElement.replaceWith(replacement);
     characterElement = replacement;
     updateScenePosition();
+  }
+
+  function setCharacterDirection(moveDirection) {
+    characterAnimator?.face(moveDirection);
   }
 
   window.addEventListener("statechange", (event) => {
@@ -2460,6 +2531,7 @@ if (content && fallback) {
 
   function moveBy(amount) {
     if (stage !== "walking" || doorReached) return;
+    if (amount) setCharacterDirection(amount < 0 ? -1 : 1);
     position = Math.max(0, Math.min(1000, position + amount));
     updateScenePosition();
     if (position < 1000) doorLockedMessage.hidden = true;
@@ -2517,6 +2589,7 @@ if (content && fallback) {
 
   function stepCharacter(directionValue) {
     if (stage !== "walking" || doorReached) return;
+    setCharacterDirection(directionValue);
     if (autoWalking || direction || heldStepTimer) stopMovement();
     if (animationFrame) return;
     if (reducedMotion.matches) {
@@ -2533,7 +2606,7 @@ if (content && fallback) {
     const target = Math.max(0, Math.min(1000, start + moveDirection * 35));
     if (target === start) return;
 
-    characterElement.classList.add("is-walking");
+    characterAnimator?.walk(moveDirection);
     const startedAt = performance.now();
     const stepDuration = 420;
 
@@ -2545,7 +2618,7 @@ if (content && fallback) {
         animationFrame = window.requestAnimationFrame(advanceStep);
       } else {
         animationFrame = 0;
-        if (!direction && !autoWalking) characterElement?.classList.remove("is-walking");
+        if (!direction && !autoWalking) characterAnimator?.stop();
       }
     }
 
@@ -2601,7 +2674,7 @@ if (content && fallback) {
     heldStepTimer = 0;
     if (animationFrame) window.cancelAnimationFrame(animationFrame);
     animationFrame = 0;
-    characterElement?.classList.remove("is-walking");
+    characterAnimator?.stop();
     if (autoTimer) window.clearInterval(autoTimer);
     autoTimer = 0;
     autoWalking = false;

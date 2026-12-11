@@ -65,20 +65,12 @@ function closeChooser() {
 }
 
 async function loadCharacterPreview(character) {
-  const fileName = character === "girl" ? "girl.svg" : "boy.svg";
-  try {
-    const response = await fetch(new URL(`../characters/${fileName}`, import.meta.url));
-    if (!response.ok) throw new Error(`Character preview request failed with status ${response.status}.`);
-    const markup = await response.text();
-    const parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
-    const preview = document.importNode(parsed.documentElement, true);
-    preview.classList.add("character-choice-preview");
-    preview.setAttribute("aria-hidden", "true");
-    return preview;
-  } catch (error) {
-    console.warn(`Could not load ${fileName} preview; using the built-in preview fallback.`, error);
-    return makeCharacterPreview(character);
-  }
+  const preview = document.createElement("img");
+  preview.className = "character-choice-preview";
+  preview.src = `../images/characters/${character}-idle.png`;
+  preview.alt = "";
+  preview.setAttribute("aria-hidden", "true");
+  return preview;
 }
 
 async function openChooser(redirectAfterChoice = false) {

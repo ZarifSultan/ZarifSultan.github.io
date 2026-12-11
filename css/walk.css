@@ -353,6 +353,10 @@
   stroke-width: 1.2;
 }
 
+.map-marker-character-image {
+  pointer-events: none;
+}
+
 .map-story-actions {
   display: flex;
   flex-wrap: wrap;
