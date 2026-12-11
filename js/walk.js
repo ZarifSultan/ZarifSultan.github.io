@@ -2147,15 +2147,18 @@ if (content && fallback) {
     journeyCard.setAttribute("aria-live", "polite");
     journeyCard.setAttribute("aria-atomic", "true");
     journeyCard.setAttribute("aria-labelledby", "journey-stop-title");
-    journeyCount = makeElement("p", "journey-count");
     journeyTitle = makeElement("h2", "journey-title");
     journeyTitle.id = "journey-stop-title";
     journeyDetails = makeElement("div", "journey-details");
+    journeyDetails.tabIndex = 0;
+    journeyDetails.setAttribute("role", "region");
+    journeyDetails.setAttribute("aria-label", "Story details");
     const journeyClose = makeButton(walkText.closeStory, "walk-primary journey-close", () => {
       journeyCard.hidden = true;
       if (lastStoryTrigger) lastStoryTrigger.focus();
     });
-    journeyCard.append(journeyCount, journeyTitle, journeyDetails, journeyClose);
+    journeyCard.append(journeyTitle, journeyDetails, journeyClose);
+    viewport.append(journeyCard);
 
     const controls = makeElement("div", "walk-controls");
     leftWalkButton = makeButton(walkText.walkLeft, "walk-control");
@@ -2183,7 +2186,6 @@ if (content && fallback) {
       progressLabel,
       progressBar,
       liveAnnouncement,
-      journeyCard,
       controls,
       doorLockedMessage,
     );
@@ -2241,13 +2243,11 @@ if (content && fallback) {
   function showJourneyStop(stop, index) {
     visited.add(index);
     saveJourneyProgress();
-    journeyCount.textContent = walkText.journeyStopCount
-      .replace("{current}", String(index + 1))
-      .replace("{total}", String(journeyStops.length));
     journeyTitle.textContent = stop.title;
     populateJourneyDetails(journeyDetails, stop);
 
     journeyCard.hidden = false;
+    journeyDetails.scrollTop = 0;
     liveAnnouncement.textContent = stop.title;
     exploreProgress.textContent = formatExploreProgress();
     if (hasReadAllJourneyStories()) {
@@ -2690,6 +2690,7 @@ if (content && fallback) {
 
   window.addEventListener("keydown", (event) => {
     if (stage !== "walking" || doorReached) return;
+    if (event.target instanceof Element && event.target.closest(".journey-card")) return;
     const moveDirection = keyDirection(event);
     if (!moveDirection) return;
     event.preventDefault();

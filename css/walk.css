@@ -2140,6 +2140,58 @@
   margin: 1.2rem auto 0;
 }
 
+.corridor-viewport > .journey-card:not([hidden]) {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  width: min(24rem, calc(100% - 1rem));
+  max-height: calc(100% - 1rem);
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-color: #b3935f;
+  background: linear-gradient(145deg, #342c25, #211d1a);
+}
+
+.corridor-viewport > .journey-card::before {
+  border-color: #8c7657;
+}
+
+.corridor-viewport > .journey-card .journey-title {
+  margin-bottom: 0.4rem;
+  color: #f5d69c;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+.corridor-viewport > .journey-card .journey-details {
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  color: #f3eadc;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.corridor-viewport > .journey-card .journey-year {
+  border-color: #b3935f;
+  background: #43362b;
+}
+
+.corridor-viewport > .journey-card .journey-year h3 {
+  color: #f5d69c;
+  font-size: 0.9rem;
+}
+
+.corridor-viewport > .journey-card .journey-close {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin-top: 0.5rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.84rem;
+}
+
 .walk-control:disabled {
   cursor: not-allowed;
   opacity: 0.55;
