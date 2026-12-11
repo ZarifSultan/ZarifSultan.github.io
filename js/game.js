@@ -34,6 +34,24 @@ if (root) {
     return element;
   }
 
+  function makeLabAsset(x, y, width, height, crop) {
+    const asset = makeSvgElement("svg", {
+      x,
+      y,
+      width,
+      height,
+      viewBox: crop,
+      overflow: "hidden",
+      "aria-hidden": "true",
+    });
+    asset.append(makeSvgElement("image", {
+      href: "../images/alchemy-lab-assets.png",
+      width: 1536,
+      height: 1024,
+    }));
+    return asset;
+  }
+
   function makeWorkshopSvg() {
     const svg = makeSvgElement("svg", {
       class: "workshop-svg",
@@ -143,148 +161,38 @@ if (root) {
       { x: 665, y: 160 },
     ].sort(() => Math.random() - 0.5);
     const jarRecipes = [
-      { id: "moonpetal", color: "#8a3547", shape: "round" },
-      { id: "ember-root", color: "#c89c46", shape: "triangle" },
-      { id: "silver-dew", color: "#91b5bd", shape: "vial" },
-      { id: "sun-thistle", color: "#7b9b58", shape: "hex" },
-      { id: "frost-fern", color: "#b28aa0", shape: "round" },
-      { id: "whisper-moss", color: "#8a9b70", shape: "triangle" },
+      { id: "moonpetal", crop: "48 50 120 185" },
+      { id: "ember-root", crop: "690 55 105 180" },
+      { id: "silver-dew", crop: "550 50 90 185" },
+      { id: "sun-thistle", crop: "205 60 125 175" },
+      { id: "frost-fern", crop: "365 50 125 185" },
+      { id: "whisper-moss", crop: "835 55 115 180" },
     ];
     const jars = jarRecipes.map((jar, index) => ({ ...jar, ...jarSlots[index] }));
     for (const jar of jars) {
       const jarGroup = makeSvgElement("g", { class: "workshop-jar" });
       jarGroup.setAttribute("data-ingredient", jar.id);
-      const gradient = makeSvgElement("linearGradient", {
-        id: `bottle-${jar.id}`,
-        x1: "0",
-        y1: "0",
-        x2: "1",
-        y2: "1",
-      });
-      gradient.append(
-        makeSvgElement("stop", { offset: "0", "stop-color": "#ffffff", "stop-opacity": "0.5" }),
-        makeSvgElement("stop", { offset: "0.28", "stop-color": jar.color, "stop-opacity": "0.96" }),
-        makeSvgElement("stop", { offset: "1", "stop-color": "#49342d", "stop-opacity": "0.92" }),
-      );
-      defs.append(gradient);
-      const body = jar.shape === "round"
-        ? makeSvgElement("ellipse", { cx: jar.x + 21, cy: jar.y + 29, rx: 20, ry: 28, fill: `url(#bottle-${jar.id})`, class: "bottle-body bottle-round" })
-        : jar.shape === "triangle"
-          ? makeSvgElement("path", { d: `M${jar.x + 21} ${jar.y} ${jar.x + 40} ${jar.y + 58}H${jar.x + 2}Z`, fill: `url(#bottle-${jar.id})`, class: "bottle-body bottle-triangle" })
-          : jar.shape === "hex"
-            ? makeSvgElement("path", { d: `M${jar.x + 10} ${jar.y}h22l10 10v37l-10 11h-22l-10-11v-37Z`, fill: `url(#bottle-${jar.id})`, class: "bottle-body bottle-hex" })
-            : makeSvgElement("path", { d: `M${jar.x + 13} ${jar.y + 4}H${jar.x + 29}V${jar.y + 12}Q${jar.x + 33} ${jar.y + 16} ${jar.x + 33} ${jar.y + 22}V${jar.y + 47}Q${jar.x + 33} ${jar.y + 58} ${jar.x + 21} ${jar.y + 58}Q${jar.x + 9} ${jar.y + 58} ${jar.x + 9} ${jar.y + 47}V${jar.y + 22}Q${jar.x + 9} ${jar.y + 16} ${jar.x + 13} ${jar.y + 12}Z`, fill: `url(#bottle-${jar.id})`, class: "bottle-body bottle-vial" });
-      const details = [];
-      if (jar.shape === "cylinder") {
-        details.push(
-          makeSvgElement("rect", { x: jar.x + 5, y: jar.y + 29, width: 32, height: 15, rx: 2, class: "bottle-parchment-label" }),
-          makeSvgElement("path", { d: `M${jar.x + 5} ${jar.y + 32}q16 4 32 0m-32 9q16-4 32 0`, class: "bottle-label-tie" }),
-        );
-      } else if (jar.shape === "round") {
-        details.push(
-          makeSvgElement("circle", { cx: jar.x + 21, cy: jar.y - 9, r: 5, class: "bottle-wax-seal" }),
-        );
-      } else if (jar.shape === "square") {
-        details.push(
-          makeSvgElement("path", { d: `m${jar.x + 21} ${jar.y + 30} 8 7-8 7-8-7Z`, class: "bottle-diamond-label" }),
-        );
-      } else if (jar.shape === "squat") {
-        details.push(
-          makeSvgElement("rect", { x: jar.x + 3, y: jar.y + 7, width: 36, height: 8, rx: 2, class: "bottle-brass-lid" }),
-        );
-      }
-      const capParts = [];
-      if (jar.shape === "cylinder") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 14, y: jar.y - 5, width: 14, height: 7, rx: 2, class: "bottle-cork-cap" }),
-          makeSvgElement("path", { d: `M${jar.x + 11} ${jar.y - 6}h20`, class: "bottle-lip" }),
-        );
-      } else if (jar.shape === "round") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 16, y: jar.y - 8, width: 10, height: 9, rx: 2, class: "bottle-cork-cap" }),
-          makeSvgElement("path", { d: `M${jar.x + 14} ${jar.y - 9}h14`, class: "bottle-lip" }),
-        );
-      } else if (jar.shape === "square") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 14, y: jar.y - 5, width: 14, height: 5, rx: 1, class: "bottle-glass-lip" }),
-          makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y - 6}h18`, class: "bottle-lip" }),
-        );
-      } else if (jar.shape === "vial") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 14, y: jar.y - 7, width: 14, height: 8, rx: 2, class: "bottle-cork-cap" }),
-          makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y - 8}h18`, class: "bottle-lip" }),
-        );
-      } else if (jar.shape === "triangle") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 14, y: jar.y - 7, width: 14, height: 8, rx: 2, class: "bottle-cork-cap" }),
-          makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y - 8}h18`, class: "bottle-lip" }),
-        );
-      } else if (jar.shape === "hex") {
-        capParts.push(
-          makeSvgElement("rect", { x: jar.x + 14, y: jar.y - 5, width: 14, height: 5, rx: 1, class: "bottle-glass-lip" }),
-          makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y - 6}h18`, class: "bottle-lip" }),
-        );
-      }
       jarGroup.append(
-        body,
-        makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y + 14}q5-7 10 0`, class: "bottle-sheen" }),
-        ...details,
-        ...capParts,
-        makeSvgElement("path", { d: `M${jar.x + 7} ${jar.y + 21}q8 4 15 0m-12 23q7-3 15 0`, class: "bottle-grime" }),
-        makeSvgElement("path", { d: `M${jar.x + 29} ${jar.y + 16}l-4 9m8 16-5 8`, class: "bottle-scratch" }),
+        makeLabAsset(jar.x, jar.y - 8, 42, 66, jar.crop),
         makeSvgElement("path", { d: `M${jar.x + 12} ${jar.y + 31}l6 6 12-14`, class: "jar-used-mark" }),
       );
       svg.append(jarGroup);
     }
 
     const plants = makeSvgElement("g", { class: "workshop-plants" });
-    for (const [x, y, scale] of [[43, 244, 0.9], [735, 258, 0.72], [270, 90, 0.52]]) {
-      const plant = makeSvgElement("g", {
-        class: "workshop-plant",
-        transform: `translate(${x} ${y}) scale(${scale})`,
-      });
-      plant.append(
-        makeSvgElement("path", { d: "M-14 40h28l-4 18h-20Z", class: "plant-pot" }),
-        makeSvgElement("path", { d: "M0 40V4m0 22-18-14m18 4L17 2m-17 17-11 12m11-4 17 10", class: "plant-stems" }),
-        makeSvgElement("path", { d: "M-18 12q-13-8-17 2 9 10 17 2Zm17-6Q8-7 14 2 8 12-1 6Zm-11 25q-11-3-15 6 9 7 15-1Zm10-9q12-8 17 1-8 9-17 2Z", class: "plant-leaves" }),
-      );
-      plants.append(plant);
-    }
+    plants.append(
+      makeLabAsset(20, 230, 48, 65, "1025 290 130 200"),
+      makeLabAsset(706, 244, 48, 55, "1340 300 180 190"),
+      makeLabAsset(250, 76, 35, 50, "1190 275 120 215"),
+    );
     svg.append(plants);
 
     const leftWorkbench = makeSvgElement("g", { class: "workshop-left-tools" });
-    const scale = makeSvgElement("g", { transform: "translate(96 244)", class: "alchemy-scale" });
-    scale.append(
-      makeSvgElement("path", { d: "M-3 0h6l6 45h-18Z", class: "scale-stand" }),
-      makeSvgElement("path", { d: "M-28 45h56", class: "scale-base" }),
-      makeSvgElement("path", { d: "M-23 8h46M0 8v22", class: "scale-beam" }),
-      makeSvgElement("path", { d: "M-23 8  -34 26m34-18 11 18M23 8 12 26m11-18 11 18", class: "scale-chain" }),
-      makeSvgElement("path", { d: "M-43 26q9 8 18 0v9q-9 7-18 0Zm34 0q9 8 18 0v9q-9 7-18 0Z", class: "scale-pan" }),
+    leftWorkbench.append(
+      makeLabAsset(61, 231, 66, 66, "510 515 220 210"),
+      makeLabAsset(145, 260, 42, 56, "1090 575 115 150"),
+      makeLabAsset(195, 225, 52, 70, "245 320 130 165"),
     );
-    const scrolls = makeSvgElement("g", { class: "recipe-scrolls", transform: "translate(145 284)" });
-    const scrollOne = makeSvgElement("g", { transform: "rotate(-5)" });
-    scrollOne.append(
-      makeSvgElement("path", { d: "M0 0h67v28H0q-7-14 0-28Z", class: "scroll-paper" }),
-      makeSvgElement("path", { d: "M8 8h40m-40 7h30", class: "scroll-line" }),
-      makeSvgElement("text", { x: 54, y: 18, class: "scroll-star" }),
-    );
-    scrollOne.lastChild.textContent = "✧";
-    const scrollTwo = makeSvgElement("g", { transform: "translate(28 17) rotate(7)" });
-    scrollTwo.append(
-      makeSvgElement("path", { d: "M0 0h65v27H0q-7-13 0-27Z", class: "scroll-paper" }),
-      makeSvgElement("path", { d: "M9 8h38m-38 7h29", class: "scroll-line" }),
-      makeSvgElement("text", { x: 52, y: 18, class: "scroll-star" }),
-    );
-    scrollTwo.lastChild.textContent = "✧";
-    scrolls.append(scrollOne, scrollTwo);
-    const flask = makeSvgElement("g", { class: "alchemy-flask", transform: "translate(218 227)" });
-    flask.append(
-      makeSvgElement("path", { d: "M-7 0h14v14l23 43q3 8-7 8h-39q-10 0-7-8l23-43V0Z", class: "flask-glass" }),
-      makeSvgElement("path", { d: "M-7 0h14m-12 8h10", class: "flask-neck" }),
-      makeSvgElement("path", { d: "M-25 46q18 8 42 0l6 11q3 8-7 8h-39q-10 0-7-8Z", class: "flask-liquid" }),
-      makeSvgElement("rect", { x: -9, y: -7, width: 18, height: 8, rx: 2, class: "flask-cork" }),
-    );
-    leftWorkbench.append(scale, scrolls, flask);
     svg.append(leftWorkbench);
 
     const cauldron = makeSvgElement("g", { class: "workshop-cauldron" });
@@ -322,30 +230,11 @@ if (root) {
     svg.append(slots);
 
     const rightWorkbench = makeSvgElement("g", { class: "workshop-right-tools" });
-    const distillation = makeSvgElement("g", { class: "distillation-set", transform: "translate(555 208)" });
-    distillation.append(
-      makeSvgElement("circle", { cx: 0, cy: 52, r: 27, class: "round-flask" }),
-      makeSvgElement("path", { d: "M-3 78v20M-18 98q18-6 36 0", class: "distillation-stand" }),
-      makeSvgElement("path", { d: "M-24 98q24-6 48 0v4q-24 6-48 0Z", class: "distillation-base" }),
-      makeSvgElement("ellipse", { cx: 0, cy: 99, rx: 19, ry: 4, class: "distillation-base-ring" }),
-      makeSvgElement("path", { d: "M0 25V5q0-8 8-8h8", class: "distillation-tube" }),
-      makeSvgElement("path", { d: "M16-3q30 0 30 25v15", class: "distillation-tube" }),
-      makeSvgElement("path", { d: "M42 37q8 7 0 15", class: "distillation-tube" }),
-      makeSvgElement("path", { d: "M-10 52q10-8 20 0m-16 10q6-5 12 0", class: "flask-bubble" }),
+    rightWorkbench.append(
+      makeLabAsset(522, 202, 68, 105, "425 265 135 225"),
+      makeLabAsset(625, 264, 65, 54, "825 345 160 145"),
+      makeLabAsset(693, 230, 48, 78, "745 520 115 205"),
     );
-    const mortar = makeSvgElement("g", { class: "mortar-set", transform: "translate(656 296)" });
-    mortar.append(
-      makeSvgElement("path", { d: "M-25 0q25 12 50 0l-5 25q-20 12-40 0Z", class: "mortar-bowl" }),
-      makeSvgElement("path", { d: "M12-9 29-34l6 4-17 26Z", class: "mortar-pestle" }),
-    );
-    const lantern = makeSvgElement("g", { class: "workshop-lantern", transform: "translate(718 246)" });
-    lantern.append(
-      makeSvgElement("circle", { cx: 0, cy: 0, r: 30, class: "lantern-glow" }),
-      makeSvgElement("path", { d: "M-13 0h26v42h-26Z", class: "lantern-body" }),
-      makeSvgElement("path", { d: "M-9 0v-8q9-9 18 0v8m-18 42v6h18v-6", class: "lantern-frame" }),
-      makeSvgElement("path", { d: "M0 30c-10-12-2-20 0-30 10 12 9 23 0 30Z", class: "lantern-flame" }),
-    );
-    rightWorkbench.append(distillation, mortar, lantern);
     svg.append(rightWorkbench);
     const elixirShelf = makeSvgElement("foreignObject", {
       x: 566,
