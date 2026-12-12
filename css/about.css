@@ -390,6 +390,19 @@
   margin-top: 0.75rem;
 }
 
+html[data-mode="dark"] .about-summary,
+html[data-mode="dark"] .about-interests,
+html[data-mode="dark"] .about-map .walk-screen {
+  background: var(--color-surface);
+}
+
+html[data-mode="dark"] .about-map,
+html[data-mode="dark"] .about-map .walk-description,
+html[data-mode="dark"] .about-map .map-progress,
+html[data-mode="dark"] .about-map .map-actions {
+  background: var(--color-paper);
+}
+
 @media (max-width: 640px) {
   .interest-card {
     grid-template-columns: minmax(0, 1fr);
