@@ -64,13 +64,38 @@
       <p class="eyebrow">About</p>
       <h1 data-about-heading>My journey</h1>
 
+      <nav class="about-quick-links" aria-label="About page sections">
+        <a href="#about-summary">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="3.2"/>
+            <path d="M5 20c.8-3.6 3.1-5.4 7-5.4s6.2 1.8 7 5.4"/>
+          </svg>
+          <span>About</span>
+        </a>
+        <a href="#journey">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z"/>
+            <path d="M9 3v16m6-14v16"/>
+          </svg>
+          <span>Map</span>
+        </a>
+        <a href="#interests-hobbies">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h4"/>
+          </svg>
+          <span>Interests</span>
+        </a>
+      </nav>
+
       <section class="about-summary" id="about-summary" aria-labelledby="about-summary-heading">
         <h2 id="about-summary-heading" data-about-summary-heading>About me</h2>
         <p data-about-summary>I'm an IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish and Russian. I like reading, watching films, drawing, solving puzzles, and baking.</p>
         <a class="button about-cv-button" href="cv.html" data-about-cv-link>See my CV</a>
       </section>
 
-      <section class="about-map" id="journey" data-journey-walk hidden aria-label="Interactive journey"></section>
+      <div id="journey">
+        <section class="about-map" data-journey-walk hidden aria-label="Interactive journey"></section>
+      </div>
 
       <section class="about-fallback" data-about-fallback aria-labelledby="journey-fallback-title">
         <h2 id="journey-fallback-title">Journey</h2>
@@ -103,6 +128,52 @@
             <p>I took the national university entrance exam in 2026 and scored 677 out of 700: 294.8/300 in the first part and 382.2/400 in the second part. It was a challenging experience. I’m grateful to my teachers, whose support helped me achieve this score.</p>
           </li>
         </ol>
+      </section>
+      <section class="about-interests" id="interests-hobbies" aria-labelledby="interests-heading">
+        <p class="eyebrow">Personal notes</p>
+        <h2 id="interests-heading">Interests and Hobbies</h2>
+        <div class="interest-list">
+          <article class="interest-card">
+            <div class="interest-media">
+              <img src="../images/interest-reading.jpeg" alt="Books arranged on a bookshelf" loading="lazy">
+            </div>
+            <div class="interest-content">
+              <h3>Reading &amp; Watching</h3>
+              <p>I dive deep into stories through books, films, series, anime, K-dramas, and more. On my bookshelf, I’ve got various kinds of books, from fantasy to the classics, and I love reading all of them. In particular, I love Dostoevsky—one of my favorite books of his is <em>Notes from Underground</em>. I read and watch in many languages, including Russian, English, Azerbaijani, and Turkish. I also love watching films and anime because they are like a visualization of books, helping me see the world better and dive even deeper into the story. Moreover, if a story’s motif, theme, or cinematography interests me, I will happily enjoy it regardless of the genre or whether it’s a book or a series.</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-media">
+              <video controls playsinline preload="metadata" aria-label="Poetry recitation video">
+                <source src="../videos/interest-poetry.mp4" type="video/mp4">
+                Your browser does not support video playback.
+              </video>
+            </div>
+            <div class="interest-content">
+              <h3>Reciting Poetry</h3>
+              <p>Since my school years, I have always loved reciting poetry. I enjoy understanding a poem and diving deep into how it was written, the conditions behind it, and what the writer wanted to say. Recognizing those emotions and helping others understand the poet is something truly fantastic to me. I have also participated in several poetry recitation competitions since childhood and achieved high placements. In 2023, I even won first place in a poetry recitation Olympiad.</p>
+              <p>I created this video in 9th grade. It features the same poem with which I won first place.</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-media">
+              <img src="../images/interest-baking.jpeg" alt="A collage of baked desserts" loading="lazy">
+            </div>
+            <div class="interest-content">
+              <h3>Baking &amp; Cooking</h3>
+              <p>Baking and cooking are interesting to me because even when I am really tired, seeing a recipe on my phone or on social media makes me want to create it. I love experimenting and discovering something new in the kitchen. It is something I can use as an anti-stress activity. I also like experimenting with regular cooking, though not as much as baking. Especially, I love baking cakes, cheesecakes, cookies, and many other treats.</p>
+            </div>
+          </article>
+          <article class="interest-card">
+            <div class="interest-media">
+              <img src="../images/interest-learning.jpeg" alt="A study desk with books, notes, and a laptop" loading="lazy">
+            </div>
+            <div class="interest-content">
+              <h3>Learning &amp; Problem-Solving</h3>
+              <p>I love problem-solving, exploring, and learning new things. It can be as simple as picking up a new language, learning a new skill, or reading a book I have never read before. Especially during my school years, I loved experimenting and teaching myself new topics—not just by reading the materials, but by understanding why things work the way they do. This trait helped me win many prizes, participate in Olympiads, and deeply understand different systems and subjects. For me, critical thinking is essential, and every new challenge is a chance to grow it.</p>
+            </div>
+          </article>
+        </div>
       </section>
     </main>
 

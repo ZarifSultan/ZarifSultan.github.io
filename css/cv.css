@@ -80,6 +80,19 @@
   font-size: 0.98rem;
 }
 
+.cv-experience h3 {
+  margin: 0 0 0.15rem;
+  color: var(--color-ink);
+  font-size: 0.92rem;
+}
+
+.cv-experience ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
 .cv-section-intro {
   margin-bottom: 0.9rem !important;
 }

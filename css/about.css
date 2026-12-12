@@ -60,6 +60,67 @@
   content: "";
 }
 
+.about-quick-links {
+  --shortcut-size: clamp(3.25rem, 19vw, 4.5rem);
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: clamp(0.4rem, 4vw, 2rem);
+  width: 100%;
+  margin: 0 0 1.5rem;
+}
+
+.about-quick-links::before {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--shortcut-size) / 2);
+  left: calc(var(--shortcut-size) / 2);
+  border-top: 1px solid var(--academy-gold);
+  content: "";
+}
+
+.about-quick-links a {
+  position: relative;
+  display: flex;
+  width: var(--shortcut-size);
+  height: var(--shortcut-size);
+  flex: 0 0 var(--shortcut-size);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border: 1px solid var(--color-line);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: clamp(0.57rem, 3vw, 0.65rem);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 5px 14px rgb(82 57 43 / 5%);
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.about-quick-links a:hover,
+.about-quick-links a:focus-visible {
+  border-color: var(--academy-gold);
+  box-shadow: 0 9px 20px rgb(82 57 43 / 11%);
+  transform: translateY(-2px);
+}
+
+.about-quick-links svg {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
 .about-summary {
   position: relative;
   max-width: 900px;
@@ -253,6 +314,91 @@
   margin-top: 3rem;
   padding-top: 1.5rem;
   border-top: 1px solid var(--color-line);
+}
+
+.about-interests {
+  max-width: 900px;
+  margin-top: 2rem;
+  padding: clamp(1.3rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: 0.85rem;
+  background: linear-gradient(135deg, #fffdf7, #f3e5c7);
+  box-shadow: 0 10px 24px rgb(82 57 43 / 7%);
+  scroll-margin-top: 1rem;
+}
+
+.about-interests .eyebrow {
+  margin-bottom: 0.5rem;
+}
+
+.about-interests h2 {
+  margin-bottom: 0.5rem;
+  color: var(--color-ink);
+}
+
+.interest-list {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.interest-card {
+  display: grid;
+  grid-template-columns: minmax(180px, 0.72fr) minmax(0, 1.28fr);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 24px rgb(82 57 43 / 7%);
+}
+
+.interest-media {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  background: var(--color-paper);
+}
+
+.interest-media img,
+.interest-media video {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
+
+.interest-content {
+  min-width: 0;
+  padding: 1.5rem;
+  border-left: 1px solid var(--color-line);
+}
+
+.interest-content h3 {
+  margin: 0 0 0.75rem;
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+}
+
+.interest-content p {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.interest-content p + p {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .interest-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .interest-content {
+    border-top: 1px solid var(--color-line);
+    border-left: 0;
+  }
 }
 
 .about-fallback h2 {
