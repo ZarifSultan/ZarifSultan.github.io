@@ -19,41 +19,6 @@ function makeElement(tag, className, text) {
   return element;
 }
 
-function makeCharacterPreview(character) {
-  const namespace = "http://www.w3.org/2000/svg";
-  const preview = document.createElementNS(namespace, "svg");
-  preview.setAttribute("viewBox", "0 0 120 140");
-  preview.setAttribute("class", "character-choice-preview");
-  preview.setAttribute("aria-hidden", "true");
-
-  const face = document.createElementNS(namespace, "circle");
-  face.setAttribute("cx", "60");
-  face.setAttribute("cy", "42");
-  face.setAttribute("r", "21");
-  face.setAttribute("class", "character-choice-face");
-
-  const hair = document.createElementNS(namespace, "path");
-  hair.setAttribute("class", "character-choice-hair");
-  hair.setAttribute("d", character === "girl"
-    ? "M37 48c-4-25 9-39 24-39 19 0 28 17 22 42l-7 12-3-28c-10 5-19 6-31 6l-1 22Z"
-    : "M39 43c-4-25 12-34 25-32 17 2 23 14 17 34-4-13-12-19-23-20-5 7-11 12-19 13Z");
-
-  const robe = document.createElementNS(namespace, "path");
-  robe.setAttribute("class", "character-choice-robe");
-  robe.setAttribute("d", "M41 69 25 81l-10 47h90L95 81 79 69 60 81Z");
-
-  const collar = document.createElementNS(namespace, "path");
-  collar.setAttribute("class", "character-choice-collar");
-  collar.setAttribute("d", "m42 71 18 18 19-18");
-
-  const features = document.createElementNS(namespace, "path");
-  features.setAttribute("class", "character-choice-features");
-  features.setAttribute("d", "M52 43h.01M68 43h.01m-8 5-2 5 3 1m-6 5q5 4 10 0");
-
-  preview.append(robe, face, hair, features, collar);
-  return preview;
-}
-
 function closeChooser() {
   if (!chooser) return;
   chooser.hidden = true;
