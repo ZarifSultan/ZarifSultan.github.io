@@ -16,11 +16,11 @@ export const projects = [
     videos: [
       {
         title: "Logic gates",
-        url: "https://www.youtube.com/embed/OzrMFe_KKk0",
+        url: "https://www.youtube.com/watch?v=OzrMFe_KKk0",
       },
       {
         title: "Collaboration with Team 37",
-        url: "https://www.youtube.com/embed/ORHvQyppaAU",
+        url: "https://www.youtube.com/watch?v=ORHvQyppaAU",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const projects = [
     videos: [
       {
         title: "Hour of Code session",
-        url: "https://www.youtube.com/embed/OyD7VwixjJk",
+        url: "https://www.youtube.com/watch?v=OyD7VwixjJk",
       },
     ],
   },
@@ -50,7 +50,7 @@ export const projects = [
     videos: [
       {
         title: "Line-following robot",
-        url: "https://www.youtube.com/embed/NW0Yp9Ac7tY",
+        url: "https://www.youtube.com/watch?v=NW0Yp9Ac7tY",
       },
     ],
   },
