@@ -12,7 +12,9 @@ export const projects = [
     role: "I built the XOR gate, filmed and edited the video, and organized the team.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "logic",
-    images: ["../images/logic-gates.jpeg"],
+    images: [
+      { src: "../images/logic-gates.jpeg", alt: "A collage of logic gate circuits on breadboards" },
+    ],
     game: { title: "Play for exploring gates", url: "game.html" },
     videos: [
       {
@@ -32,7 +34,10 @@ export const projects = [
     role: "I contacted the school, arranged the event, filmed, and presented.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "code",
-    images: ["../images/hour-of-code-team.jpeg", "../images/hour-of-code-classroom.jpeg"],
+    images: [
+      { src: "../images/hour-of-code-team.jpeg", alt: "A group holding certificates after the Hour of Code session" },
+      { src: "../images/hour-of-code-classroom.jpeg", alt: "Students in a classroom holding Hour of Code certificates" },
+    ],
     videos: [
       {
         title: "Hour of Code session",
@@ -47,7 +52,9 @@ export const projects = [
     role: "I filmed, coded, and organized the process.",
     team: "Zarif, Ali, Raul and Vali",
     icon: "robot",
-    images: ["../images/robotics.jpeg"],
+    images: [
+      { src: "../images/robotics.jpeg", alt: "A LEGO Mindstorms robot beside a laptop showing code" },
+    ],
     videos: [
       {
         title: "Line-following robot",

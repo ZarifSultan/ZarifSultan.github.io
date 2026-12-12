@@ -250,21 +250,6 @@
   display: none;
 }
 
-.project-card-link {
-  display: inline-flex;
-  margin-top: 0.85rem;
-  color: var(--color-accent);
-  font-size: 0.9rem;
-  font-weight: 800;
-  text-decoration: underline;
-  text-decoration-color: var(--academy-gold);
-  text-underline-offset: 0.25rem;
-}
-
-.project-card-link:hover {
-  color: var(--color-accent-dark);
-}
-
 .project-card-game-link {
   display: flex;
   width: fit-content;

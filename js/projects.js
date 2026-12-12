@@ -61,27 +61,26 @@ function makeCard(project) {
   const overview = makeElement("div", "project-card-overview");
   overview.append(header);
 
-  const imagePaths = project.images || (project.image ? [project.image] : []);
+  const images = project.images || (project.image ? [{ src: project.image, alt: project.title }] : []);
   const imagePanel = makeElement("div", "project-card-image");
-  if (imagePaths.length) {
+  if (images.length) {
     imagePanel.classList.add("project-photo-gallery");
-    for (const imagePath of imagePaths) {
+    for (const photo of images) {
       const image = makeElement("div", "project-photo");
-      image.style.backgroundImage = `url("${imagePath}")`;
+      image.style.backgroundImage = `url("${photo.src}")`;
       image.setAttribute("role", "img");
-      image.setAttribute("aria-label", project.title);
+      image.setAttribute("aria-label", photo.alt);
       imagePanel.append(image);
     }
   } else {
     imagePanel.classList.add("project-photo-placeholder");
+    imagePanel.setAttribute("role", "img");
     imagePanel.setAttribute("aria-label", `${project.title} project image placeholder`);
     imagePanel.append(
       makeElement("span", "project-photo-mark", "✧"),
       makeElement("span", "project-photo-label", "Project image"),
     );
   }
-  imagePanel.setAttribute("role", "img");
-  imagePanel.setAttribute("aria-label", imagePanel.getAttribute("aria-label") || project.title);
   overview.append(imagePanel);
   card.append(overview);
 
@@ -94,12 +93,6 @@ function makeCard(project) {
     makeElement("p", "project-card-detail", `${projectLabels.role} ${project.role}`),
     makeElement("p", "project-card-detail", `${projectLabels.team} ${project.team}`),
   );
-
-  const projectLink = makeElement("a", "project-card-link", "Open project link");
-  projectLink.href = project.videos[0]?.url || "#";
-  projectLink.target = "_blank";
-  projectLink.rel = "noreferrer";
-  content.append(projectLink);
 
   if (project.game) {
     const gameLink = makeElement("a", "button project-card-game-link", project.game.title);
