@@ -73,7 +73,7 @@ async function loadCharacterPreview(character) {
   return preview;
 }
 
-async function openChooser(redirectAfterChoice = false) {
+export async function openCharacterChooser(onChoice) {
   if (chooser) return;
   returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
@@ -115,9 +115,7 @@ async function openChooser(redirectAfterChoice = false) {
     choice.addEventListener("click", () => {
       setState({ character: value, characterSelected: true });
       closeChooser();
-      if (redirectAfterChoice && beginLink) {
-        window.location.href = beginLink.href;
-      }
+      onChoice?.();
     });
     choices.append(choice);
   }
@@ -133,14 +131,16 @@ async function openChooser(redirectAfterChoice = false) {
 if (characterToggle) {
   characterToggle.hidden = false;
   updateCharacterToggle();
-  characterToggle.addEventListener("click", () => { void openChooser(); });
+  characterToggle.addEventListener("click", () => { void openCharacterChooser(); });
 }
 
 if (beginLink) {
   beginLink.addEventListener("click", (event) => {
     if (!getState().characterSelected) {
       event.preventDefault();
-      void openChooser(true);
+      void openCharacterChooser(() => {
+        window.location.href = beginLink.href;
+      });
     }
   });
 }

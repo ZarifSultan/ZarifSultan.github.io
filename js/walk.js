@@ -1,5 +1,6 @@
 import { getState } from "./state.js";
 import { journeyFinale, journeyStops, walkText } from "./about-data.js";
+import { openCharacterChooser } from "./character.js";
 
 const content = document.querySelector("[data-journey-walk]");
 const fallback = document.querySelector("[data-about-fallback]");
@@ -2219,6 +2220,10 @@ if (content && fallback) {
   });
 
   function startWalking() {
+    if (!getState().characterSelected) {
+      void openCharacterChooser(showWalkingScene);
+      return;
+    }
     showWalkingScene();
   }
 
