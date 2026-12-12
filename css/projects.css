@@ -265,6 +265,12 @@
   color: var(--color-accent-dark);
 }
 
+.project-card-game-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 0.85rem;
+}
+
 .project-videos {
   display: grid;
   gap: 1rem;

@@ -13,7 +13,7 @@
     <script type="module" src="../js/character.js"></script>
     <script type="module" src="../js/game.js"></script>
   </head>
-  <body>
+  <body class="game-door-page">
     <header class="site-header">
       <nav class="site-nav container" aria-label="Main navigation">
         <div class="brand-tools">
@@ -62,15 +62,17 @@
         <div data-game-root>
           <div class="game-door-stage">
             <div class="workshop-door" aria-hidden="true">
+              <div class="workshop-door-frame"></div>
               <div class="workshop-door-panel"></div>
-              <div class="workshop-door-plaque">Don't enter unless you know how</div>
             </div>
             <button class="door-enter" type="button" data-open-workshop aria-expanded="false">
               Enter the workshop
             </button>
           </div>
-          <h1 id="game-title">The Alchemist's Workshop</h1>
-          <p class="game-description">A quiet door hides four logic gates. Choose carefully, then brew each potion.</p>
+          <div class="game-door-copy">
+            <h1 id="game-title">The Alchemist's Workshop</h1>
+            <p class="game-description">A quiet door hides four logic gates. Choose carefully, then brew each potion.</p>
+          </div>
         </div>
       </section>
     </main>

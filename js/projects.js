@@ -101,6 +101,12 @@ function makeCard(project) {
   projectLink.rel = "noreferrer";
   content.append(projectLink);
 
+  if (project.game) {
+    const gameLink = makeElement("a", "button project-card-game-link", project.game.title);
+    gameLink.href = project.game.url;
+    content.append(gameLink);
+  }
+
   const videos = makeElement("div", "project-videos");
   videos.append(makeElement("h3", "project-videos-title", projectLabels.videos));
 

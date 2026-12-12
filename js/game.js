@@ -388,11 +388,9 @@ if (root) {
       makeElement("p", "master-seal", "✦"),
       makeElement("h2", "master-title", "Alchemist Master"),
       makeElement("p", "master-copy", "You read every gate correctly and brought all four potions to life."),
-      makeElement("a", "button master-link", "See how I built these gates for real"),
       makeButton("Brew again", "button brew-again", resetGame),
       makeButton("Return to door", "button return-to-door", renderDoor),
     );
-    content.querySelector(".master-link").href = "projects.html#project-1";
     renderElixirTray();
     completedBefore = true;
     try {
@@ -581,15 +579,11 @@ if (root) {
     const stage = root.querySelector(".game-door-stage");
     if (!stage || stage.classList.contains("is-master-door")) return;
     stage.classList.add("is-master-door");
-    const badge = makeElement("span", "master-door-badge", "✦");
-    badge.setAttribute("role", "img");
-    badge.setAttribute("aria-label", "Alchemist Master");
-    badge.title = "Alchemist Master";
-    stage.append(badge);
     root.querySelector("[data-open-workshop]").textContent = "Enter again";
   }
 
   function renderDoor() {
+    document.body.classList.add("game-door-page");
     root.innerHTML = initialDoorMarkup;
     const doorButton = root.querySelector("[data-open-workshop]");
     doorButton?.addEventListener("click", openDoor);
@@ -598,6 +592,7 @@ if (root) {
   }
 
   function renderWorkshop() {
+    document.body.classList.remove("game-door-page");
     workshop = makeElement("section", "workshop-scene");
     workshop.setAttribute("aria-labelledby", "workshop-title");
     const header = makeElement("header", "workshop-header");

@@ -13,6 +13,7 @@ export const projects = [
     team: "Zarif, Ali, Raul and Vali",
     icon: "logic",
     images: ["../images/logic-gates.jpeg"],
+    game: { title: "Play for exploring gates", url: "game.html" },
     videos: [
       {
         title: "Logic gates",
