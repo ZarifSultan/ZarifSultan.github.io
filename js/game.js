@@ -431,13 +431,21 @@ if (root) {
       ingredientList.append(choice);
     }
 
-    const brew = makeButton("Brew", "button brew-button", () => brewRecipe(recipe));
+    const brew = makeButton("Brew", "button brew-button", () => {
+      const hadFocus = document.activeElement === brew;
+      ingredientList.querySelectorAll("fieldset").forEach((choice) => { choice.disabled = true; });
+      brew.disabled = true;
+      brew.hidden = true;
+      brewRecipe(recipe);
+      if (hadFocus) roundResult.focus({ preventScroll: true });
+    });
     const details = makeElement("div", "recipe-copy");
     details.append(
       makeElement("p", "recipe-description", recipe.description),
       makeElement("p", "recipe-rule", recipe.rule),
     );
     const roundResult = makeElement("div", "round-result", "");
+    roundResult.tabIndex = -1;
     roundResult.setAttribute("aria-live", "polite");
     roundResult.setAttribute("aria-atomic", "true");
     const trail = makeElement("div", "ingredient-trail");
