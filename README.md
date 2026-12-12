@@ -19,12 +19,3 @@ This is a personal portfolio website built with HTML, CSS and vanilla JavaScript
 - `images/` contains images, including character and ingredient images.
 - `videos/` contains a poetry video.
 
-## Run locally
-
-From the repository root, start a local web server. For example, with Python installed:
-
-```sh
-python -m http.server 8000
-```
-
-Open http://localhost:8000 in a browser. Use a web server rather than opening the HTML files directly, so JavaScript modules and image paths work correctly.
