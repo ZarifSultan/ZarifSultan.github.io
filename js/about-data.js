@@ -1,7 +1,7 @@
 export const aboutText = {
   heading: "My journey",
   summaryHeading: "About me",
-  summary: "I'm a first-year IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish and Russian. I like reading, watching films, drawing, solving puzzles, and baking.",
+  summary: "I'm a first-year IT student at ADA University. I studied for 11 years at School No. 171 and won medals in the AMO and SASMO Olympiads. I have Python skills and speak English, Turkish, Russian and Azerbaijani. I like reading, watching films, drawing, solving puzzles, and baking.",
   cvLink: "See my CV",
   mapLabel: "Interactive castle map and journey walk",
   fallbackHeading: "Journey",
